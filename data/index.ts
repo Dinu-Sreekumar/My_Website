@@ -27,7 +27,7 @@ export const educationsData: Education[] = [
     institution: "Cochin University of Science and Technology (CUSAT)",
     period: "August 2026 – Expected May 2028",
     location: "Kochi, Kerala",
-    score: "Semester 1 (In Progress)",
+    score: "Semester 2 (In Progress)",
     status: "Current",
     highlights: [
       "Advanced Systems & Operating System Internals",
