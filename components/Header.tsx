@@ -3,6 +3,7 @@ import { personalInfo } from '../data/index';
 import { FileTextIcon } from './icons/index';
 
 interface HeaderProps {
+  scrollToHome: () => void;
   scrollToAbout: () => void;
   scrollToExperience: () => void;
   scrollToProjects: () => void;
@@ -10,9 +11,11 @@ interface HeaderProps {
   scrollToCertifications: () => void;
   scrollToContact: () => void;
   openResumeModal: () => void;
+  openCommandPalette: () => void;
 }
 
 const Header: React.FC<HeaderProps> = ({
+  scrollToHome,
   scrollToAbout,
   scrollToExperience,
   scrollToProjects,
@@ -20,6 +23,7 @@ const Header: React.FC<HeaderProps> = ({
   scrollToCertifications,
   scrollToContact,
   openResumeModal,
+  openCommandPalette,
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -107,7 +111,8 @@ const Header: React.FC<HeaderProps> = ({
   }, []);
 
   const navItems = [
-    { label: 'About', id: 'about', action: scrollToAbout },
+    { label: 'Home', id: 'about', action: scrollToHome },
+    { label: 'About', id: 'about-details', action: scrollToAbout },
     { label: 'Experience', id: 'experience', action: scrollToExperience },
     { label: 'Projects', id: 'projects', action: scrollToProjects },
     { label: 'Skills', id: 'skills', action: scrollToSkills },
@@ -119,7 +124,15 @@ const Header: React.FC<HeaderProps> = ({
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
 
-      const sectionIds = ['about', 'experience', 'projects', 'skills', 'certifications', 'contact'];
+      const sectionIds = [
+        'about',
+        'about-details',
+        'experience',
+        'projects',
+        'skills',
+        'certifications',
+        'contact',
+      ];
       const scrollPos = window.scrollY + window.innerHeight / 3;
 
       for (let i = sectionIds.length - 1; i >= 0; i--) {
@@ -242,7 +255,7 @@ const Header: React.FC<HeaderProps> = ({
           <div className="flex items-center justify-between">
             {/* Logo */}
             <button
-              onClick={scrollToAbout}
+              onClick={scrollToHome}
               className="flex items-center gap-3 group text-left transition-transform hover:scale-105 flex-shrink-0"
               aria-label="Scroll to home"
             >
@@ -266,6 +279,18 @@ const Header: React.FC<HeaderProps> = ({
             {/* Right Header Action Buttons & Mobile Menu */}
             <div className="flex items-center gap-3">
               <div className="hidden sm:flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={openCommandPalette}
+                  aria-label="Open command palette"
+                  className="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-700/80 hover:border-[#00d2b4]/60 bg-slate-900/50 text-xs font-mono text-slate-300 hover:text-[#00d2b4] transition-all duration-200"
+                >
+                  <span className="text-[#00d2b4] font-bold">&gt;_</span>
+                  <kbd className="px-1.5 py-0.5 rounded bg-slate-800/90 border border-slate-700/80 text-[10px] text-slate-400">
+                    Ctrl K
+                  </kbd>
+                </button>
+
                 <button
                   onClick={openResumeModal}
                   className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-slate-700/80 hover:border-[#00d2b4]/60 bg-slate-900/40 text-xs font-semibold text-slate-200 hover:text-[#00d2b4] transition-all duration-200"
@@ -381,7 +406,36 @@ const Header: React.FC<HeaderProps> = ({
             </span>
             <span>NAV</span>
           </span>
-          <span className="w-1.5 h-1.5 rounded-full bg-[#00d2b4] animate-pulse" />
+          <span className="flex items-center gap-1.5">
+            {(offset.x !== 0 || offset.y !== 0) && (
+              <button
+                type="button"
+                title="Reset nav position"
+                aria-label="Reset navigation pill position"
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleResetNavPosition();
+                }}
+                className="p-0.5 rounded text-slate-400 hover:text-[#00d2b4] hover:bg-[#00d2b4]/10 transition-colors cursor-pointer"
+              >
+                <svg
+                  className="w-3 h-3"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2.25}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+              </button>
+            )}
+            <span className="w-1.5 h-1.5 rounded-full bg-[#00d2b4] animate-pulse" />
+          </span>
         </div>
 
         {navItems.map((item) => {

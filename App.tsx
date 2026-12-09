@@ -9,9 +9,11 @@ import CertificationsSection from './components/CertificationsSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import ResumeModal from './components/ResumeModal';
+import CommandPalette from './components/CommandPalette';
 
 const App: React.FC = () => {
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
+  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
 
   const heroRef = useRef<HTMLDivElement>(null);
   const aboutRef = useRef<HTMLDivElement>(null);
@@ -54,13 +56,15 @@ const App: React.FC = () => {
       </svg>
       {/* Fixed Header */}
       <Header
-        scrollToAbout={() => scrollToSection(heroRef)}
+        scrollToHome={() => scrollToSection(heroRef)}
+        scrollToAbout={() => scrollToSection(aboutRef)}
         scrollToExperience={() => scrollToSection(experienceRef)}
         scrollToProjects={() => scrollToSection(projectsRef)}
         scrollToSkills={() => scrollToSection(skillsRef)}
         scrollToCertifications={() => scrollToSection(certificationsRef)}
         scrollToContact={() => scrollToSection(contactRef)}
         openResumeModal={() => setIsResumeModalOpen(true)}
+        openCommandPalette={() => setIsCommandPaletteOpen(true)}
       />
 
       {/* Main Content Sections */}
@@ -81,6 +85,20 @@ const App: React.FC = () => {
 
       {/* Footer */}
       <Footer scrollToTop={scrollToTop} />
+
+      <CommandPalette
+        isOpen={isCommandPaletteOpen}
+        onClose={() => setIsCommandPaletteOpen(false)}
+        onToggle={() => setIsCommandPaletteOpen((prev) => !prev)}
+        scrollToHome={() => scrollToSection(heroRef)}
+        scrollToAbout={() => scrollToSection(aboutRef)}
+        scrollToExperience={() => scrollToSection(experienceRef)}
+        scrollToProjects={() => scrollToSection(projectsRef)}
+        scrollToSkills={() => scrollToSection(skillsRef)}
+        scrollToCertifications={() => scrollToSection(certificationsRef)}
+        scrollToContact={() => scrollToSection(contactRef)}
+        openResumeModal={() => setIsResumeModalOpen(true)}
+      />
 
       {/* Resume Modal */}
       <ResumeModal
