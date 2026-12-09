@@ -1,6 +1,6 @@
 import React, { forwardRef, useState } from 'react';
 import { personalInfo } from '../data/index';
-import { GithubIcon, LinkedinIcon, MailIcon, CopyIcon, CheckIcon, LocationIcon, PhoneIcon } from './icons/index';
+import { GithubIcon, LinkedinIcon, MailIcon, CopyIcon, CheckIcon, LocationIcon } from './icons/index';
 
 const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
   const [copied, setCopied] = useState(false);
