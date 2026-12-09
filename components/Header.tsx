@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { personalInfo } from '../data/index';
 import { FileTextIcon } from './icons/index';
 
@@ -24,6 +24,87 @@ const Header: React.FC<HeaderProps> = ({
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('about');
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+
+  const headerRef = useRef<HTMLElement | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
+  const renderedOffsetRef = useRef({ x: 0, y: 0 });
+  const suppressClickRef = useRef(false);
+  const dragRef = useRef<{
+    pointerId: number | null;
+    startX: number;
+    startY: number;
+    startOffsetX: number;
+    startOffsetY: number;
+    didDrag: boolean;
+  }>({
+    pointerId: null,
+    startX: 0,
+    startY: 0,
+    startOffsetX: 0,
+    startOffsetY: 0,
+    didDrag: false,
+  });
+
+  const clampOffset = (
+    nextX: number,
+    nextY: number,
+    currentOffset: { x: number; y: number }
+  ) => {
+    const nav = navRef.current;
+    if (!nav) {
+      return { x: nextX, y: nextY };
+    }
+
+    const rect = nav.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) {
+      return { x: nextX, y: nextY };
+    }
+
+    const edgeMargin = 12;
+    const headerBottom = headerRef.current?.getBoundingClientRect().bottom ?? 0;
+    const minLeft = edgeMargin;
+    const maxRight = window.innerWidth - edgeMargin;
+    const minTop = Math.max(edgeMargin, headerBottom + edgeMargin);
+    const maxBottom = window.innerHeight - edgeMargin;
+
+    const baseLeft = rect.left - currentOffset.x;
+    const baseRight = rect.right - currentOffset.x;
+    const baseTop = rect.top - currentOffset.y;
+    const baseBottom = rect.bottom - currentOffset.y;
+
+    const minX = minLeft - baseLeft;
+    const maxX = maxRight - baseRight;
+    const minY = minTop - baseTop;
+    const maxY = maxBottom - baseBottom;
+
+    const clampedX =
+      minX > maxX ? minX : Math.min(Math.max(nextX, minX), maxX);
+    const clampedY =
+      minY > maxY ? minY : Math.min(Math.max(nextY, minY), maxY);
+
+    return { x: clampedX, y: clampedY };
+  };
+
+  useLayoutEffect(() => {
+    renderedOffsetRef.current = offset;
+  }, [offset]);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setOffset((prev) => {
+        const clamped = clampOffset(prev.x, prev.y, renderedOffsetRef.current);
+        if (clamped.x === prev.x && clamped.y === prev.y) {
+          return prev;
+        }
+        return clamped;
+      });
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const navItems = [
     { label: 'About', id: 'about', action: scrollToAbout },
@@ -64,10 +145,93 @@ const Header: React.FC<HeaderProps> = ({
     setMobileMenuOpen(false);
   };
 
+  const handleNavPointerDown = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) {
+      return;
+    }
+
+    dragRef.current = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      startOffsetX: offset.x,
+      startOffsetY: offset.y,
+      didDrag: false,
+    };
+  };
+
+  const handleNavPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    const drag = dragRef.current;
+    if (drag.pointerId !== e.pointerId) {
+      return;
+    }
+
+    const dx = e.clientX - drag.startX;
+    const dy = e.clientY - drag.startY;
+
+    if (!drag.didDrag) {
+      if (Math.hypot(dx, dy) <= 4) {
+        return;
+      }
+      drag.didDrag = true;
+      setIsDragging(true);
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+      }
+    }
+
+    const clamped = clampOffset(
+      drag.startOffsetX + dx,
+      drag.startOffsetY + dy,
+      renderedOffsetRef.current
+    );
+    setOffset(clamped);
+  };
+
+  const finishDrag = (e: React.PointerEvent<HTMLElement>) => {
+    const drag = dragRef.current;
+    if (drag.pointerId !== e.pointerId) {
+      return;
+    }
+
+    const wasDragging = drag.didDrag;
+    dragRef.current.pointerId = null;
+    dragRef.current.didDrag = false;
+
+    if (wasDragging) {
+      suppressClickRef.current = true;
+      setTimeout(() => {
+        suppressClickRef.current = false;
+      }, 0);
+      setIsDragging(false);
+      try {
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+          e.currentTarget.releasePointerCapture(e.pointerId);
+        }
+      } catch {
+      }
+    }
+  };
+
+  const handleNavClickCapture = (e: React.MouseEvent<HTMLElement>) => {
+    if (suppressClickRef.current) {
+      e.preventDefault();
+      e.stopPropagation();
+      suppressClickRef.current = false;
+    }
+  };
+
+  const handleResetNavPosition = () => {
+    setIsDragging(false);
+    setOffset({ x: 0, y: 0 });
+  };
+
   return (
     <>
       {/* Top Header Bar */}
       <header
+        ref={headerRef}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
             ? 'liquid-glass border-t-0 border-x-0 border-b py-3'
@@ -184,11 +348,39 @@ const Header: React.FC<HeaderProps> = ({
 
       {/* Floating Right Side Navigation Pill (Vertically Centered on Right Edge) */}
       <nav
+        ref={navRef}
         aria-label="Desktop Side Navigation"
-        className="fixed right-3 xl:right-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col liquid-glass border rounded-2xl p-1.5 gap-1 select-none min-w-[135px]"
+        onPointerDown={handleNavPointerDown}
+        onPointerMove={handleNavPointerMove}
+        onPointerUp={finishDrag}
+        onPointerCancel={finishDrag}
+        onClickCapture={handleNavClickCapture}
+        style={{
+          transform: `translate3d(${offset.x}px, calc(-50% + ${offset.y}px), 0)`,
+          transition: isDragging
+            ? 'none'
+            : 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
+        }}
+        className={`fixed right-3 xl:right-6 top-1/2 z-40 hidden lg:flex flex-col liquid-glass border rounded-2xl p-1.5 gap-1 select-none min-w-[135px] touch-none ${
+          isDragging ? 'cursor-grabbing' : ''
+        }`}
       >
-        <div className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-slate-500 font-bold border-b border-slate-800/80 mb-0.5 flex items-center justify-between w-full">
-          <span>NAV</span>
+        <div
+          onDoubleClick={handleResetNavPosition}
+          title="Drag to move · Double-click to reset"
+          className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-slate-400 hover:text-slate-200 font-bold border-b border-slate-800/80 mb-0.5 flex items-center justify-between w-full cursor-grab active:cursor-grabbing rounded-t-xl hover:bg-white/[0.04] transition-colors"
+        >
+          <span className="flex items-center gap-1.5">
+            <span className="grid grid-cols-2 gap-[2px] opacity-60" aria-hidden="true">
+              <span className="w-[2px] h-[2px] rounded-full bg-current" />
+              <span className="w-[2px] h-[2px] rounded-full bg-current" />
+              <span className="w-[2px] h-[2px] rounded-full bg-current" />
+              <span className="w-[2px] h-[2px] rounded-full bg-current" />
+              <span className="w-[2px] h-[2px] rounded-full bg-current" />
+              <span className="w-[2px] h-[2px] rounded-full bg-current" />
+            </span>
+            <span>NAV</span>
+          </span>
           <span className="w-1.5 h-1.5 rounded-full bg-[#00d2b4] animate-pulse" />
         </div>
 
