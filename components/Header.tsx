@@ -70,7 +70,7 @@ const Header: React.FC<HeaderProps> = ({
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? 'bg-[#080c14]/85 backdrop-blur-xl border-b border-slate-800/80 shadow-2xl shadow-black/40 py-3'
+            ? 'liquid-glass border-t-0 border-x-0 border-b py-3'
             : 'bg-transparent py-5'
         }`}
       >
@@ -185,7 +185,7 @@ const Header: React.FC<HeaderProps> = ({
       {/* Floating Right Side Navigation Pill (Vertically Centered on Right Edge) */}
       <nav
         aria-label="Desktop Side Navigation"
-        className="fixed right-3 xl:right-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col bg-[#080c14]/90 backdrop-blur-2xl border border-slate-800/90 rounded-2xl p-1.5 shadow-2xl shadow-black/80 gap-1 select-none min-w-[135px]"
+        className="fixed right-3 xl:right-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col liquid-glass border rounded-2xl p-1.5 gap-1 select-none min-w-[135px]"
       >
         <div className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-slate-500 font-bold border-b border-slate-800/80 mb-0.5 flex items-center justify-between w-full">
           <span>NAV</span>

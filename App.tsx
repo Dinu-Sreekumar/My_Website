@@ -31,6 +31,27 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#080c14] text-slate-100 flex flex-col font-sans selection:bg-[#00d2b4] selection:text-[#080c14]">
+      <svg aria-hidden="true" className="pointer-events-none fixed w-0 h-0 no-print">
+        <defs>
+          <filter id="liquid-glass-refraction" x="0%" y="0%" width="100%" height="100%">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.012 0.018"
+              numOctaves={2}
+              seed={7}
+              result="noise"
+            />
+            <feGaussianBlur in="noise" stdDeviation={1.5} result="softNoise" />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="softNoise"
+              scale={16}
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </defs>
+      </svg>
       {/* Fixed Header */}
       <Header
         scrollToAbout={() => scrollToSection(heroRef)}

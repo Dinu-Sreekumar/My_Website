@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useEffect, useRef } from 'react';
 import { personalInfo } from '../data/index';
 import { 
   GithubIcon, 
@@ -17,12 +17,70 @@ interface HeroSectionProps {
 
 const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
   ({ scrollToProjects, scrollToContact, openResumeModal }, ref) => {
+    const sectionRef = useRef<HTMLElement | null>(null);
+    const rafRef = useRef<number | null>(null);
+    const pointerPosRef = useRef({ x: 0, y: 0 });
+
+    useEffect(() => {
+      return () => {
+        if (rafRef.current !== null) {
+          cancelAnimationFrame(rafRef.current);
+        }
+      };
+    }, []);
+
+    const assignRef = (node: HTMLElement | null) => {
+      sectionRef.current = node;
+      if (typeof ref === 'function') {
+        ref(node as HTMLDivElement | null);
+      } else if (ref) {
+        ref.current = node as HTMLDivElement | null;
+      }
+    };
+
+    const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+
+      const section = e.currentTarget;
+      const rect = section.getBoundingClientRect();
+      pointerPosRef.current = {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+      };
+
+      if (rafRef.current !== null) {
+        return;
+      }
+
+      rafRef.current = requestAnimationFrame(() => {
+        rafRef.current = null;
+        const target = sectionRef.current ?? section;
+        target.style.setProperty('--mouse-x', `${pointerPosRef.current.x}px`);
+        target.style.setProperty('--mouse-y', `${pointerPosRef.current.y}px`);
+        target.style.setProperty('--spotlight-opacity', '1');
+      });
+    };
+
+    const handlePointerLeave = (e: React.PointerEvent<HTMLElement>) => {
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+      e.currentTarget.style.setProperty('--spotlight-opacity', '0');
+    };
+
     return (
       <section 
-        ref={ref} 
+        ref={assignRef} 
         id="about" 
-        className="relative min-h-[92vh] flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 bg-mesh-dark subtle-grid overflow-hidden"
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        className="relative min-h-[92vh] flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 bg-mesh-dark overflow-hidden"
       >
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none subtle-grid" />
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none hero-spotlight-grid" />
         {/* Ambient background glows */}
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#00d2b4]/10 rounded-full blur-3xl pointer-events-none animate-pulse-glow" />
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#0ea5e9]/10 rounded-full blur-3xl pointer-events-none" />
