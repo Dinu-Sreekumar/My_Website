@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { Project } from '../types/index';
-import { CloseIcon, GithubIcon, ExternalLinkIcon, CheckCircleIcon } from './icons/index';
+import { CloseIcon, GithubIcon, ExternalLinkIcon, CheckCircleIcon, CopyIcon, CheckIcon } from './icons/index';
 
 interface ProjectDetailsModalProps {
   project: Project | null;
@@ -8,6 +8,18 @@ interface ProjectDetailsModalProps {
 }
 
 const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onClose }) => {
+  const [copied, setCopied] = useState(false);
+  const copyTimeoutRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    setCopied(false);
+    return () => {
+      if (copyTimeoutRef.current !== null) {
+        window.clearTimeout(copyTimeoutRef.current);
+      }
+    };
+  }, [project]);
+
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -27,6 +39,21 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
   }, [project, onClose]);
 
   if (!project) return null;
+
+  const handleCopyDirectLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      if (copyTimeoutRef.current !== null) {
+        window.clearTimeout(copyTimeoutRef.current);
+      }
+      copyTimeoutRef.current = window.setTimeout(() => {
+        setCopied(false);
+        copyTimeoutRef.current = null;
+      }, 2000);
+    } catch {
+    }
+  };
 
   return (
     <div
@@ -137,20 +164,38 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-4 border-t border-slate-800 bg-slate-950/80 flex items-center justify-between">
+        <div className="px-6 py-4 border-t border-slate-800 bg-slate-950/80 flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs font-mono text-slate-400">
             {project.tier}
           </span>
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#00d2b4] text-[#080c14] font-bold text-xs hover:bg-opacity-90 transition-all shadow-md"
-          >
-            <GithubIcon className="w-4 h-4" />
-            <span>Open on GitHub</span>
-            <ExternalLinkIcon className="w-3.5 h-3.5" />
-          </a>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={handleCopyDirectLink}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all ${
+                copied
+                  ? 'border-[#00d2b4]/60 bg-[#00d2b4]/15 text-[#00d2b4]'
+                  : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-[#00d2b4]/50 hover:text-[#00d2b4]'
+              }`}
+            >
+              {copied ? (
+                <CheckIcon className="w-3.5 h-3.5 text-[#00d2b4]" />
+              ) : (
+                <CopyIcon className="w-3.5 h-3.5" />
+              )}
+              <span>{copied ? 'Copied!' : 'Copy Direct Link'}</span>
+            </button>
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#00d2b4] text-[#080c14] font-bold text-xs hover:bg-opacity-90 transition-all shadow-md"
+            >
+              <GithubIcon className="w-4 h-4" />
+              <span>Open on GitHub</span>
+              <ExternalLinkIcon className="w-3.5 h-3.5" />
+            </a>
+          </div>
         </div>
       </div>
     </div>

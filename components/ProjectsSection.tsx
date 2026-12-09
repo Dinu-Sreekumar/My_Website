@@ -1,13 +1,125 @@
-import React, { forwardRef, useState } from 'react';
+import React, { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
 import { projectsData } from '../data/index';
 import type { Project, ProjectCategory } from '../types/index';
 import ProjectCard from './ProjectCard';
 import ProjectDetailsModal from './ProjectDetailsModal';
-import { TerminalIcon, SparklesIcon } from './icons/index';
+import { TerminalIcon } from './icons/index';
+
+const VALID_CATEGORIES: ProjectCategory[] = [
+  'all',
+  'systems-ai',
+  'security-fl',
+  'fullstack-genai',
+  'data-science',
+];
+
+const isValidCategory = (value: string | null): value is ProjectCategory =>
+  value !== null && VALID_CATEGORIES.includes(value as ProjectCategory);
+
+const readUrlState = () => {
+  const searchParams = new URLSearchParams(window.location.search);
+  const hash = window.location.hash;
+  const hashQueryIndex = hash.indexOf('?');
+  const hashParams =
+    hashQueryIndex !== -1
+      ? new URLSearchParams(hash.slice(hashQueryIndex + 1))
+      : new URLSearchParams();
+
+  const rawCategory = searchParams.get('category') ?? hashParams.get('category');
+  const rawProject = searchParams.get('project') ?? hashParams.get('project');
+
+  const hasCategoryParam = isValidCategory(rawCategory);
+  const category: ProjectCategory = hasCategoryParam ? rawCategory : 'all';
+  const project = rawProject
+    ? projectsData.find((p) => p.id === rawProject) ?? null
+    : null;
+
+  return { category, project, hasCategoryParam };
+};
+
+const syncUrlParams = (
+  nextCategory: ProjectCategory,
+  nextProject: Project | null
+) => {
+  const url = new URL(window.location.href);
+
+  if (nextCategory !== 'all') {
+    url.searchParams.set('category', nextCategory);
+  } else {
+    url.searchParams.delete('category');
+  }
+
+  if (nextProject) {
+    url.searchParams.set('project', nextProject.id);
+  } else {
+    url.searchParams.delete('project');
+  }
+
+  if (url.hash.includes('?')) {
+    url.hash = url.hash.slice(0, url.hash.indexOf('?'));
+  }
+
+  window.history.replaceState(null, '', url.toString());
+};
 
 const ProjectsSection = forwardRef<HTMLDivElement>((_, ref) => {
-  const [activeCategory, setActiveCategory] = useState<ProjectCategory>('all');
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const initialStateRef = useRef<ReturnType<typeof readUrlState> | null>(null);
+  if (initialStateRef.current === null) {
+    initialStateRef.current = readUrlState();
+  }
+
+  const [activeCategory, setActiveCategory] = useState<ProjectCategory>(
+    initialStateRef.current.category
+  );
+  const [selectedProject, setSelectedProject] = useState<Project | null>(
+    initialStateRef.current.project
+  );
+
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const activeCategoryRef = useRef(activeCategory);
+  const selectedProjectRef = useRef(selectedProject);
+
+  activeCategoryRef.current = activeCategory;
+  selectedProjectRef.current = selectedProject;
+
+  const assignRef = (node: HTMLElement | null) => {
+    sectionRef.current = node;
+    if (typeof ref === 'function') {
+      ref(node as HTMLDivElement | null);
+    } else if (ref) {
+      ref.current = node as HTMLDivElement | null;
+    }
+  };
+
+  useEffect(() => {
+    if (initialStateRef.current?.hasCategoryParam) {
+      sectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    const handlePopState = () => {
+      const { category, project } = readUrlState();
+      setActiveCategory(category);
+      setSelectedProject(project);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const handleSelectCategory = (category: ProjectCategory) => {
+    setActiveCategory(category);
+    syncUrlParams(category, selectedProjectRef.current);
+  };
+
+  const handleOpenProject = (project: Project) => {
+    setSelectedProject(project);
+    syncUrlParams(activeCategoryRef.current, project);
+  };
+
+  const handleCloseProject = useCallback(() => {
+    setSelectedProject(null);
+    syncUrlParams(activeCategoryRef.current, null);
+  }, []);
 
   const filterTabs: { id: ProjectCategory; label: string }[] = [
     { id: 'all', label: 'All Projects' },
@@ -22,7 +134,7 @@ const ProjectsSection = forwardRef<HTMLDivElement>((_, ref) => {
     : projectsData.filter((p) => p.category === activeCategory);
 
   return (
-    <section ref={ref} id="projects" className="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80 bg-[#060910]">
+    <section ref={assignRef} id="projects" className="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80 bg-[#060910]">
       <div className="max-w-7xl mx-auto">
         
         {/* Section Header */}
@@ -44,7 +156,7 @@ const ProjectsSection = forwardRef<HTMLDivElement>((_, ref) => {
           {filterTabs.map((tab) => (
             <button
               key={tab.id}
-              onClick={() => setActiveCategory(tab.id)}
+              onClick={() => handleSelectCategory(tab.id)}
               className={`px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all duration-200 ${
                 activeCategory === tab.id
                   ? 'bg-gradient-to-r from-[#00d2b4] to-[#0ea5e9] text-[#080c14] font-extrabold shadow-lg shadow-[#00d2b4]/20 scale-105'
@@ -62,7 +174,7 @@ const ProjectsSection = forwardRef<HTMLDivElement>((_, ref) => {
             <ProjectCard
               key={project.id}
               project={project}
-              onOpenDetails={(p) => setSelectedProject(p)}
+              onOpenDetails={handleOpenProject}
             />
           ))}
         </div>
@@ -87,7 +199,7 @@ const ProjectsSection = forwardRef<HTMLDivElement>((_, ref) => {
       {/* Project Details Modal */}
       <ProjectDetailsModal
         project={selectedProject}
-        onClose={() => setSelectedProject(null)}
+        onClose={handleCloseProject}
       />
     </section>
   );
