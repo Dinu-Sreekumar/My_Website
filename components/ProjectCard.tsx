@@ -46,10 +46,15 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenDetails }) => 
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
+  const isSecurityProject = project.category === 'security-fl';
 
   return (
     <>
-      <div className="glass-card rounded-2xl flex flex-col overflow-hidden border border-slate-800/80 hover:border-[#00d2b4]/40 transition-all duration-300 group">
+      <div
+        className={`glass-card rounded-2xl flex flex-col overflow-hidden border border-slate-800/80 hover:border-[#00d2b4]/40 transition-all duration-300 group ${
+          isSecurityProject ? 'security-glitch-hover' : ''
+        }`}
+      >
         
         {/* Project Thumbnail / Carousel / Video Demo */}
         <div className="relative aspect-video w-full overflow-hidden bg-slate-950/80 border-b border-slate-800/80">
@@ -143,7 +148,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenDetails }) => 
           {/* Header Title & GitHub */}
           <div className="flex items-start justify-between gap-4 mb-2">
             <div>
-              <h3 className="text-xl font-bold text-white group-hover:text-[#00d2b4] transition-colors">
+              <h3
+                className={`text-xl font-bold text-white group-hover:text-[#00d2b4] transition-colors ${
+                  isSecurityProject ? 'security-glitch-target' : ''
+                }`}
+              >
                 {project.name}
               </h3>
               <p className="text-xs font-semibold text-cyan-400 mt-0.5">
@@ -195,16 +204,30 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenDetails }) => 
           </div>
 
           {/* Bottom Actions */}
-          <div className="mt-4 pt-3 flex items-center justify-between gap-3">
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00d2b4] hover:underline"
-            >
-              <span>View Source Code</span>
-              <ExternalLinkIcon className="w-3.5 h-3.5" />
-            </a>
+          <div className="mt-4 pt-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00d2b4] hover:underline"
+              >
+                <span>View Source Code</span>
+                <ExternalLinkIcon className="w-3.5 h-3.5" />
+              </a>
+
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20 hover:text-cyan-200 transition-colors"
+                >
+                  <span>Live Demo</span>
+                  <ExternalLinkIcon className="w-3.5 h-3.5" />
+                </a>
+              )}
+            </div>
 
             {onOpenDetails && (
               <button
