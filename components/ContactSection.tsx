@@ -1,6 +1,7 @@
 import React, { forwardRef, useState } from 'react';
 import { personalInfo } from '../data/index';
 import { GithubIcon, LinkedinIcon, MailIcon, CopyIcon, CheckIcon, LocationIcon } from './icons/index';
+import { MaskedHeading } from './animations/index';
 
 const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
   const [copied, setCopied] = useState(false);
@@ -30,9 +31,14 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
             <MailIcon className="w-3.5 h-3.5" />
             <span>LET'S CONNECT</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Get In <span className="gradient-text-primary">Touch</span>
-          </h2>
+          <MaskedHeading
+            variant="mask-rise"
+            className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight"
+            segments={[
+              { text: 'Get In' },
+              { text: 'Touch', highlight: true },
+            ]}
+          />
           <p className="text-slate-400 text-base sm:text-lg">
             Whether you're looking for an engineer specializing in low-latency systems and AI, or want to collaborate on research, my inbox is always open.
           </p>

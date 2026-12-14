@@ -4,6 +4,7 @@ import type { Project, ProjectCategory } from '../types/index';
 import ProjectCard from './ProjectCard';
 import ProjectDetailsModal from './ProjectDetailsModal';
 import { TerminalIcon } from './icons/index';
+import { MaskedHeading } from './animations/index';
 
 const VALID_CATEGORIES: ProjectCategory[] = [
   'all',
@@ -143,9 +144,14 @@ const ProjectsSection = forwardRef<HTMLDivElement>((_, ref) => {
             <TerminalIcon className="w-3.5 h-3.5" />
             <span>PORTFOLIO SHOWCASE</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Flagship & <span className="gradient-text-primary">Production Projects</span>
-          </h2>
+          <MaskedHeading
+            variant="mask-rise"
+            className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight"
+            segments={[
+              { text: 'Flagship &' },
+              { text: 'Production Projects', highlight: true },
+            ]}
+          />
           <p className="text-slate-400 text-base sm:text-lg">
             A curated collection of systems tools, federated learning intrusion detection pipelines, AI platforms, and data science implementations.
           </p>
@@ -187,7 +193,7 @@ const ProjectsSection = forwardRef<HTMLDivElement>((_, ref) => {
               href="https://github.com/Dinu-Sreekumar"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#00d2b4] font-bold hover:underline"
+              className="text-[#00d2b4] font-bold squiggle-link"
             >
               GitHub profile @Dinu-Sreekumar
             </a>

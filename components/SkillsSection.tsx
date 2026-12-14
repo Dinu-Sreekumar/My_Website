@@ -2,6 +2,7 @@ import React, { forwardRef, useState } from 'react';
 import { skillCategories } from '../data/index';
 import SkillCard from './SkillCard';
 import { CpuIcon } from './icons/index';
+import { MaskedHeading } from './animations/index';
 
 const SkillsSection = forwardRef<HTMLDivElement>((_, ref) => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -27,9 +28,14 @@ const SkillsSection = forwardRef<HTMLDivElement>((_, ref) => {
             <CpuIcon className="w-3.5 h-3.5" />
             <span>TECHNICAL CAPABILITIES</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Comprehensive <span className="gradient-text-primary">Technical Skillset</span>
-          </h2>
+          <MaskedHeading
+            variant="mask-rise"
+            className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight"
+            segments={[
+              { text: 'Comprehensive' },
+              { text: 'Technical Skillset', highlight: true },
+            ]}
+          />
           <p className="text-slate-400 text-base sm:text-lg">
             A breakdown of languages, systems programming interfaces, AI frameworks, and development toolchains.
           </p>

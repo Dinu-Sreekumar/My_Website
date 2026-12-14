@@ -8,6 +8,12 @@ import {
   SparklesIcon, 
   FileTextIcon 
 } from './icons/index';
+import {
+  ScrambleText,
+  RotatingRoleText,
+  CircularPathBadge,
+  CountUpMetric,
+} from './animations/index';
 
 interface HeroSectionProps {
   scrollToProjects: () => void;
@@ -108,17 +114,27 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                   Hi, I'm <span className="gradient-text-primary">{personalInfo.name}</span>
                 </h1>
                 <p className="text-xl sm:text-2xl font-bold text-slate-200">
-                  {personalInfo.roleTitle}
+                  <ScrambleText text={personalInfo.roleTitle} triggerOnMount duration={850} />
                 </p>
+                <div className="flex items-center justify-center lg:justify-start gap-2 text-sm sm:text-base font-mono font-semibold text-[#00d2b4]">
+                  <span className="text-slate-500 select-none" aria-hidden="true">&gt;_</span>
+                  <RotatingRoleText
+                    words={[
+                      'Systems Programmer',
+                      'Federated Edge AI Engineer',
+                      'Generative AI & Full-Stack Developer',
+                    ]}
+                  />
+                </div>
                 <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1">
                   <span className="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-cyan-400 border border-slate-700/60">
-                    MCA @ CUSAT
+                    <ScrambleText text="MCA @ CUSAT" triggerOnHover duration={450} />
                   </span>
                   <span className="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-emerald-400 border border-slate-700/60">
-                    Edge Federated AI
+                    <ScrambleText text="Edge Federated AI" triggerOnHover duration={450} />
                   </span>
                   <span className="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-indigo-400 border border-slate-700/60">
-                    Low-Latency Systems
+                    <ScrambleText text="Low-Latency Systems" triggerOnHover duration={450} />
                   </span>
                 </div>
               </div>
@@ -205,6 +221,10 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                     className="w-full h-full object-cover rounded-xl transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
+                <CircularPathBadge
+                  text="AVAILABLE FOR WORK · MCA @ CUSAT · "
+                  className="hidden sm:flex absolute -bottom-7 -right-7 z-20"
+                />
               </div>
 
               {/* Stats Highlights Ribbon */}
@@ -215,7 +235,7 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                     className="glass-card p-3.5 rounded-xl flex flex-col text-center"
                   >
                     <span className="text-xl sm:text-2xl font-black font-mono text-[#00d2b4]">
-                      {stat.value}
+                      <CountUpMetric value={stat.value} />
                     </span>
                     <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mt-0.5">
                       {stat.label}

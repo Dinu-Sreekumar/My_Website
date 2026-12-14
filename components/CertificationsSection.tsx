@@ -3,6 +3,7 @@ import { certificationsData } from '../data/index';
 import type { Certification } from '../types/index';
 import { AwardIcon, CheckCircleIcon, SparklesIcon, ArrowUpRightIcon } from './icons/index';
 import CertificateModal from './CertificateModal';
+import { MaskedHeading } from './animations/index';
 
 const CertificationsSection = forwardRef<HTMLDivElement>((_, ref) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -24,9 +25,14 @@ const CertificationsSection = forwardRef<HTMLDivElement>((_, ref) => {
             <AwardIcon className="w-3.5 h-3.5" />
             <span>CREDENTIALS & ACCREDITATIONS</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Verified <span className="gradient-text-primary">Certifications & Honors</span>
-          </h2>
+          <MaskedHeading
+            variant="mask-rise"
+            className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight"
+            segments={[
+              { text: 'Verified' },
+              { text: 'Certifications & Honors', highlight: true },
+            ]}
+          />
           <p className="text-slate-400 text-base sm:text-lg">
             Proctored exams, industry credentials, and distinctions across Generative AI, Cloud Infrastructure, and Machine Learning. Click any credential to preview certificate.
           </p>

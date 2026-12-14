@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { Project } from '../types/index';
 import { CloseIcon, GithubIcon, ExternalLinkIcon, CheckCircleIcon, CopyIcon, CheckIcon } from './icons/index';
+import { ScrambleText } from './animations/index';
 
 interface ProjectDetailsModalProps {
   project: Project | null;
@@ -73,7 +74,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
               {project.badge || project.categoryLabel}
             </span>
             <h3 className="text-xl font-bold text-white mt-1">
-              {project.name}
+              <ScrambleText duration={500} text={project.name} triggerOnMount />
             </h3>
             <p className="text-xs text-cyan-400 font-medium">
               {project.tagline}
@@ -185,6 +186,17 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
               )}
               <span>{copied ? 'Copied!' : 'Copy Direct Link'}</span>
             </button>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-bold text-xs hover:bg-cyan-500/25 hover:text-cyan-200 transition-all shadow-md"
+              >
+                <span>Live Demo</span>
+                <ExternalLinkIcon className="w-3.5 h-3.5" />
+              </a>
+            )}
             <a
               href={project.githubUrl}
               target="_blank"

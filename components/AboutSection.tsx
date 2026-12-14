@@ -1,6 +1,7 @@
 import React, { forwardRef } from 'react';
 import { educationsData } from '../data/index';
 import { GraduationCapIcon, TerminalIcon, CpuIcon, SparklesIcon, CheckCircleIcon } from './icons/index';
+import { MaskedHeading, ScrollRevealParagraph } from './animations/index';
 
 const AboutSection = forwardRef<HTMLDivElement>((_, ref) => {
   const pillars = [
@@ -8,20 +9,44 @@ const AboutSection = forwardRef<HTMLDivElement>((_, ref) => {
       title: "Low-Latency Systems",
       icon: TerminalIcon,
       color: "from-emerald-500 to-teal-500",
-      description: "Building zero-cloud POSIX-compliant CLI suites with direct SQLite Write-Ahead Logging (<5ms), raw TCP socket probes, and unprivileged Linux procfs introspection."
+      description: (
+        <>
+          Building zero-cloud POSIX-compliant CLI suites with direct{' '}
+          <span className="marker-highlight text-slate-100 font-medium">
+            SQLite Write-Ahead Logging (&lt;5ms)
+          </span>
+          , raw TCP socket probes, and unprivileged Linux procfs introspection.
+        </>
+      ),
     },
     {
       title: "Edge & Federated AI",
       icon: CpuIcon,
       color: "from-cyan-500 to-blue-500",
-      description: "Architecting decentralized, privacy-preserving machine learning using Flower (flwr) and TensorFlow for IoT threat detection and adversarial poisoning defense."
+      description: (
+        <>
+          Architecting decentralized,{' '}
+          <span className="marker-highlight text-slate-100 font-medium">
+            privacy-preserving machine learning
+          </span>{' '}
+          using Flower (flwr) and TensorFlow for IoT threat detection and adversarial poisoning defense.
+        </>
+      ),
     },
     {
       title: "GenAI & Full-Stack",
       icon: SparklesIcon,
       color: "from-indigo-500 to-purple-500",
-      description: "Developing scalable Next.js and FastAPI applications with Google Gemini 2.5 Flash RAG pipelines, Genkit AI backends, and responsive React 19 interfaces."
-    }
+      description: (
+        <>
+          Developing scalable Next.js and FastAPI applications with{' '}
+          <span className="marker-highlight text-slate-100 font-medium">
+            Google Gemini 2.5 Flash RAG pipelines
+          </span>
+          , Genkit AI backends, and responsive React 19 interfaces.
+        </>
+      ),
+    },
   ];
 
   return (
@@ -34,12 +59,20 @@ const AboutSection = forwardRef<HTMLDivElement>((_, ref) => {
             <SparklesIcon className="w-3.5 h-3.5" />
             <span>ENGINEERING PHILOSOPHY & EDUCATION</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Bridging <span className="gradient-text-primary">Systems Programming</span> and <span className="gradient-text-primary">Generative AI</span>
-          </h2>
-          <p className="text-slate-400 text-base sm:text-lg leading-relaxed">
-            I combine low-level Linux systems engineering and network telemetry with modern generative and federated machine learning to build robust, privacy-first software.
-          </p>
+          <MaskedHeading
+            variant="word-stagger"
+            className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight"
+            segments={[
+              { text: 'Bridging' },
+              { text: 'Systems Programming', highlight: true },
+              { text: 'and' },
+              { text: 'Generative AI', highlight: true },
+            ]}
+          />
+          <ScrollRevealParagraph
+            text="I combine low-level Linux systems engineering and network telemetry with modern generative and federated machine learning to build robust, privacy-first software."
+            className="text-base sm:text-lg leading-relaxed"
+          />
         </div>
 
         {/* 3 Core Technical Pillars */}

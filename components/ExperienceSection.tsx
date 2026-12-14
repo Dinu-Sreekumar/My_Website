@@ -1,6 +1,7 @@
 import React, { forwardRef } from 'react';
 import { experiencesData } from '../data/index';
 import { BriefcaseIcon, ExternalLinkIcon, CheckCircleIcon } from './icons/index';
+import { MaskedHeading } from './animations/index';
 
 const ExperienceSection = forwardRef<HTMLDivElement>((_, ref) => {
   return (
@@ -13,9 +14,14 @@ const ExperienceSection = forwardRef<HTMLDivElement>((_, ref) => {
             <BriefcaseIcon className="w-3.5 h-3.5" />
             <span>INDUSTRY & LEADERSHIP EXPERIENCE</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Work, Internships & <span className="gradient-text-primary">Technical Leadership</span>
-          </h2>
+          <MaskedHeading
+            variant="mask-rise"
+            className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight"
+            segments={[
+              { text: 'Work, Internships &' },
+              { text: 'Technical Leadership', highlight: true },
+            ]}
+          />
           <p className="text-slate-400 text-base sm:text-lg">
             Practical experience deploying production platforms, developing cross-platform UI architectures, and coordinating large-scale tech festivals.
           </p>
