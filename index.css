@@ -170,6 +170,8 @@ body {
 /* Glowing text and gradient badges */
 .gradient-text-primary {
   background: linear-gradient(135deg, #00d2b4 0%, #38bdf8 50%, #818cf8 100%);
+  background-size: 200% auto;
+  animation: gradientFlow 6s ease infinite;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -201,12 +203,143 @@ body {
   50% { opacity: 0.9; transform: scale(1.05); }
 }
 
+@keyframes gradientFlow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes roleSlotIn {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+
+@keyframes roleSlotOut {
+  from {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes cursorBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes rgbGlitch {
+  0% {
+    text-shadow: -1.5px 0 rgba(0, 210, 180, 0.75), 1.5px 0 rgba(244, 63, 94, 0.75);
+    transform: translate3d(0, 0, 0);
+  }
+  33% {
+    text-shadow: 1.5px 0 rgba(0, 210, 180, 0.75), -1.5px 0 rgba(244, 63, 94, 0.75);
+    transform: translate3d(-0.5px, 0, 0);
+  }
+  66% {
+    text-shadow: -1.5px 0 rgba(0, 210, 180, 0.75), 1.5px 0 rgba(244, 63, 94, 0.75);
+    transform: translate3d(0.5px, 0, 0);
+  }
+  100% {
+    text-shadow: none;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes squiggleShift {
+  from {
+    background-position: 0 100%;
+  }
+  to {
+    background-position: 20px 100%;
+  }
+}
+
 .animate-float {
   animation: float 6s ease-in-out infinite;
 }
 
 .animate-pulse-glow {
   animation: pulseGlow 4s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 18s linear infinite;
+}
+
+.animate-role-slot-in {
+  animation: roleSlotIn 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-role-slot-out {
+  animation: roleSlotOut 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-cursor-blink {
+  animation: cursorBlink 1s steps(2, start) infinite;
+}
+
+.security-glitch-hover:hover .security-glitch-target {
+  animation: rgbGlitch 0.35s steps(2, end);
+}
+
+.marker-highlight {
+  background-image: linear-gradient(
+    120deg,
+    rgba(0, 210, 180, 0.22) 0%,
+    rgba(14, 165, 233, 0.22) 100%
+  );
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 38%;
+  padding: 0 0.15em;
+  border-radius: 2px;
+}
+
+.squiggle-link {
+  display: inline-block;
+  padding-bottom: 4px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='6' viewBox='0 0 20 6'%3E%3Cpath d='M0 3 Q 5 0 10 3 T 20 3' fill='none' stroke='%2300d2b4' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  background-size: 20px 6px;
+}
+
+.squiggle-link:hover {
+  animation: squiggleShift 0.7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradient-text-primary {
+    animation: none;
+    background-position: 0% 50%;
+  }
+
+  .animate-spin-slow,
+  .animate-role-slot-in,
+  .animate-role-slot-out,
+  .animate-cursor-blink,
+  .security-glitch-hover:hover .security-glitch-target,
+  .squiggle-link:hover {
+    animation: none;
+  }
 }
 
 /* ==========================================================================
