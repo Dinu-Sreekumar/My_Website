@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { personalInfo, projectsData } from '../data/index';
 import type { ProjectCategory } from '../types/index';
 import { CloseIcon, TerminalIcon } from './icons/index';
+import { usePrefersReducedMotion } from './animations/usePrefersReducedMotion';
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -39,6 +40,64 @@ const VALID_CATEGORIES: ProjectCategory[] = [
   'fullstack-genai',
   'data-science',
 ];
+
+const TYPEWRITER_PROMPTS = [
+  'help',
+  'open devdesk',
+  'open argus-fl',
+  'projects systems-ai',
+  'goto certifications',
+  'resume',
+];
+
+const STATIC_PLACEHOLDER = 'Type a command (e.g. help, open argus, projects systems-ai)...';
+
+const useTypewriterPrompt = (active: boolean): string => {
+  const [promptIndex, setPromptIndex] = useState(0);
+  const [charIndex, setCharIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    if (!active) {
+      setPromptIndex(0);
+      setCharIndex(0);
+      setIsDeleting(false);
+      return;
+    }
+
+    const currentPrompt = TYPEWRITER_PROMPTS[promptIndex];
+    let delay = isDeleting ? 35 : 65;
+
+    if (!isDeleting && charIndex === currentPrompt.length) {
+      delay = 1400;
+    } else if (isDeleting && charIndex === 0) {
+      delay = 300;
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      if (!isDeleting) {
+        if (charIndex < currentPrompt.length) {
+          setCharIndex((prev) => prev + 1);
+        } else {
+          setIsDeleting(true);
+        }
+      } else if (charIndex > 0) {
+        setCharIndex((prev) => prev - 1);
+      } else {
+        setIsDeleting(false);
+        setPromptIndex((prev) => (prev + 1) % TYPEWRITER_PROMPTS.length);
+      }
+    }, delay);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [active, charIndex, isDeleting, promptIndex]);
+
+  if (!active) {
+    return '';
+  }
+
+  return TYPEWRITER_PROMPTS[promptIndex].slice(0, charIndex);
+};
 
 const HELP_LINES = [
   'help                         List available CLI commands',
@@ -81,6 +140,10 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [hasNavigated, setHasNavigated] = useState(false);
   const [outputLog, setOutputLog] = useState<OutputEntry[]>([]);
+
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const isTypewriterActive = isOpen && query === '' && !prefersReducedMotion;
+  const typedPlaceholder = useTypewriterPrompt(isTypewriterActive);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const outputIdRef = useRef(0);
@@ -605,18 +668,33 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
           <span className="font-mono text-xs sm:text-sm font-bold text-[#00d2b4] shrink-0 select-none">
             dinu@cusat:~$
           </span>
-          <input
-            ref={inputRef}
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={handleInputKeyDown}
-            placeholder='Type a command (e.g. help, open argus, projects systems-ai)...'
-            aria-label="Terminal command input"
-            spellCheck={false}
-            autoComplete="off"
-            className="w-full bg-transparent text-sm font-mono text-slate-100 placeholder-slate-500 focus:outline-none"
-          />
+          <div className="relative flex-1 min-w-0 flex items-center">
+            {isTypewriterActive && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 flex items-center text-sm font-mono text-slate-500 overflow-hidden whitespace-nowrap"
+              >
+                <span className="truncate">{typedPlaceholder}</span>
+                <span className="inline-block w-2 h-4 ml-0.5 bg-[#00d2b4]/80 animate-cursor-blink shrink-0" />
+              </div>
+            )}
+            <input
+              ref={inputRef}
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={handleInputKeyDown}
+              placeholder={STATIC_PLACEHOLDER}
+              aria-label="Terminal command input"
+              spellCheck={false}
+              autoComplete="off"
+              className={`w-full bg-transparent text-sm font-mono text-slate-100 focus:outline-none ${
+                prefersReducedMotion
+                  ? 'placeholder-slate-500 caret-[#00d2b4]'
+                  : `placeholder-transparent ${query === '' ? 'caret-transparent' : 'caret-[#00d2b4]'}`
+              }`}
+            />
+          </div>
         </div>
 
         {outputLog.length > 0 && (
