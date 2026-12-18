@@ -30,6 +30,7 @@ const Header: React.FC<HeaderProps> = ({
   const [activeSection, setActiveSection] = useState<string>('about');
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
+  const [isNavMinimized, setIsNavMinimized] = useState(false);
 
   const headerRef = useRef<HTMLElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
@@ -94,6 +95,16 @@ const Header: React.FC<HeaderProps> = ({
   useLayoutEffect(() => {
     renderedOffsetRef.current = offset;
   }, [offset]);
+
+  useLayoutEffect(() => {
+    setOffset((prev) => {
+      const clamped = clampOffset(prev.x, prev.y, prev);
+      if (clamped.x === prev.x && clamped.y === prev.y) {
+        return prev;
+      }
+      return clamped;
+    });
+  }, [isNavMinimized]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -386,81 +397,135 @@ const Header: React.FC<HeaderProps> = ({
             ? 'none'
             : 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
-        className={`fixed right-3 xl:right-6 top-1/2 z-40 hidden lg:flex flex-col liquid-glass border rounded-2xl p-1.5 gap-1 select-none min-w-[135px] touch-none ${
-          isDragging ? 'cursor-grabbing' : ''
-        }`}
+        className={`fixed right-3 xl:right-6 top-1/2 z-40 hidden lg:flex flex-col liquid-glass border rounded-2xl p-1.5 select-none touch-none ${
+          isNavMinimized ? '' : 'gap-1 min-w-[135px]'
+        } ${isDragging ? 'cursor-grabbing' : ''}`}
       >
-        <div
-          onDoubleClick={handleResetNavPosition}
-          title="Drag to move · Double-click to reset"
-          className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-slate-400 hover:text-slate-200 font-bold border-b border-slate-800/80 mb-0.5 flex items-center justify-between w-full cursor-grab active:cursor-grabbing rounded-t-xl hover:bg-white/[0.04] transition-colors"
-        >
-          <span className="flex items-center gap-1.5">
-            <span className="grid grid-cols-2 gap-[2px] opacity-60" aria-hidden="true">
-              <span className="w-[2px] h-[2px] rounded-full bg-current" />
-              <span className="w-[2px] h-[2px] rounded-full bg-current" />
-              <span className="w-[2px] h-[2px] rounded-full bg-current" />
-              <span className="w-[2px] h-[2px] rounded-full bg-current" />
-              <span className="w-[2px] h-[2px] rounded-full bg-current" />
-              <span className="w-[2px] h-[2px] rounded-full bg-current" />
-            </span>
-            <span>NAV</span>
-          </span>
-          <span className="flex items-center gap-1.5">
-            {(offset.x !== 0 || offset.y !== 0) && (
-              <button
-                type="button"
-                title="Reset nav position"
-                aria-label="Reset navigation pill position"
-                onPointerDown={(e) => e.stopPropagation()}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleResetNavPosition();
-                }}
-                className="p-0.5 rounded text-slate-400 hover:text-[#00d2b4] hover:bg-[#00d2b4]/10 transition-colors cursor-pointer"
-              >
-                <svg
-                  className="w-3 h-3"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2.25}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-                  <path d="M3 3v5h5" />
-                </svg>
-              </button>
-            )}
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00d2b4] animate-pulse" />
-          </span>
-        </div>
-
-        {navItems.map((item) => {
-          const isActive = activeSection === item.id;
-          return (
-            <button
-              key={item.label}
-              onClick={item.action}
-              className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center justify-between gap-3 text-left group ${
-                isActive
-                  ? 'bg-[#00d2b4]/15 text-[#00d2b4] font-bold border border-[#00d2b4]/30 shadow-sm shadow-[#00d2b4]/10'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-800/70 border border-transparent'
-              }`}
+        {isNavMinimized ? (
+          <button
+            type="button"
+            onClick={() => setIsNavMinimized(false)}
+            aria-expanded={!isNavMinimized}
+            aria-label="Expand navigation pill"
+            title="Click to expand navigation · Drag to move"
+            className={`relative p-0.5 rounded-xl group focus:outline-none focus:ring-2 focus:ring-[#00d2b4]/60 ${
+              isDragging ? 'cursor-grabbing' : 'cursor-grab'
+            }`}
+          >
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#00d2b4] via-[#0ea5e9] to-[#6366f1] p-[2px] transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(0,210,180,0.5)]">
+              <div className="w-full h-full bg-[#080c14] rounded-[10px] flex items-center justify-center">
+                <span className="font-sans font-black text-sm tracking-tight text-[#00d2b4] select-none">
+                  DS
+                </span>
+              </div>
+            </div>
+            <span
+              aria-hidden="true"
+              className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#00d2b4] border-2 border-[#080c14] shadow-[0_0_8px_#00d2b4] animate-pulse"
+            />
+          </button>
+        ) : (
+          <>
+            <div
+              onDoubleClick={handleResetNavPosition}
+              title="Drag to move · Double-click to reset"
+              className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-slate-400 hover:text-slate-200 font-bold border-b border-slate-800/80 mb-0.5 flex items-center justify-between w-full cursor-grab active:cursor-grabbing rounded-t-xl hover:bg-white/[0.04] transition-colors"
             >
-              <span className="tracking-tight">{item.label}</span>
-              <span
-                className={`w-1.5 h-1.5 rounded-full transition-all duration-200 flex-shrink-0 ${
-                  isActive
-                    ? 'bg-[#00d2b4] scale-125 shadow-[0_0_8px_#00d2b4]'
-                    : 'bg-slate-600 group-hover:bg-[#00d2b4]'
-                }`}
-              />
-            </button>
-          );
-        })}
+              <span className="flex items-center gap-1.5">
+                <span className="grid grid-cols-2 gap-[2px] opacity-60" aria-hidden="true">
+                  <span className="w-[2px] h-[2px] rounded-full bg-current" />
+                  <span className="w-[2px] h-[2px] rounded-full bg-current" />
+                  <span className="w-[2px] h-[2px] rounded-full bg-current" />
+                  <span className="w-[2px] h-[2px] rounded-full bg-current" />
+                  <span className="w-[2px] h-[2px] rounded-full bg-current" />
+                  <span className="w-[2px] h-[2px] rounded-full bg-current" />
+                </span>
+                <span>NAV</span>
+              </span>
+              <span className="flex items-center gap-1.5">
+                {(offset.x !== 0 || offset.y !== 0) && (
+                  <button
+                    type="button"
+                    title="Reset nav position"
+                    aria-label="Reset navigation pill position"
+                    onPointerDown={(e) => e.stopPropagation()}
+                    onDoubleClick={(e) => e.stopPropagation()}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleResetNavPosition();
+                    }}
+                    className="p-0.5 rounded text-slate-400 hover:text-[#00d2b4] hover:bg-[#00d2b4]/10 transition-colors cursor-pointer"
+                  >
+                    <svg
+                      className="w-3 h-3"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={2.25}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                      <path d="M3 3v5h5" />
+                    </svg>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  title="Minimize to DS icon"
+                  aria-label="Minimize navigation pill"
+                  aria-expanded={!isNavMinimized}
+                  onPointerDown={(e) => e.stopPropagation()}
+                  onDoubleClick={(e) => e.stopPropagation()}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIsNavMinimized(true);
+                  }}
+                  className="p-0.5 rounded text-slate-400 hover:text-[#00d2b4] hover:bg-[#00d2b4]/10 transition-colors cursor-pointer"
+                >
+                  <svg
+                    className="w-3 h-3"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2.25}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                  </svg>
+                </button>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#00d2b4] animate-pulse" />
+              </span>
+            </div>
+
+            {navItems.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <button
+                  key={item.label}
+                  onClick={item.action}
+                  className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center justify-between gap-3 text-left group ${
+                    isActive
+                      ? 'bg-[#00d2b4]/15 text-[#00d2b4] font-bold border border-[#00d2b4]/30 shadow-sm shadow-[#00d2b4]/10'
+                      : 'text-slate-300 hover:text-white hover:bg-slate-800/70 border border-transparent'
+                  }`}
+                >
+                  <span className="tracking-tight">{item.label}</span>
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full transition-all duration-200 flex-shrink-0 ${
+                      isActive
+                        ? 'bg-[#00d2b4] scale-125 shadow-[0_0_8px_#00d2b4]'
+                        : 'bg-slate-600 group-hover:bg-[#00d2b4]'
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </>
+        )}
       </nav>
     </>
   );
