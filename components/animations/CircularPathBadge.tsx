@@ -4,19 +4,21 @@ interface CircularPathBadgeProps {
   text: string;
   size?: number;
   className?: string;
+  style?: React.CSSProperties;
 }
 
 export const CircularPathBadge: React.FC<CircularPathBadgeProps> = ({
   text,
   size = 96,
   className = '',
+  style,
 }) => {
   const pathId = useId();
 
   return (
     <div
       aria-hidden="true"
-      style={{ width: size, height: size }}
+      style={{ width: size, height: size, ...style }}
       className={`pointer-events-none select-none rounded-full bg-[#080c14]/85 backdrop-blur-md border border-[#00d2b4]/30 shadow-[0_0_24px_rgba(0,210,180,0.2)] flex items-center justify-center ${className}`}
     >
       <svg
