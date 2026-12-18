@@ -1,7 +1,11 @@
 import React, { forwardRef } from 'react';
 import { educationsData } from '../data/index';
 import { GraduationCapIcon, TerminalIcon, CpuIcon, SparklesIcon, CheckCircleIcon } from './icons/index';
-import { MaskedHeading, ScrollRevealParagraph } from './animations/index';
+import {
+  MaskedHeading,
+  ScrollRevealParagraph,
+  ExplodedArchitectureStack,
+} from './animations/index';
 
 const AboutSection = forwardRef<HTMLDivElement>((_, ref) => {
   const pillars = [
@@ -76,7 +80,7 @@ const AboutSection = forwardRef<HTMLDivElement>((_, ref) => {
         </div>
 
         {/* 3 Core Technical Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
           {pillars.map((pillar) => {
             const Icon = pillar.icon;
             return (
@@ -99,6 +103,8 @@ const AboutSection = forwardRef<HTMLDivElement>((_, ref) => {
             );
           })}
         </div>
+
+        <ExplodedArchitectureStack className="mb-20" />
 
         {/* Education Timeline / Cards */}
         <div className="space-y-8">
