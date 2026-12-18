@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { Project } from '../types/index';
 import { CloseIcon, GithubIcon, ExternalLinkIcon, CheckCircleIcon, CopyIcon, CheckIcon } from './icons/index';
-import { ScrambleText } from './animations/index';
+import { ScrambleText, BeforeAfterSlider } from './animations/index';
 
 interface ProjectDetailsModalProps {
   project: Project | null;
@@ -10,10 +10,12 @@ interface ProjectDetailsModalProps {
 
 const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onClose }) => {
   const [copied, setCopied] = useState(false);
+  const [compareIndices, setCompareIndices] = useState<[number, number]>([0, 1]);
   const copyTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
     setCopied(false);
+    setCompareIndices([0, 1]);
     return () => {
       if (copyTimeoutRef.current !== null) {
         window.clearTimeout(copyTimeoutRef.current);
@@ -55,6 +57,26 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
     } catch {
     }
   };
+
+  const selectComparisonSlot = (slot: 'before' | 'after', index: number) => {
+    setCompareIndices(([prevBefore, prevAfter]) => {
+      if (slot === 'before') {
+        if (index === prevBefore) return [prevBefore, prevAfter];
+        return index === prevAfter ? [index, prevBefore] : [index, prevAfter];
+      }
+      if (index === prevAfter) return [prevBefore, prevAfter];
+      return index === prevBefore ? [prevAfter, index] : [prevBefore, index];
+    });
+  };
+
+  const images = project.images ?? [];
+  const safeBeforeIdx = compareIndices[0] < images.length ? compareIndices[0] : 0;
+  const safeAfterIdx =
+    compareIndices[1] < images.length
+      ? compareIndices[1]
+      : images.length > 1
+      ? 1
+      : 0;
 
   return (
     <div
@@ -108,10 +130,74 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
                 Your browser does not support the video tag.
               </video>
             </div>
-          ) : project.images && project.images.length > 0 ? (
+          ) : images.length >= 2 ? (
+            <div className="space-y-3">
+              <BeforeAfterSlider
+                key={project.id}
+                beforeImage={images[safeBeforeIdx]}
+                afterImage={images[safeAfterIdx]}
+                beforeLabel={`View ${String(safeBeforeIdx + 1).padStart(2, '0')}`}
+                afterLabel={`View ${String(safeAfterIdx + 1).padStart(2, '0')}`}
+                alt={project.name}
+                className="max-h-80"
+              />
+              {images.length > 2 && (
+                <div className="flex flex-wrap items-center justify-between gap-3 px-1">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#00d2b4] font-bold mr-1">
+                      Left:
+                    </span>
+                    {images.map((img, idx) => (
+                      <button
+                        key={`left-${img}-${idx}`}
+                        type="button"
+                        onClick={() => selectComparisonSlot('before', idx)}
+                        aria-label={`Set View ${String(idx + 1).padStart(2, '0')} as left comparison image`}
+                        aria-pressed={safeBeforeIdx === idx}
+                        className={`relative w-11 h-7 rounded-md overflow-hidden border transition-all ${
+                          safeBeforeIdx === idx
+                            ? 'border-[#00d2b4] ring-1 ring-[#00d2b4]/50 scale-105'
+                            : 'border-slate-800 opacity-60 hover:opacity-100 hover:border-slate-600'
+                        }`}
+                      >
+                        <img src={img} alt="" className="w-full h-full object-cover" />
+                        <span className="absolute bottom-0 right-0 px-1 text-[9px] font-mono font-bold bg-[#080c14]/85 text-slate-200">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-400 font-bold mr-1">
+                      Right:
+                    </span>
+                    {images.map((img, idx) => (
+                      <button
+                        key={`right-${img}-${idx}`}
+                        type="button"
+                        onClick={() => selectComparisonSlot('after', idx)}
+                        aria-label={`Set View ${String(idx + 1).padStart(2, '0')} as right comparison image`}
+                        aria-pressed={safeAfterIdx === idx}
+                        className={`relative w-11 h-7 rounded-md overflow-hidden border transition-all ${
+                          safeAfterIdx === idx
+                            ? 'border-cyan-400 ring-1 ring-cyan-400/50 scale-105'
+                            : 'border-slate-800 opacity-60 hover:opacity-100 hover:border-slate-600'
+                        }`}
+                      >
+                        <img src={img} alt="" className="w-full h-full object-cover" />
+                        <span className="absolute bottom-0 right-0 px-1 text-[9px] font-mono font-bold bg-[#080c14]/85 text-slate-200">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : images.length === 1 ? (
             <div className="relative rounded-xl overflow-hidden border border-slate-800 bg-slate-950 aspect-video max-h-72">
               <img
-                src={project.images[0]}
+                src={images[0]}
                 alt={project.name}
                 className="w-full h-full object-cover"
               />
