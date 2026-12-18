@@ -4,7 +4,7 @@ import type { Project, ProjectCategory } from '../types/index';
 import ProjectCard from './ProjectCard';
 import ProjectDetailsModal from './ProjectDetailsModal';
 import { TerminalIcon } from './icons/index';
-import { MaskedHeading } from './animations/index';
+import { MaskedHeading, AsciiTelemetryCanvas } from './animations/index';
 
 const VALID_CATEGORIES: ProjectCategory[] = [
   'all',
@@ -134,6 +134,8 @@ const ProjectsSection = forwardRef<HTMLDivElement>((_, ref) => {
     ? projectsData
     : projectsData.filter((p) => p.category === activeCategory);
 
+  const argusProject = projectsData.find((p) => p.id === 'argus-fl') ?? null;
+
   return (
     <section ref={assignRef} id="projects" className="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80 bg-[#060910]">
       <div className="max-w-7xl mx-auto">
@@ -156,6 +158,13 @@ const ProjectsSection = forwardRef<HTMLDivElement>((_, ref) => {
             A curated collection of systems tools, federated learning intrusion detection pipelines, AI platforms, and data science implementations.
           </p>
         </div>
+
+        <AsciiTelemetryCanvas
+          className="mb-10"
+          onOpenArgusSpecs={
+            argusProject ? () => handleOpenProject(argusProject) : undefined
+          }
+        />
 
         {/* Filter Tabs */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
