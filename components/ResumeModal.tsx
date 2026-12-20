@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { personalInfo, educationsData, experiencesData, projectsData, certificationsData, skillCategories } from '../data/index';
-import { CloseIcon, FileTextIcon, MailIcon, GithubIcon, LinkedinIcon, LocationIcon, CheckCircleIcon } from './icons/index';
+import { CloseIcon, FileTextIcon, LocationIcon } from './icons/index';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -56,13 +56,13 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
       aria-modal="true"
     >
       <div
-        className="resume-modal-dialog relative max-w-4xl w-full max-h-[92vh] bg-slate-900 border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xl flex flex-col animate-zoomIn"
+        className="resume-modal-dialog relative max-w-4xl w-full max-h-[92vh] bg-[#0d1320] border border-slate-700/80 rounded-lg overflow-hidden shadow-xl flex flex-col animate-zoomIn"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header toolbar (Hidden during print) */}
-        <div className="no-print flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/90 flex-shrink-0">
+        <div className="no-print flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-[#080c14] flex-shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="p-1.5 rounded-lg bg-[#00d2b4]/10 text-[#00d2b4]">
+            <div className="p-1.5 rounded-md bg-[#00d2b4]/10 text-[#00d2b4]">
               <FileTextIcon className="w-5 h-5" />
             </div>
             <div>
@@ -78,13 +78,13 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
           <div className="flex items-center gap-2">
             <button
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#00d2b4] hover:bg-[#00d2b4]/90 text-xs font-bold text-[#080c14] transition-all shadow-md active:scale-95"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#00d2b4] hover:bg-[#00bda2] text-xs font-bold text-[#080c14] transition-colors active:scale-95"
             >
               <span>Print / Save PDF</span>
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+              className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
               aria-label="Close resume view"
             >
               <CloseIcon className="w-5 h-5" />
@@ -123,7 +123,7 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
 
             {/* Links row */}
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs font-mono text-slate-400 print:text-slate-700 mt-4 pt-3 border-t border-slate-800/80 print:border-slate-200">
-              <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="text-cyan-400 print:text-teal-700 hover:underline font-semibold">
+              <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="text-[#00d2b4] print:text-teal-700 hover:underline font-semibold">
                 linkedin.com/in/dinu-sreekumar
               </a>
               <span>·</span>
@@ -138,7 +138,7 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
             <h2 className="page-break-after-avoid text-xs font-mono font-bold uppercase tracking-wider text-[#00d2b4] print:text-teal-800 mb-2 border-b border-slate-800 print:border-slate-300 pb-1">
               CAREER OBJECTIVE
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 print:text-slate-800 leading-relaxed bg-slate-900/60 print:bg-slate-50 p-4 rounded-xl border border-slate-800/80 print:border-slate-200 font-normal">
+            <p className="text-xs sm:text-sm text-slate-300 print:text-slate-800 leading-relaxed bg-[#080c14]/70 print:bg-slate-50 p-4 rounded-md border border-slate-800/80 print:border-slate-200 font-normal">
               Aspiring Software Engineer and Data Analyst with a comprehensive background in Full Stack Development, Systems Programming, Generative AI, and Data Science. Proficient in building high-volume, low-latency applications and implementing AI-driven solutions using Python, Next.js, FastAPI, and Google Gemini. Eager to leverage a diverse portfolio of 12+ projects and 15+ certifications to solve complex technical challenges.
             </p>
           </div>
@@ -148,9 +148,9 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
             <h2 className="page-break-after-avoid text-xs font-mono font-bold uppercase tracking-wider text-[#00d2b4] print:text-teal-800 mb-3 border-b border-slate-800 print:border-slate-300 pb-1">
               EDUCATION
             </h2>
-            <div className="space-y-4">
+            <div className="divide-y divide-slate-800/70 print:divide-slate-200">
               {educationsData.map((edu) => (
-                <div key={edu.id} className="page-break-avoid flex flex-col sm:flex-row sm:items-start justify-between gap-1 border-l-2 border-[#00d2b4] print:border-teal-700 pl-3 py-0.5">
+                <div key={edu.id} className="page-break-avoid flex flex-col sm:flex-row sm:items-start justify-between gap-1 py-2.5 first:pt-0 last:pb-0">
                   <div>
                     <h3 className="font-bold text-white print:text-slate-900 text-sm">
                       {edu.degree}
@@ -160,7 +160,7 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
                     </p>
                   </div>
                   <div className="text-left sm:text-right flex-shrink-0">
-                    <span className="text-xs font-mono font-bold text-[#00d2b4] print:text-teal-800 bg-[#00d2b4]/10 print:bg-teal-50 px-2 py-0.5 rounded border border-[#00d2b4]/20 print:border-teal-200">
+                    <span className="text-xs font-mono font-bold text-[#00d2b4] print:text-teal-800 bg-[#00d2b4]/10 print:bg-teal-50 px-2 py-0.5 rounded-md border border-[#00d2b4]/20 print:border-teal-200">
                       {edu.score}
                     </span>
                     <p className="text-[11px] font-mono text-slate-400 print:text-slate-500 mt-0.5">{edu.period}</p>
@@ -177,7 +177,7 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
             </h2>
             <div className="space-y-4">
               {experiencesData.map((exp) => (
-                <div key={exp.id} className="page-break-avoid p-4 rounded-xl bg-slate-900/40 print:bg-slate-50 border border-slate-800 print:border-slate-200">
+                <div key={exp.id} className="page-break-avoid p-4 rounded-md bg-[#080c14]/60 print:bg-slate-50 border border-slate-800 print:border-slate-200">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
                     <div>
                       <h3 className="font-bold text-white print:text-slate-900 text-sm">
@@ -207,12 +207,12 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
 
             {/* Tier 1 Flagship */}
             <div className="space-y-4">
-              <span className="text-[11px] font-mono font-bold text-amber-400 print:text-amber-800 uppercase tracking-wider block">
+              <span className="text-[11px] font-mono font-bold text-slate-200 print:text-slate-800 uppercase tracking-wider block">
                 Tier 1: Enterprise, Systems & AI Solutions
               </span>
               
               {projectsData.filter(p => p.tier.includes('Tier 1')).map((proj) => (
-                <div key={proj.id} className="page-break-avoid border-l-2 border-[#00d2b4] print:border-teal-700 pl-3 py-1 bg-slate-900/20 print:bg-transparent">
+                <div key={proj.id} className="page-break-avoid pb-3 border-b border-slate-800/60 last:border-b-0 last:pb-0 print:border-slate-200 py-1 print:bg-transparent">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-bold text-white print:text-slate-900 text-xs sm:text-sm">
                       {proj.name}
@@ -247,12 +247,12 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
 
             {/* Tier 2 & 3 Data Science & Utilities */}
             <div className="mt-6 space-y-4">
-              <span className="text-[11px] font-mono font-bold text-cyan-400 print:text-cyan-800 uppercase tracking-wider block">
+              <span className="text-[11px] font-mono font-bold text-slate-300 print:text-slate-800 uppercase tracking-wider block">
                 Tier 2 & 3: Data Science, Analytics & Computer Vision
               </span>
 
               {projectsData.filter(p => !p.tier.includes('Tier 1')).slice(0, 4).map((proj) => (
-                <div key={proj.id} className="page-break-avoid border-l-2 border-slate-700 print:border-slate-300 pl-3 py-1">
+                <div key={proj.id} className="page-break-avoid pb-3 border-b border-slate-800/60 last:border-b-0 last:pb-0 print:border-slate-200 py-1">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-bold text-white print:text-slate-900 text-xs sm:text-sm">
                       {proj.name}
@@ -275,22 +275,12 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
               TECHNICAL SKILLS
             </h2>
             <div className="space-y-2 text-xs">
-              <div className="flex flex-col sm:flex-row gap-1 sm:gap-2">
-                <span className="font-bold text-white print:text-slate-900 w-36 flex-shrink-0">Languages:</span>
-                <span className="text-slate-300 print:text-slate-700">Python, C, TypeScript, JavaScript, SQL (SQLite), Bash/Shell, Dart, HTML/CSS.</span>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-1 sm:gap-2">
-                <span className="font-bold text-white print:text-slate-900 w-36 flex-shrink-0">Frameworks & Libs:</span>
-                <span className="text-slate-300 print:text-slate-700">Next.js (App Router), FastAPI, React (18/19), Flask, Socket.IO, TailwindCSS, Flutter, Streamlit, Flower (FL), TensorFlow, PyTorch, Scikit-learn, Pandas, NFStream, Scapy, OpenCV, MediaPipe, psutil.</span>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-1 sm:gap-2">
-                <span className="font-bold text-white print:text-slate-900 w-36 flex-shrink-0">Tools & Systems:</span>
-                <span className="text-slate-300 print:text-slate-700">Linux (POSIX, procfs, Kali), Docker, Git/GitHub, SQLite WAL, GNU Make, PyInstaller, VS Code, Google Colab, Jupyter Notebook, Google Genkit.</span>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-1 sm:gap-2">
-                <span className="font-bold text-white print:text-slate-900 w-36 flex-shrink-0">Cloud Services:</span>
-                <span className="text-slate-300 print:text-slate-700">Google Cloud (Gemini API), Microsoft Azure (AI-900 Fundamentals), AWS (Basic).</span>
-              </div>
+              {skillCategories.map((cat) => (
+                <div key={cat.title} className="flex flex-col sm:flex-row gap-1 sm:gap-2">
+                  <span className="font-bold text-white print:text-slate-900 sm:w-48 flex-shrink-0">{cat.title}:</span>
+                  <span className="text-slate-300 print:text-slate-700">{cat.skills.map((s) => s.name).join(', ')}.</span>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -301,13 +291,13 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               {certificationsData.slice(0, 10).map((c) => (
-                <div key={c.id} className="p-2.5 rounded-lg bg-slate-900/60 print:bg-slate-50 border border-slate-800 print:border-slate-200 flex items-start gap-2">
-                  <CheckCircleIcon className="w-4 h-4 text-[#00d2b4] print:text-teal-700 flex-shrink-0 mt-0.5" />
+                <div key={c.id} className="p-2.5 rounded-md bg-[#080c14]/60 print:bg-slate-50 border border-slate-800 print:border-slate-200 flex items-start gap-2">
+                  <span className="text-[#00d2b4] print:text-teal-700 font-mono leading-snug flex-shrink-0" aria-hidden="true">›</span>
                   <div>
                     <span className="font-bold text-white print:text-slate-900 block">{c.title}</span>
                     <span className="text-[11px] text-slate-400 print:text-slate-600">{c.issuer}</span>
                     {c.scoreOrDistinction && (
-                      <span className="text-[10px] font-mono text-cyan-400 print:text-teal-800 block mt-0.5">
+                      <span className="text-[10px] font-mono text-slate-300 print:text-teal-800 block mt-0.5">
                         {c.scoreOrDistinction}
                       </span>
                     )}
@@ -337,20 +327,20 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
         </div>
 
         {/* Modal Footer (Hidden during print) */}
-        <div className="no-print px-6 py-4 border-t border-slate-800 bg-slate-950/90 flex flex-wrap items-center justify-between gap-3 flex-shrink-0">
+        <div className="no-print px-6 py-4 border-t border-slate-800 bg-[#080c14] flex flex-wrap items-center justify-between gap-3 flex-shrink-0">
           <span className="text-xs text-slate-400 font-mono">
             {personalInfo.email}
           </span>
           <div className="flex items-center gap-3">
             <button
               onClick={handlePrint}
-              className="px-4 py-2 rounded-xl bg-[#00d2b4] text-[#080c14] font-bold text-xs hover:bg-[#00d2b4]/90 transition-all shadow-md active:scale-95"
+              className="px-4 py-2 rounded-md bg-[#00d2b4] text-[#080c14] font-bold text-xs hover:bg-[#00bda2] transition-colors active:scale-95"
             >
               Print / Save PDF
             </button>
             <button
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300"
+              className="px-4 py-2 rounded-md bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition-colors"
             >
               Close
             </button>

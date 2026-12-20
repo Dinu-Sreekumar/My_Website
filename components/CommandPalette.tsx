@@ -639,25 +639,18 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
       aria-label="CLI Command Palette"
     >
       <div
-        className="liquid-glass relative w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl animate-zoomIn"
+        className="liquid-glass relative w-full max-w-2xl rounded-lg overflow-hidden shadow-xl animate-zoomIn"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-800/80 bg-[#080c14]/70">
-          <div className="flex items-center gap-2.5">
-            <div className="flex items-center gap-1.5" aria-hidden="true">
-              <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
-            </div>
-            <div className="flex items-center gap-1.5 text-xs font-mono text-slate-400">
-              <TerminalIcon className="w-3.5 h-3.5 text-[#00d2b4]" />
-              <span>dinu@cusat:~</span>
-            </div>
+          <div className="flex items-center gap-1.5 text-xs font-mono text-slate-400">
+            <TerminalIcon className="w-3.5 h-3.5 text-[#00d2b4]" />
+            <span>dinu@cusat:~</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/70 transition-colors"
+            className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800/70 transition-colors"
             aria-label="Close command palette"
           >
             <CloseIcon className="w-4 h-4" />
@@ -727,7 +720,7 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
           {filteredCommands.length === 0 ? (
             <div className="px-3 py-6 text-center font-mono text-xs text-slate-400">
               No matching suggestions. Press{' '}
-              <kbd className="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200">
+              <kbd className="px-1.5 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-200">
                 Enter
               </kbd>{' '}
               to execute or type <span className="text-[#00d2b4]">help</span>.
@@ -745,7 +738,7 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
                       setHasNavigated(true);
                     }}
                     onClick={entry.run}
-                    className={`w-full px-3 py-2 rounded-xl text-left flex items-center justify-between gap-3 transition-colors ${
+                    className={`w-full px-3 py-2 rounded-md text-left flex items-center justify-between gap-3 transition-colors ${
                       isSelected
                         ? 'bg-[#00d2b4]/15 border border-[#00d2b4]/35 text-white'
                         : 'border border-transparent text-slate-300 hover:bg-slate-800/50'
@@ -759,7 +752,7 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
                         {entry.description}
                       </span>
                     </div>
-                    <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900/90 border border-slate-800 text-slate-400 shrink-0">
+                    <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-900/90 border border-slate-800 text-slate-400 shrink-0">
                       {entry.group}
                     </span>
                   </button>

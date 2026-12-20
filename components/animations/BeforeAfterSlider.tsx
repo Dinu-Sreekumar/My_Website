@@ -112,7 +112,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
       onPointerUp={finishDrag}
       onPointerCancel={finishDrag}
       onKeyDown={handleKeyDown}
-      className={`relative aspect-video overflow-hidden rounded-xl border border-slate-800 bg-slate-950 select-none touch-none cursor-ew-resize focus:outline-none focus:ring-2 focus:ring-[#00d2b4]/60 ${className}`}
+      className={`relative aspect-video overflow-hidden rounded-lg border border-slate-800 bg-slate-950 select-none touch-none cursor-ew-resize focus:outline-none focus:ring-2 focus:ring-[#00d2b4]/60 ${className}`}
     >
       <img
         src={afterImage}
@@ -129,11 +129,11 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
         className="absolute inset-0 w-full h-full object-cover pointer-events-none"
       />
 
-      <span className="pointer-events-none absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md text-[11px] font-mono font-bold bg-[#080c14]/85 text-[#00d2b4] border border-[#00d2b4]/35 backdrop-blur-md shadow-md">
+      <span className="pointer-events-none absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md text-[11px] font-mono font-bold bg-[#080c14]/90 text-[#00d2b4] border border-[#00d2b4]/35">
         {beforeLabel}
       </span>
 
-      <span className="pointer-events-none absolute top-3 right-3 z-10 px-2.5 py-1 rounded-md text-[11px] font-mono font-bold bg-[#080c14]/85 text-cyan-300 border border-cyan-400/35 backdrop-blur-md shadow-md">
+      <span className="pointer-events-none absolute top-3 right-3 z-10 px-2.5 py-1 rounded-md text-[11px] font-mono font-bold bg-[#080c14]/90 text-slate-200 border border-slate-600/80">
         {afterLabel}
       </span>
 
@@ -144,8 +144,8 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
           isDragging ? '' : 'transition-[left] duration-100 ease-out'
         }`}
       >
-        <div className="w-[2px] h-full bg-[#00d2b4] shadow-[0_0_12px_rgba(0,210,180,0.65)]" />
-        <div className="absolute w-9 h-9 rounded-full bg-[#080c14] border-2 border-[#00d2b4] text-[#00d2b4] shadow-[0_0_16px_rgba(0,210,180,0.5)] flex items-center justify-center">
+        <div className="w-[2px] h-full bg-[#00d2b4]" />
+        <div className="absolute w-9 h-9 rounded-full bg-[#080c14] border-2 border-[#00d2b4] text-[#00d2b4] shadow-md shadow-black/50 flex items-center justify-center">
           <svg
             className="w-4 h-4"
             viewBox="0 0 24 24"

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { CloseIcon } from './icons/index';
 
 interface ImageModalProps {
@@ -11,6 +11,16 @@ interface ImageModalProps {
 
 const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageUrl, videoUrl, title }) => {
   const modalRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const [isMediaLoading, setIsMediaLoading] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen || (!imageUrl && !videoUrl)) {
+      setIsMediaLoading(false);
+      return;
+    }
+    setIsMediaLoading(!videoUrl && imgRef.current?.complete ? false : true);
+  }, [isOpen, imageUrl, videoUrl]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -41,14 +51,14 @@ const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageUrl, vide
       aria-modal="true"
     >
       <div
-        className="relative max-w-5xl w-full max-h-[90vh] bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl flex flex-col animate-zoomIn"
+        className="relative max-w-5xl w-full max-h-[90vh] bg-[#0d1320] border border-slate-700/80 rounded-lg overflow-hidden shadow-xl flex flex-col animate-zoomIn"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/80">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-[#080c14]">
           <div className="flex items-center gap-2 pr-4 truncate">
             {videoUrl && (
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+              <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-[#00d2b4]/10 text-[#00d2b4] border border-[#00d2b4]/30">
                 Video Demo
               </span>
             )}
@@ -58,7 +68,7 @@ const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageUrl, vide
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
             aria-label="Close modal"
           >
             <CloseIcon className="w-5 h-5" />
@@ -68,21 +78,43 @@ const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageUrl, vide
         {/* Modal Media Body */}
         <div className="p-4 sm:p-6 flex items-center justify-center bg-[#05070d] overflow-auto max-h-[75vh]">
           {videoUrl ? (
-            <video
-              src={videoUrl}
-              controls
-              autoPlay
-              playsInline
-              className="max-h-[70vh] w-full max-w-full rounded-lg shadow-lg border border-slate-800 bg-black"
-            >
-              Your browser does not support the video tag.
-            </video>
+            <div className="relative flex items-center justify-center w-full min-h-[220px]">
+              {isMediaLoading && (
+                <div className="pointer-events-none absolute inset-0 rounded-md bg-[#0d1320] border border-slate-800 flex items-center justify-center text-xs font-mono text-slate-400 animate-pulse">
+                  Loading video preview...
+                </div>
+              )}
+              <video
+                src={videoUrl}
+                preload="metadata"
+                controls
+                autoPlay
+                playsInline
+                onLoadedData={() => setIsMediaLoading(false)}
+                onError={() => setIsMediaLoading(false)}
+                className="max-h-[70vh] w-full max-w-full rounded-lg border border-slate-800 bg-black"
+              >
+                Your browser does not support the video tag.
+              </video>
+            </div>
           ) : imageUrl ? (
-            <img
-              src={imageUrl}
-              alt={title || "Project screenshot"}
-              className="max-h-[70vh] w-auto max-w-full object-contain rounded-lg shadow-lg border border-slate-800"
-            />
+            <div className="relative flex items-center justify-center w-full min-h-[220px]">
+              {isMediaLoading && (
+                <div className="pointer-events-none absolute inset-0 rounded-md bg-[#0d1320] border border-slate-800 flex items-center justify-center text-xs font-mono text-slate-400 animate-pulse">
+                  Loading image preview...
+                </div>
+              )}
+              <img
+                ref={imgRef}
+                src={imageUrl}
+                alt={title || "Project screenshot"}
+                onLoad={() => setIsMediaLoading(false)}
+                onError={() => setIsMediaLoading(false)}
+                className={`max-h-[70vh] w-auto max-w-full object-contain rounded-lg border border-slate-800 transition-opacity duration-200 ${
+                  isMediaLoading ? 'opacity-0' : 'opacity-100'
+                }`}
+              />
+            </div>
           ) : null}
         </div>
       </div>

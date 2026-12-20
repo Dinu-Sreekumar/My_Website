@@ -1,6 +1,6 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { Certification } from '../types/index';
-import { CloseIcon, ExternalLinkIcon, AwardIcon, CheckCircleIcon, SparklesIcon } from './icons/index';
+import { CloseIcon, ExternalLinkIcon, AwardIcon } from './icons/index';
 
 interface CertificateModalProps {
   isOpen: boolean;
@@ -10,6 +10,18 @@ interface CertificateModalProps {
 
 const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onClose, certification }) => {
   const modalRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const [isMediaLoading, setIsMediaLoading] = useState(false);
+
+  const isPdf = Boolean(certification && (certification.fileType === 'pdf' || certification.fileUrl?.endsWith('.pdf')));
+
+  useEffect(() => {
+    if (!isOpen || !certification?.fileUrl) {
+      setIsMediaLoading(false);
+      return;
+    }
+    setIsMediaLoading(!isPdf && imgRef.current?.complete ? false : true);
+  }, [isOpen, certification?.id, certification?.fileUrl, isPdf]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -31,7 +43,6 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onClose, ce
 
   if (!isOpen || !certification) return null;
 
-  const isPdf = certification.fileType === 'pdf' || certification.fileUrl?.endsWith('.pdf');
   const fileUrl = certification.fileUrl;
 
   return (
@@ -44,24 +55,23 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onClose, ce
       aria-labelledby="cert-modal-title"
     >
       <div
-        className="relative max-w-5xl w-full max-h-[92vh] bg-slate-900 border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xl flex flex-col"
+        className="relative max-w-5xl w-full max-h-[92vh] bg-[#0d1320] border border-slate-700/80 rounded-lg overflow-hidden shadow-xl flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-slate-800 bg-slate-950/90">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-slate-800 bg-[#080c14]">
           <div className="flex-1 min-w-[200px] pr-2">
             <div className="flex items-center gap-2 mb-1">
-              <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider text-[#00d2b4] bg-[#00d2b4]/10 px-2 py-0.5 rounded border border-[#00d2b4]/20">
+              <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider text-[#00d2b4] bg-[#00d2b4]/10 px-2 py-0.5 rounded-md border border-[#00d2b4]/20">
                 <AwardIcon className="w-3 h-3" />
                 {certification.issuer}
               </span>
-              <span className="text-[10px] font-mono text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded">
+              <span className="text-[10px] font-mono text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded-md">
                 {certification.category}
               </span>
               {certification.highlight && (
-                <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
-                  <SparklesIcon className="w-3 h-3" />
-                  <span>Distinction</span>
+                <span className="text-[10px] font-mono font-bold text-[#00d2b4] bg-[#00d2b4]/10 px-2 py-0.5 rounded-md border border-[#00d2b4]/30">
+                  Distinction
                 </span>
               )}
             </div>
@@ -78,7 +88,7 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onClose, ce
                   href={fileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 hover:border-[#00d2b4]/40 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 hover:border-[#00d2b4]/40 transition-colors"
                   title="Open credential in new tab"
                 >
                   <ExternalLinkIcon className="w-3.5 h-3.5" />
@@ -87,7 +97,7 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onClose, ce
                 <a
                   href={fileUrl}
                   download
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#00d2b4]/10 hover:bg-[#00d2b4]/20 text-[#00d2b4] border border-[#00d2b4]/30 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-[#00d2b4]/10 hover:bg-[#00d2b4]/20 text-[#00d2b4] border border-[#00d2b4]/30 transition-colors"
                   title="Download credential file"
                 >
                   <span className="hidden sm:inline">Download</span>
@@ -98,7 +108,7 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onClose, ce
 
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+              className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
               aria-label="Close certificate preview"
             >
               <CloseIcon className="w-5 h-5" />
@@ -111,11 +121,20 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onClose, ce
           {fileUrl ? (
             isPdf ? (
               <div className="w-full flex flex-col items-center">
-                <iframe
-                  src={`${fileUrl}#toolbar=1&view=FitH`}
-                  title={certification.title}
-                  className="w-full h-[65vh] sm:h-[72vh] rounded-xl border border-slate-800 bg-slate-900 shadow-inner"
-                />
+                <div className="relative w-full">
+                  {isMediaLoading && (
+                    <div className="pointer-events-none absolute inset-0 rounded-md bg-[#0d1320] border border-slate-800 flex items-center justify-center text-xs font-mono text-slate-400 animate-pulse">
+                      Loading credential preview...
+                    </div>
+                  )}
+                  <iframe
+                    src={`${fileUrl}#toolbar=1&view=FitH`}
+                    title={certification.title}
+                    onLoad={() => setIsMediaLoading(false)}
+                    onError={() => setIsMediaLoading(false)}
+                    className="w-full h-[65vh] sm:h-[72vh] rounded-md border border-slate-800 bg-slate-900"
+                  />
+                </div>
                 <p className="mt-2 text-xs text-slate-400 text-center">
                   Displaying PDF credential preview. If your device does not support embedded PDF viewing,{' '}
                   <a
@@ -130,11 +149,21 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onClose, ce
                 </p>
               </div>
             ) : (
-              <div className="flex flex-col items-center justify-center w-full">
+              <div className="relative flex items-center justify-center w-full min-h-[260px]">
+                {isMediaLoading && (
+                  <div className="pointer-events-none absolute inset-0 rounded-md bg-[#0d1320] border border-slate-800 flex items-center justify-center text-xs font-mono text-slate-400 animate-pulse">
+                    Loading credential preview...
+                  </div>
+                )}
                 <img
+                  ref={imgRef}
                   src={fileUrl}
                   alt={certification.title}
-                  className="max-h-[68vh] w-auto max-w-full object-contain rounded-xl shadow-2xl border border-slate-800"
+                  onLoad={() => setIsMediaLoading(false)}
+                  onError={() => setIsMediaLoading(false)}
+                  className={`max-h-[68vh] w-auto max-w-full object-contain rounded-md border border-slate-800 transition-opacity duration-200 ${
+                    isMediaLoading ? 'opacity-0' : 'opacity-100'
+                  }`}
                 />
               </div>
             )
@@ -147,10 +176,10 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onClose, ce
         </div>
 
         {/* Modal Footer with Certificate Context */}
-        <div className="px-5 py-3 border-t border-slate-800 bg-slate-950/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <div className="px-5 py-3 border-t border-slate-800 bg-[#080c14] flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
           {certification.scoreOrDistinction ? (
             <div className="flex items-center gap-2">
-              <CheckCircleIcon className="w-4 h-4 text-[#00d2b4] flex-shrink-0" />
+              <span className="text-[#00d2b4] font-mono flex-shrink-0" aria-hidden="true">›</span>
               <span className="text-slate-200 font-medium">{certification.scoreOrDistinction}</span>
             </div>
           ) : (
@@ -163,7 +192,7 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onClose, ce
               {certification.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800/80 text-slate-300 border border-slate-700/60"
+                  className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-800/80 text-slate-300 border border-slate-700/60"
                 >
                   {skill}
                 </span>

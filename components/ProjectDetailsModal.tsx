@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { Project } from '../types/index';
-import { CloseIcon, GithubIcon, ExternalLinkIcon, CheckCircleIcon, CopyIcon, CheckIcon } from './icons/index';
+import { CloseIcon, GithubIcon, ExternalLinkIcon, CopyIcon, CheckIcon } from './icons/index';
 import { ScrambleText, BeforeAfterSlider } from './animations/index';
 
 interface ProjectDetailsModalProps {
@@ -86,26 +86,26 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
       aria-modal="true"
     >
       <div
-        className="relative max-w-3xl w-full max-h-[90vh] bg-slate-900 border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xl flex flex-col animate-zoomIn"
+        className="relative max-w-3xl w-full max-h-[90vh] bg-[#0d1320] border border-slate-700/80 rounded-lg overflow-hidden shadow-xl flex flex-col animate-zoomIn"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/90">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-[#080c14]">
           <div>
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#00d2b4] bg-[#00d2b4]/10 px-2 py-0.5 rounded border border-[#00d2b4]/20">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#00d2b4] bg-[#00d2b4]/10 px-2 py-0.5 rounded-md border border-[#00d2b4]/20">
               {project.badge || project.categoryLabel}
             </span>
             <h3 className="text-xl font-bold text-white mt-1">
               <ScrambleText duration={500} text={project.name} triggerOnMount />
             </h3>
-            <p className="text-xs text-cyan-400 font-medium">
+            <p className="text-xs text-slate-400 font-medium">
               {project.tagline}
             </p>
           </div>
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
             aria-label="Close modal"
           >
             <CloseIcon className="w-5 h-5" />
@@ -117,9 +117,10 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
           
           {/* Main Media Preview (Video Demo or Screenshot) */}
           {project.videoUrl ? (
-            <div className="relative rounded-xl overflow-hidden border border-slate-800 bg-black aspect-video max-h-80 shadow-2xl">
+            <div className="relative rounded-lg overflow-hidden border border-slate-800 bg-black aspect-video max-h-80">
               <video
                 src={project.videoUrl}
+                preload="metadata"
                 controls
                 autoPlay
                 muted
@@ -156,7 +157,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
                         aria-pressed={safeBeforeIdx === idx}
                         className={`relative w-11 h-7 rounded-md overflow-hidden border transition-all ${
                           safeBeforeIdx === idx
-                            ? 'border-[#00d2b4] ring-1 ring-[#00d2b4]/50 scale-105'
+                            ? 'border-[#00d2b4] ring-1 ring-[#00d2b4]/50'
                             : 'border-slate-800 opacity-60 hover:opacity-100 hover:border-slate-600'
                         }`}
                       >
@@ -168,7 +169,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
                     ))}
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-400 font-bold mr-1">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-300 font-bold mr-1">
                       Right:
                     </span>
                     {images.map((img, idx) => (
@@ -180,7 +181,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
                         aria-pressed={safeAfterIdx === idx}
                         className={`relative w-11 h-7 rounded-md overflow-hidden border transition-all ${
                           safeAfterIdx === idx
-                            ? 'border-cyan-400 ring-1 ring-cyan-400/50 scale-105'
+                            ? 'border-slate-200 ring-1 ring-slate-200/40'
                             : 'border-slate-800 opacity-60 hover:opacity-100 hover:border-slate-600'
                         }`}
                       >
@@ -195,7 +196,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
               )}
             </div>
           ) : images.length === 1 ? (
-            <div className="relative rounded-xl overflow-hidden border border-slate-800 bg-slate-950 aspect-video max-h-72">
+            <div className="relative rounded-lg overflow-hidden border border-slate-800 bg-slate-950 aspect-video max-h-72">
               <img
                 src={images[0]}
                 alt={project.name}
@@ -220,10 +221,10 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
               <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-2">
                 Core Engineering Benchmarks:
               </h4>
-              <div className="space-y-2 p-4 rounded-xl bg-slate-950/60 border border-slate-800">
+              <div className="space-y-2 p-4 rounded-md bg-[#080c14]/80 border border-slate-800">
                 {project.highlights.map((hl, i) => (
                   <div key={i} className="flex items-start gap-2.5 text-xs text-slate-200">
-                    <CheckCircleIcon className="w-4 h-4 text-[#00d2b4] flex-shrink-0 mt-0.5" />
+                    <span className="text-[#00d2b4] font-mono leading-snug flex-shrink-0" aria-hidden="true">›</span>
                     <span>{hl}</span>
                   </div>
                 ))}
@@ -251,7 +252,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-4 border-t border-slate-800 bg-slate-950/80 flex flex-wrap items-center justify-between gap-3">
+        <div className="px-6 py-4 border-t border-slate-800 bg-[#080c14] flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs font-mono text-slate-400">
             {project.tier}
           </span>
@@ -259,7 +260,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
             <button
               type="button"
               onClick={handleCopyDirectLink}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-xs font-semibold transition-colors ${
                 copied
                   ? 'border-[#00d2b4]/60 bg-[#00d2b4]/15 text-[#00d2b4]'
                   : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-[#00d2b4]/50 hover:text-[#00d2b4]'
@@ -277,7 +278,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-bold text-xs hover:bg-cyan-500/25 hover:text-cyan-200 transition-all shadow-md"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00d2b4]/10 border border-[#00d2b4]/35 text-[#00d2b4] font-bold text-xs hover:bg-[#00d2b4]/20 transition-colors"
               >
                 <span>Live Demo</span>
                 <ExternalLinkIcon className="w-3.5 h-3.5" />
@@ -287,7 +288,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#00d2b4] text-[#080c14] font-bold text-xs hover:bg-opacity-90 transition-all shadow-md"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00d2b4] text-[#080c14] font-bold text-xs hover:bg-[#00bda2] transition-colors"
             >
               <GithubIcon className="w-4 h-4" />
               <span>Open on GitHub</span>
