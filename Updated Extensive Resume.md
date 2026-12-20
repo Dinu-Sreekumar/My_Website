@@ -46,7 +46,7 @@ Aspiring Software Engineer and Data Analyst with a comprehensive background in F
 
 * **Responsive Multi-Platform UI:** Engineered adaptive layout containers and responsive screen partitions using Flutter, ensuring seamless visual rendering across both desktop (PC) and mobile viewports.
 
-* **Custom Navigation Components:** Built reusable, modular UI widgets—including interactive navigation bars, slide-out drawers, and styled web layouts—adhering to clean widget-tree hierarchy.
+* **Custom Navigation Components:** Built reusable, modular UI widgets (including interactive navigation bars, slide-out drawers, and styled web layouts), adhering to clean widget-tree hierarchy.
 
 * **Object-Oriented Dart Architecture:** Applied core Object-Oriented Programming (OOP) principles in Dart (encapsulation, inheritance, and modular state structures) to write maintainable, scalable front-end code.
 

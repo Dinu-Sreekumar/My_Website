@@ -96,7 +96,7 @@ export const experiencesData: Experience[] = [
     type: "Internship",
     points: [
       "Engineered adaptive layout containers and responsive screen partitions in Flutter for seamless rendering across desktop and mobile viewports.",
-      "Built reusable, modular UI widgets—including interactive navigation bars, slide-out drawers, and styled web layouts—adhering to clean widget-tree hierarchy.",
+      "Built reusable, modular UI widgets (including interactive navigation bars, slide-out drawers, and styled web layouts), adhering to clean widget-tree hierarchy.",
       "Applied core Object-Oriented Programming (OOP) principles in Dart (encapsulation, inheritance, modular state structures) to write maintainable front-end code."
     ],
     skills: ["Flutter", "Dart", "OOP", "Mobile Development", "Responsive Layouts", "Widget Trees"]
@@ -607,6 +607,11 @@ export const skillCategories: SkillCategory[] = [
         "icon": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M16.5921 9.1962s-.354-3.298-3.627-3.39c-3.2741-.09-4.9552 2.474-4.9552 6.14 0 3.6651 1.858 6.5972 5.0451 6.5972 3.184 0 3.5381-3.665 3.5381-3.665l6.1041.365s.36 3.31-2.196 5.836c-2.552 2.5241-5.6901 2.9371-7.8762 2.9201-2.19-.017-5.2261.034-8.1602-2.97-2.938-3.0101-3.436-5.9302-3.436-8.8002 0-2.8701.556-6.6702 4.047-9.5502C7.444.72 9.849 0 12.254 0c10.0422 0 10.7172 9.2602 10.7172 9.2602z\"/></svg>"
       },
       {
+        "name": "SQL",
+        "category": "Languages",
+        "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5\"/><path d=\"M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3\"/></svg>"
+      },
+      {
         "name": "Next.js (App Router)",
         "category": "Full-Stack",
         "icon": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z\"/></svg>"
@@ -695,6 +700,26 @@ export const skillCategories: SkillCategory[] = [
         "name": "Scapy & Raw Sockets",
         "category": "Networking",
         "icon": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/></svg>"
+      },
+      {
+        "name": "NFStream",
+        "category": "Networking",
+        "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"5\" cy=\"6\" r=\"2.5\"/><circle cx=\"5\" cy=\"18\" r=\"2.5\"/><circle cx=\"19\" cy=\"12\" r=\"2.5\"/><path d=\"M7.5 6.8 16.5 11\"/><path d=\"M7.5 17.2 16.5 13\"/><path d=\"M3 12h10\"/></svg>"
+      },
+      {
+        "name": "psutil",
+        "category": "Systems",
+        "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M7 11h2.5l1.5-3.5 2.5 7 1.5-3.5H17\"/><path d=\"M8 21h8M12 18v3\"/></svg>"
+      },
+      {
+        "name": "GNU Make",
+        "category": "Systems",
+        "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"/></svg>"
+      },
+      {
+        "name": "PyInstaller",
+        "category": "DevOps",
+        "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2 3 7v10l9 5 9-5V7l-9-5z\"/><path d=\"m3 7 9 5 9-5\"/><path d=\"M12 22V12\"/></svg>"
       }
     ]
   },
@@ -750,6 +775,11 @@ export const skillCategories: SkillCategory[] = [
         "name": "Jupyter Notebook",
         "category": "Data Science",
         "icon": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M7.157 22.201A1.784 1.799 0 0 1 5.374 24a1.784 1.799 0 0 1-1.784-1.799 1.784 1.799 0 0 1 1.784-1.799 1.784 1.799 0 0 1 1.783 1.799zM20.582 1.427a1.415 1.427 0 0 1-1.415 1.428 1.415 1.427 0 0 1-1.416-1.428A1.415 1.427 0 0 1 19.167 0a1.415 1.427 0 0 1 1.415 1.427zM4.992 3.336A1.047 1.056 0 0 1 3.946 4.39a1.047 1.056 0 0 1-1.047-1.055A1.047 1.056 0 0 1 3.946 2.28a1.047 1.056 0 0 1 1.046 1.056zm7.336 1.517c3.769 0 7.06 1.38 8.768 3.424a9.363 9.363 0 0 0-3.393-4.547 9.238 9.238 0 0 0-5.377-1.728A9.238 9.238 0 0 0 6.95 3.73a9.363 9.363 0 0 0-3.394 4.547c1.713-2.04 5.004-3.424 8.772-3.424zm.001 13.295c-3.768 0-7.06-1.381-8.768-3.425a9.363 9.363 0 0 0 3.394 4.547A9.238 9.238 0 0 0 12.33 21a9.238 9.238 0 0 0 5.377-1.729 9.363 9.363 0 0 0 3.393-4.547c-1.712 2.044-5.003 3.425-8.772 3.425Z\"/></svg>"
+      },
+      {
+        "name": "Google Colab",
+        "category": "Data Science",
+        "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9.5 8.5a4.5 4.5 0 1 0 0 7\"/><path d=\"M14.5 8.5a4.5 4.5 0 1 1 0 7\"/><circle cx=\"14.5\" cy=\"12\" r=\"2\"/></svg>"
       }
     ]
   }
