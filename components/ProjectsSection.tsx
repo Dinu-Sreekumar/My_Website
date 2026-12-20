@@ -142,7 +142,7 @@ const ProjectsSection = forwardRef<HTMLDivElement>((_, ref) => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-xs font-mono font-medium text-[#00d2b4]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#0d1320] border border-slate-800 text-xs font-mono font-medium text-[#00d2b4]">
             <TerminalIcon className="w-3.5 h-3.5" />
             <span>PORTFOLIO SHOWCASE</span>
           </div>
@@ -172,10 +172,10 @@ const ProjectsSection = forwardRef<HTMLDivElement>((_, ref) => {
             <button
               key={tab.id}
               onClick={() => handleSelectCategory(tab.id)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all duration-200 ${
+              className={`px-4 py-2 rounded-lg text-xs font-semibold tracking-wide transition-colors duration-200 ${
                 activeCategory === tab.id
-                  ? 'bg-gradient-to-r from-[#00d2b4] to-[#0ea5e9] text-[#080c14] font-extrabold shadow-lg shadow-[#00d2b4]/20 scale-105'
-                  : 'bg-slate-900/80 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800'
+                  ? 'bg-[#00d2b4] text-[#080c14] font-extrabold'
+                  : 'bg-[#0d1320] text-slate-300 hover:text-white hover:bg-slate-800/80 border border-slate-800'
               }`}
             >
               {tab.label}
@@ -195,7 +195,7 @@ const ProjectsSection = forwardRef<HTMLDivElement>((_, ref) => {
         </div>
 
         {/* Bottom Banner Note */}
-        <div className="mt-14 p-6 rounded-2xl glass-card text-center max-w-2xl mx-auto border border-slate-800">
+        <div className="mt-14 p-6 rounded-lg glass-card text-center max-w-2xl mx-auto">
           <p className="text-xs font-mono text-slate-400">
             More open-source repositories and utility scripts are available on my{' '}
             <a

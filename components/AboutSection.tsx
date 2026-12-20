@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
 import { educationsData } from '../data/index';
-import { GraduationCapIcon, TerminalIcon, CpuIcon, SparklesIcon, CheckCircleIcon } from './icons/index';
+import { GraduationCapIcon } from './icons/index';
 import {
   MaskedHeading,
   ScrollRevealParagraph,
@@ -11,8 +11,6 @@ const AboutSection = forwardRef<HTMLDivElement>((_, ref) => {
   const pillars = [
     {
       title: "Low-Latency Systems",
-      icon: TerminalIcon,
-      color: "from-emerald-500 to-teal-500",
       description: (
         <>
           Building zero-cloud POSIX-compliant CLI suites with direct{' '}
@@ -25,8 +23,6 @@ const AboutSection = forwardRef<HTMLDivElement>((_, ref) => {
     },
     {
       title: "Edge & Federated AI",
-      icon: CpuIcon,
-      color: "from-cyan-500 to-blue-500",
       description: (
         <>
           Architecting decentralized,{' '}
@@ -39,8 +35,6 @@ const AboutSection = forwardRef<HTMLDivElement>((_, ref) => {
     },
     {
       title: "GenAI & Full-Stack",
-      icon: SparklesIcon,
-      color: "from-indigo-500 to-purple-500",
       description: (
         <>
           Developing scalable Next.js and FastAPI applications with{' '}
@@ -59,8 +53,8 @@ const AboutSection = forwardRef<HTMLDivElement>((_, ref) => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-xs font-mono font-medium text-[#00d2b4]">
-            <SparklesIcon className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#0d1320] border border-slate-800 text-xs font-mono font-medium text-[#00d2b4]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#00d2b4]" aria-hidden="true" />
             <span>ENGINEERING PHILOSOPHY & EDUCATION</span>
           </div>
           <MaskedHeading
@@ -80,36 +74,28 @@ const AboutSection = forwardRef<HTMLDivElement>((_, ref) => {
         </div>
 
         {/* 3 Core Technical Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
-          {pillars.map((pillar) => {
-            const Icon = pillar.icon;
-            return (
-              <div
-                key={pillar.title}
-                className="glass-card p-6 rounded-2xl relative overflow-hidden group"
-              >
-                <div className={`w-12 h-12 rounded-xl bg-gradient-to-tr ${pillar.color} p-[2px] mb-5`}>
-                  <div className="w-full h-full bg-[#080c14] rounded-[10px] flex items-center justify-center text-white group-hover:text-[#00d2b4] transition-colors">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                </div>
-                <h3 className="text-xl font-bold text-white mb-2.5">
-                  {pillar.title}
-                </h3>
-                <p className="text-sm text-slate-300 leading-relaxed font-normal">
-                  {pillar.description}
-                </p>
-              </div>
-            );
-          })}
-        </div>
+        <dl className="mb-14 border-y border-slate-800 divide-y md:divide-y-0 md:divide-x divide-slate-800 grid grid-cols-1 md:grid-cols-3">
+          {pillars.map((pillar) => (
+            <div
+              key={pillar.title}
+              className="py-5 md:py-6 md:px-6 first:md:pl-0 last:md:pr-0 space-y-2"
+            >
+              <dt className="text-sm font-mono font-bold uppercase tracking-wider text-white">
+                {pillar.title}
+              </dt>
+              <dd className="text-sm text-slate-300 leading-relaxed font-normal">
+                {pillar.description}
+              </dd>
+            </div>
+          ))}
+        </dl>
 
         <ExplodedArchitectureStack className="mb-20" />
 
         {/* Education Timeline / Cards */}
         <div className="space-y-8">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-[#00d2b4]/10 text-[#00d2b4] border border-[#00d2b4]/20">
+            <div className="p-2 rounded-md bg-[#00d2b4]/10 text-[#00d2b4] border border-[#00d2b4]/20">
               <GraduationCapIcon className="w-5 h-5" />
             </div>
             <div>
@@ -122,18 +108,18 @@ const AboutSection = forwardRef<HTMLDivElement>((_, ref) => {
             {educationsData.map((edu) => (
               <div
                 key={edu.id}
-                className="glass-card p-6 rounded-2xl flex flex-col justify-between"
+                className="glass-card p-6 rounded-lg flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4 mb-2">
-                    <span className={`text-[11px] font-mono px-2.5 py-1 rounded-full font-bold uppercase tracking-wider ${
+                    <span className={`text-[11px] font-mono px-2.5 py-1 rounded-md font-bold uppercase tracking-wider ${
                       edu.status === 'Current' 
-                        ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' 
+                        ? 'bg-[#00d2b4]/10 text-[#00d2b4] border border-[#00d2b4]/30' 
                         : 'bg-slate-800 text-slate-300 border border-slate-700'
                     }`}>
                       {edu.period}
                     </span>
-                    <span className="text-xs font-mono font-bold text-[#00d2b4] bg-[#00d2b4]/10 px-2 py-0.5 rounded border border-[#00d2b4]/20">
+                    <span className="text-xs font-mono font-bold text-[#00d2b4] bg-[#00d2b4]/10 px-2 py-0.5 rounded-md border border-[#00d2b4]/20">
                       {edu.score}
                     </span>
                   </div>
@@ -141,15 +127,15 @@ const AboutSection = forwardRef<HTMLDivElement>((_, ref) => {
                   <h4 className="text-lg font-bold text-white mt-2">
                     {edu.degree}
                   </h4>
-                  <p className="text-sm font-medium text-cyan-400 mb-3">
+                  <p className="text-sm font-medium text-slate-300 mb-3">
                     {edu.institution}
                   </p>
 
                   {edu.highlights && edu.highlights.length > 0 && (
                     <div className="space-y-1.5 mt-3 pt-3 border-t border-slate-800/80">
                       {edu.highlights.map((h, i) => (
-                        <div key={i} className="flex items-center gap-2 text-xs text-slate-300">
-                          <CheckCircleIcon className="w-3.5 h-3.5 text-[#00d2b4] flex-shrink-0" />
+                        <div key={i} className="flex items-start gap-2 text-xs text-slate-300">
+                          <span className="text-[#00d2b4] font-mono leading-snug flex-shrink-0" aria-hidden="true">›</span>
                           <span>{h}</span>
                         </div>
                       ))}

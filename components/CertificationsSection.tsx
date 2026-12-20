@@ -1,7 +1,7 @@
 import React, { forwardRef, useState } from 'react';
 import { certificationsData } from '../data/index';
 import type { Certification } from '../types/index';
-import { AwardIcon, CheckCircleIcon, SparklesIcon, ArrowUpRightIcon } from './icons/index';
+import { AwardIcon, ArrowUpRightIcon } from './icons/index';
 import CertificateModal from './CertificateModal';
 import { MaskedHeading } from './animations/index';
 
@@ -21,7 +21,7 @@ const CertificationsSection = forwardRef<HTMLDivElement>((_, ref) => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-xs font-mono font-medium text-[#00d2b4]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#0d1320] border border-slate-800 text-xs font-mono font-medium text-[#00d2b4]">
             <AwardIcon className="w-3.5 h-3.5" />
             <span>CREDENTIALS & ACCREDITATIONS</span>
           </div>
@@ -44,10 +44,10 @@ const CertificationsSection = forwardRef<HTMLDivElement>((_, ref) => {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-200 ${
                 selectedCategory === cat
-                  ? 'bg-[#00d2b4] text-[#080c14] font-bold shadow-md'
-                  : 'bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800'
+                  ? 'bg-[#00d2b4] text-[#080c14] font-bold'
+                  : 'bg-[#0d1320] text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800'
               }`}
             >
               {cat}
@@ -71,38 +71,41 @@ const CertificationsSection = forwardRef<HTMLDivElement>((_, ref) => {
                 }}
                 role={hasPreview ? "button" : undefined}
                 tabIndex={hasPreview ? 0 : undefined}
-                className={`glass-card p-6 rounded-2xl flex flex-col justify-between border text-left group transition-all duration-300 ${
-                  hasPreview ? 'cursor-pointer hover:border-[#00d2b4] hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(0,210,180,0.18)] focus:outline-none focus:ring-2 focus:ring-[#00d2b4]/60' : ''
-                } ${
-                  cert.highlight
-                    ? 'border-[#00d2b4]/40 shadow-[0_0_20px_rgba(0,210,180,0.08)]'
-                    : 'border-slate-800/80'
-                }`}
+                className={`glass-card p-6 rounded-lg flex flex-col justify-between text-left ${
+                  hasPreview
+                    ? `interactive-card cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#00d2b4]/60 group${
+                        cert.highlight ? ' hover:border-[#00d2b4]/70' : ''
+                      }`
+                    : ''
+                } ${cert.highlight ? 'border-[#00d2b4]/40' : ''}`}
                 aria-label={hasPreview ? `Preview certificate: ${cert.title}` : cert.title}
               >
                 <div>
                   <div className="flex items-start justify-between gap-3 mb-3">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 bg-[#080c14] border border-slate-800 px-2 py-0.5 rounded-md">
                       {cert.category}
                     </span>
                     {cert.highlight && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
-                        <SparklesIcon className="w-3 h-3" />
-                        <span>Distinction</span>
+                      <span className="text-[10px] font-mono font-bold text-[#00d2b4] bg-[#00d2b4]/10 px-2 py-0.5 rounded-md border border-[#00d2b4]/30">
+                        Distinction
                       </span>
                     )}
                   </div>
 
-                  <h3 className="text-base font-bold text-white mb-1 group-hover:text-[#00d2b4] transition-colors leading-snug">
+                  <h3
+                    className={`text-base font-bold text-white mb-1 leading-snug ${
+                      hasPreview ? 'group-hover:text-[#00d2b4] transition-colors' : ''
+                    }`}
+                  >
                     {cert.title}
                   </h3>
-                  <p className="text-xs font-semibold text-cyan-400 mb-3">
+                  <p className="text-xs font-semibold text-slate-300 mb-3">
                     {cert.issuer}
                   </p>
 
                   {cert.scoreOrDistinction && (
-                    <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-slate-300 mb-3 flex items-start gap-2">
-                      <CheckCircleIcon className="w-4 h-4 text-[#00d2b4] flex-shrink-0 mt-0.5" />
+                    <div className="p-2.5 rounded-md bg-[#080c14]/80 border border-slate-800 text-xs text-slate-300 mb-3 flex items-start gap-2">
+                      <span className="text-[#00d2b4] font-mono leading-snug flex-shrink-0" aria-hidden="true">›</span>
                       <span className="font-medium text-slate-200">{cert.scoreOrDistinction}</span>
                     </div>
                   )}
@@ -114,7 +117,7 @@ const CertificationsSection = forwardRef<HTMLDivElement>((_, ref) => {
                       {cert.skills.map((s) => (
                         <span
                           key={s}
-                          className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800/60 text-slate-300 border border-slate-700/50"
+                          className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-800/60 text-slate-300 border border-slate-700/50"
                         >
                           {s}
                         </span>
@@ -123,12 +126,12 @@ const CertificationsSection = forwardRef<HTMLDivElement>((_, ref) => {
                   )}
 
                   {hasPreview && (
-                    <div className="mt-4 pt-2.5 border-t border-slate-800/60 flex items-center justify-between text-xs font-mono text-[#00d2b4] group-hover:text-cyan-300 transition-colors">
+                    <div className="mt-4 pt-2.5 border-t border-slate-800/60 flex items-center justify-between text-xs font-mono text-[#00d2b4] group-hover:text-[#00bda2] transition-colors">
                       <span className="flex items-center gap-1.5">
                         <AwardIcon className="w-3.5 h-3.5" />
                         <span>View Credential Preview</span>
                       </span>
-                      <ArrowUpRightIcon className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      <ArrowUpRightIcon className="w-3.5 h-3.5" />
                     </div>
                   )}
                 </div>

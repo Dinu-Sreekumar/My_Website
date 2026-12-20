@@ -19,7 +19,7 @@ export const CircularPathBadge: React.FC<CircularPathBadgeProps> = ({
     <div
       aria-hidden="true"
       style={{ width: size, height: size, ...style }}
-      className={`pointer-events-none select-none rounded-full bg-[#080c14]/85 backdrop-blur-md border border-[#00d2b4]/30 shadow-[0_0_24px_rgba(0,210,180,0.2)] flex items-center justify-center ${className}`}
+      className={`pointer-events-none select-none rounded-full bg-[#0d1320] border border-slate-700/80 shadow-md shadow-black/40 flex items-center justify-center ${className}`}
     >
       <svg
         viewBox="0 0 100 100"
@@ -32,7 +32,7 @@ export const CircularPathBadge: React.FC<CircularPathBadgeProps> = ({
           />
         </defs>
         <text
-          fill="#5eead4"
+          fill="#00d2b4"
           fontSize="7.4"
           fontWeight="700"
           letterSpacing="1.55"
@@ -43,7 +43,7 @@ export const CircularPathBadge: React.FC<CircularPathBadgeProps> = ({
           </textPath>
         </text>
       </svg>
-      <span className="absolute w-2.5 h-2.5 rounded-full bg-[#00d2b4] shadow-[0_0_10px_#00d2b4]" />
+      <span className="absolute w-2 h-2 rounded-full bg-[#00d2b4]" />
     </div>
   );
 };

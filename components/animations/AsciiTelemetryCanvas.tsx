@@ -546,21 +546,17 @@ export const AsciiTelemetryCanvas: React.FC<AsciiTelemetryCanvasProps> = ({
   return (
     <div
       ref={containerRef}
-      className={`glass-card hover:!transform-none rounded-2xl overflow-hidden border transition-colors duration-300 bg-[#080c14]/90 ${
-        isAlert
-          ? 'border-rose-500/50 shadow-[0_0_28px_-8px_rgba(244,63,94,0.35)]'
-          : 'border-slate-800/80'
+      className={`rounded-lg overflow-hidden border transition-colors duration-200 bg-[#0d1320] ${
+        isAlert ? 'border-rose-500/60' : 'border-[#1e293b]'
       } ${className}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 border-b border-slate-800/80 bg-[#060910]/90">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
-            <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
-          </div>
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="text-[11px] font-mono font-bold text-[#00d2b4] shrink-0" aria-hidden="true">
+            &gt;_
+          </span>
           <span className="text-[11px] font-mono text-slate-400 truncate">
-            telemetry@argus-fl:~ — live edge stream
+            telemetry@argus-fl:~ · live edge stream
           </span>
         </div>
 
@@ -630,7 +626,7 @@ export const AsciiTelemetryCanvas: React.FC<AsciiTelemetryCanvasProps> = ({
         <div className="flex items-center gap-2 min-w-0">
           <span
             className={`w-2 h-2 rounded-full shrink-0 ${
-              isAlert ? 'bg-rose-500 animate-ping motion-reduce:animate-none' : 'bg-[#00d2b4]'
+              isAlert ? 'bg-rose-500' : 'bg-[#00d2b4]'
             }`}
           />
           <span className="truncate sm:whitespace-normal">
@@ -653,7 +649,7 @@ export const AsciiTelemetryCanvas: React.FC<AsciiTelemetryCanvasProps> = ({
         <button
           type="button"
           onClick={handleOpenSpecs}
-          className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-[#00d2b4] hover:text-cyan-300 transition-colors shrink-0"
+          className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-[#00d2b4] hover:text-[#00bda2] transition-colors shrink-0"
         >
           <span>Open Argus-FL Specs &rarr;</span>
         </button>

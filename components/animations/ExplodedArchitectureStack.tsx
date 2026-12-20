@@ -8,11 +8,6 @@ interface ArchitectureLayer {
   stack: string;
   callout: string;
   note: string;
-  accentBorder: string;
-  accentActiveBorder: string;
-  accentBadge: string;
-  accentDot: string;
-  accentLine: string;
 }
 
 const ARCHITECTURE_LAYERS: ArchitectureLayer[] = [
@@ -23,11 +18,6 @@ const ARCHITECTURE_LAYERS: ArchitectureLayer[] = [
     stack: 'React 19 · Next.js App Router · Tailwind CSS',
     callout: 'Socket.IO / REST',
     note: 'Streams live telemetry, interactive command centers, and sub-frame responsive UI updates.',
-    accentBorder: 'border-[#00d2b4]/30',
-    accentActiveBorder: 'border-[#00d2b4]/75 shadow-[0_0_24px_-6px_rgba(0,210,180,0.35)]',
-    accentBadge: 'text-[#00d2b4] bg-[#00d2b4]/10 border-[#00d2b4]/30',
-    accentDot: 'bg-[#00d2b4] shadow-[0_0_10px_#00d2b4]',
-    accentLine: 'from-[#00d2b4]/80 to-[#0ea5e9]/70',
   },
   {
     id: 'layer-03',
@@ -36,11 +26,6 @@ const ARCHITECTURE_LAYERS: ArchitectureLayer[] = [
     stack: 'Google Gemini 2.5 Flash RAG · Flower (flwr) · TensorFlow',
     callout: 'Zero-Raw-Data FL',
     note: 'Coordinates decentralized Flower (flwr) weight aggregation and Gemini RAG synthesis without exposing raw edge data.',
-    accentBorder: 'border-[#0ea5e9]/30',
-    accentActiveBorder: 'border-[#0ea5e9]/75 shadow-[0_0_24px_-6px_rgba(14,165,233,0.35)]',
-    accentBadge: 'text-[#38bdf8] bg-[#0ea5e9]/10 border-[#0ea5e9]/30',
-    accentDot: 'bg-[#0ea5e9] shadow-[0_0_10px_#0ea5e9]',
-    accentLine: 'from-[#0ea5e9]/80 to-[#6366f1]/70',
   },
   {
     id: 'layer-02',
@@ -49,11 +34,6 @@ const ARCHITECTURE_LAYERS: ArchitectureLayer[] = [
     stack: 'FastAPI · SQLite WAL (<5ms) · NFStream & Scapy',
     callout: '<5ms WAL',
     note: 'Persists concurrent event logs via SQLite Write-Ahead Logging while NFStream and Scapy inspect live packet flows.',
-    accentBorder: 'border-[#6366f1]/30',
-    accentActiveBorder: 'border-[#6366f1]/75 shadow-[0_0_24px_-6px_rgba(99,102,241,0.35)]',
-    accentBadge: 'text-[#818cf8] bg-[#6366f1]/10 border-[#6366f1]/30',
-    accentDot: 'bg-[#6366f1] shadow-[0_0_10px_#6366f1]',
-    accentLine: 'from-[#6366f1]/80 to-emerald-400/70',
   },
   {
     id: 'layer-01',
@@ -62,11 +42,6 @@ const ARCHITECTURE_LAYERS: ArchitectureLayer[] = [
     stack: 'Linux procfs · Raw TCP Sockets · C / Python · Docker',
     callout: 'POSIX procfs',
     note: 'Collects unprivileged Linux procfs metrics and raw TCP socket probes inside isolated containerized edge nodes.',
-    accentBorder: 'border-emerald-400/30',
-    accentActiveBorder: 'border-emerald-400/75 shadow-[0_0_24px_-6px_rgba(52,211,153,0.35)]',
-    accentBadge: 'text-emerald-400 bg-emerald-500/10 border-emerald-400/30',
-    accentDot: 'bg-emerald-400 shadow-[0_0_10px_#34d399]',
-    accentLine: 'from-emerald-400/80 to-emerald-400/20',
   },
 ];
 
@@ -130,7 +105,7 @@ export const ExplodedArchitectureStack: React.FC<{ className?: string }> = ({
   return (
     <div
       ref={containerRef}
-      className={`glass-card hover:!transform-none rounded-2xl border border-slate-800/80 bg-[#080c14]/90 overflow-hidden ${className}`}
+      className={`glass-card rounded-lg overflow-hidden ${className}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-800/80 bg-[#060910]/90">
         <div className="space-y-0.5">
@@ -170,8 +145,8 @@ export const ExplodedArchitectureStack: React.FC<{ className?: string }> = ({
                 >
                   <span
                     aria-hidden="true"
-                    className={`absolute -left-[21px] sm:-left-[27px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full border-2 border-[#080c14] transition-all duration-200 ${
-                      isSelected ? `${layer.accentDot} scale-125` : 'bg-slate-600'
+                    className={`absolute -left-[21px] sm:-left-[27px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full border-2 border-[#080c14] transition-colors duration-200 ${
+                      isSelected ? 'bg-[#00d2b4]' : 'bg-slate-600'
                     }`}
                   />
                   {index < ARCHITECTURE_LAYERS.length - 1 && (
@@ -180,7 +155,9 @@ export const ExplodedArchitectureStack: React.FC<{ className?: string }> = ({
                       style={{
                         opacity: isSelected ? 1 : 0.25 + effectiveProgress * 0.45,
                       }}
-                      className={`absolute -left-[16px] sm:-left-[22px] top-1/2 w-[2px] h-[calc(100%+18px)] bg-gradient-to-b ${layer.accentLine} transition-opacity duration-200`}
+                      className={`absolute -left-[16px] sm:-left-[22px] top-1/2 w-[2px] h-[calc(100%+18px)] ${
+                        isSelected ? 'bg-[#00d2b4]/60' : 'bg-slate-700'
+                      } transition-opacity duration-200`}
                     />
                   )}
 
@@ -190,8 +167,10 @@ export const ExplodedArchitectureStack: React.FC<{ className?: string }> = ({
                     onMouseEnter={() => setActiveLayerId(layer.id)}
                     onFocus={() => setActiveLayerId(layer.id)}
                     aria-pressed={isSelected}
-                    className={`w-full text-left glass-card hover:!transform-none rounded-xl p-4 sm:px-5 sm:py-4 border transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-                      isSelected ? layer.accentActiveBorder : layer.accentBorder
+                    className={`w-full text-left rounded-md p-4 sm:px-5 sm:py-4 border transition-colors duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+                      isSelected
+                        ? 'border-[#00d2b4]/70 bg-[#11192a]'
+                        : 'border-slate-800 bg-[#080c14]/70 hover:border-slate-700'
                     }`}
                   >
                     <div className="space-y-1 min-w-0">
@@ -213,7 +192,11 @@ export const ExplodedArchitectureStack: React.FC<{ className?: string }> = ({
                         opacity: badgeOpacity,
                         transform: `translate3d(${badgeShiftX.toFixed(1)}px, 0, 0)`,
                       }}
-                      className={`self-start sm:self-center shrink-0 px-2.5 py-1 rounded-md border text-[11px] font-mono font-bold whitespace-nowrap ${layer.accentBadge}`}
+                      className={`self-start sm:self-center shrink-0 px-2.5 py-1 rounded-md border text-[11px] font-mono font-bold whitespace-nowrap ${
+                        isSelected
+                          ? 'text-[#00d2b4] bg-[#00d2b4]/10 border-[#00d2b4]/35'
+                          : 'text-slate-300 bg-slate-900 border-slate-700'
+                      }`}
                     >
                       {layer.callout}
                     </span>
@@ -227,7 +210,7 @@ export const ExplodedArchitectureStack: React.FC<{ className?: string }> = ({
 
       <div className="px-5 py-3 border-t border-slate-800/80 bg-[#060910]/90 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
         <div className="flex items-center gap-2.5 min-w-0">
-          <span className={`w-2 h-2 rounded-full shrink-0 ${activeLayer.accentDot}`} />
+          <span className="w-2 h-2 rounded-full shrink-0 bg-[#00d2b4]" />
           <span className="text-slate-200 truncate sm:whitespace-normal">
             <span className="text-[#00d2b4] font-bold">{activeLayer.title}:</span>{' '}
             {activeLayer.note}

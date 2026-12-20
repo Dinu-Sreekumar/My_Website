@@ -5,7 +5,6 @@ import {
   LinkedinIcon, 
   MailIcon, 
   LocationIcon, 
-  SparklesIcon, 
   FileTextIcon 
 } from './icons/index';
 import {
@@ -114,9 +113,6 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
       >
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none subtle-grid" />
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none hero-spotlight-grid" />
-        {/* Ambient background glows */}
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#00d2b4]/10 rounded-full blur-3xl pointer-events-none animate-pulse-glow" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#0ea5e9]/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto w-full relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -125,12 +121,9 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
             <div className="lg:col-span-7 text-center lg:text-left space-y-6">
               
               {/* Availability Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-[#00d2b4]/30 backdrop-blur-md shadow-[0_0_15px_rgba(0,210,180,0.15)]">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00d2b4] opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00d2b4]"></span>
-                </span>
-                <span className="text-xs font-semibold text-[#5eead4] tracking-wide">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#0d1320] border border-[#00d2b4]/30">
+                <span className="w-2 h-2 rounded-full bg-[#00d2b4] flex-shrink-0" aria-hidden="true" />
+                <span className="text-xs font-semibold text-slate-200 tracking-wide">
                   {personalInfo.availabilityStatus}
                 </span>
               </div>
@@ -154,13 +147,13 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                   />
                 </div>
                 <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1">
-                  <span className="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-cyan-400 border border-slate-700/60">
+                  <span className="px-3 py-1 rounded-md text-xs font-mono font-medium bg-[#0d1320] text-slate-300 border border-slate-800">
                     <ScrambleText text="MCA @ CUSAT" triggerOnHover duration={450} />
                   </span>
-                  <span className="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-emerald-400 border border-slate-700/60">
+                  <span className="px-3 py-1 rounded-md text-xs font-mono font-medium bg-[#0d1320] text-slate-300 border border-slate-800">
                     <ScrambleText text="Edge Federated AI" triggerOnHover duration={450} />
                   </span>
-                  <span className="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-indigo-400 border border-slate-700/60">
+                  <span className="px-3 py-1 rounded-md text-xs font-mono font-medium bg-[#0d1320] text-slate-300 border border-slate-800">
                     <ScrambleText text="Low-Latency Systems" triggerOnHover duration={450} />
                   </span>
                 </div>
@@ -183,23 +176,22 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
               <div className="flex flex-wrap gap-4 justify-center lg:justify-start pt-2">
                 <button
                   onClick={scrollToProjects}
-                  className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#00d2b4] via-[#0ea5e9] to-[#6366f1] text-[#080c14] font-extrabold text-sm tracking-wide shadow-lg shadow-[#00d2b4]/20 hover:shadow-[#00d2b4]/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 flex items-center gap-2"
+                  className="px-6 py-3.5 rounded-lg bg-[#00d2b4] hover:bg-[#00bda2] text-[#080c14] font-extrabold text-sm tracking-wide active:scale-[0.99] transition-colors duration-200"
                 >
-                  <SparklesIcon className="w-4 h-4 text-[#080c14]" />
-                  <span>Explore Flagship Projects</span>
+                  Explore Flagship Projects
                 </button>
 
                 <button
                   onClick={openResumeModal}
-                  className="px-6 py-3.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 hover:border-[#00d2b4]/50 text-white font-bold text-sm tracking-wide transition-all duration-200 flex items-center gap-2 group"
+                  className="px-6 py-3.5 rounded-lg bg-[#0d1320] hover:bg-slate-800 border border-slate-700/80 hover:border-[#00d2b4]/50 text-white font-bold text-sm tracking-wide transition-colors duration-200 flex items-center gap-2"
                 >
-                  <FileTextIcon className="w-4 h-4 text-[#00d2b4] group-hover:scale-110 transition-transform" />
+                  <FileTextIcon className="w-4 h-4 text-[#00d2b4]" />
                   <span>Interactive Resume</span>
                 </button>
 
                 <button
                   onClick={scrollToContact}
-                  className="px-5 py-3.5 rounded-xl bg-slate-800/60 hover:bg-slate-700/60 border border-slate-700/40 text-slate-300 hover:text-white font-semibold text-sm transition-colors"
+                  className="px-5 py-3.5 rounded-lg bg-slate-800/60 hover:bg-slate-700/60 border border-slate-700/40 text-slate-300 hover:text-white font-semibold text-sm transition-colors"
                 >
                   Contact Me
                 </button>
@@ -211,7 +203,7 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                   href={personalInfo.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-400 hover:text-white hover:border-[#00d2b4]/50 hover:bg-slate-800/80 transition-all duration-200"
+                  className="p-2.5 rounded-lg bg-[#0d1320] border border-slate-800 text-slate-400 hover:text-white hover:border-[#00d2b4]/60 hover:bg-slate-800/80 transition-colors duration-200"
                   aria-label="GitHub Profile"
                 >
                   <GithubIcon className="w-5 h-5" />
@@ -220,14 +212,14 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                   href={personalInfo.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-400 hover:text-white hover:border-[#0ea5e9]/50 hover:bg-slate-800/80 transition-all duration-200"
+                  className="p-2.5 rounded-lg bg-[#0d1320] border border-slate-800 text-slate-400 hover:text-white hover:border-[#00d2b4]/60 hover:bg-slate-800/80 transition-colors duration-200"
                   aria-label="LinkedIn Profile"
                 >
                   <LinkedinIcon className="w-5 h-5" />
                 </a>
                 <a
                   href={`mailto:${personalInfo.email}`}
-                  className="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-400 hover:text-white hover:border-[#6366f1]/50 hover:bg-slate-800/80 transition-all duration-200"
+                  className="p-2.5 rounded-lg bg-[#0d1320] border border-slate-800 text-slate-400 hover:text-white hover:border-[#00d2b4]/60 hover:bg-slate-800/80 transition-colors duration-200"
                   aria-label="Send Email"
                 >
                   <MailIcon className="w-5 h-5" />
@@ -255,27 +247,14 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                     style={
                       prefersReducedMotion
                         ? undefined
-                        : {
-                            transform:
-                              'translate3d(calc(var(--parallax-x, 0px) * -0.6), calc(var(--parallax-y, 0px) * -0.6), -20px)',
-                          }
-                    }
-                    className="absolute -inset-2 pointer-events-none transition-transform duration-300 ease-out"
-                  >
-                    <div className="w-full h-full bg-gradient-to-r from-[#00d2b4] via-[#0ea5e9] to-[#6366f1] rounded-3xl blur-xl opacity-60 group-hover:opacity-90 transition-opacity duration-500 animate-pulse-glow" />
-                  </div>
-                  <div
-                    style={
-                      prefersReducedMotion
-                        ? undefined
                         : { transform: 'translateZ(16px)' }
                     }
-                    className="relative w-56 h-56 sm:w-64 sm:h-64 rounded-2xl overflow-hidden border-2 border-slate-700/80 bg-slate-900 shadow-2xl p-1.5 transition-transform duration-300 ease-out"
+                    className="relative w-56 h-56 sm:w-64 sm:h-64 rounded-lg overflow-hidden border border-slate-700/80 bg-[#0d1320] p-1.5 transition-transform duration-300 ease-out"
                   >
                     <img
                       src={personalInfo.avatar}
                       alt={personalInfo.name}
-                      className="w-full h-full object-cover rounded-xl transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-full object-cover rounded-md"
                     />
                   </div>
                   <CircularPathBadge
@@ -298,7 +277,7 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                 {personalInfo.stats.map((stat) => (
                   <div
                     key={stat.label}
-                    className="glass-card p-3.5 rounded-xl flex flex-col text-center"
+                    className="glass-card p-3.5 rounded-lg flex flex-col text-center"
                   >
                     <span className="text-xl sm:text-2xl font-black font-mono text-[#00d2b4]">
                       <CountUpMetric value={stat.value} />

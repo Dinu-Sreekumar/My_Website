@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
 import { experiencesData } from '../data/index';
-import { BriefcaseIcon, ExternalLinkIcon, CheckCircleIcon } from './icons/index';
+import { BriefcaseIcon, ExternalLinkIcon } from './icons/index';
 import { MaskedHeading } from './animations/index';
 
 const ExperienceSection = forwardRef<HTMLDivElement>((_, ref) => {
@@ -10,7 +10,7 @@ const ExperienceSection = forwardRef<HTMLDivElement>((_, ref) => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-xs font-mono font-medium text-[#00d2b4]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#0d1320] border border-slate-800 text-xs font-mono font-medium text-[#00d2b4]">
             <BriefcaseIcon className="w-3.5 h-3.5" />
             <span>INDUSTRY & LEADERSHIP EXPERIENCE</span>
           </div>
@@ -33,7 +33,7 @@ const ExperienceSection = forwardRef<HTMLDivElement>((_, ref) => {
             <div key={exp.id} className="relative pl-6 sm:pl-10 group">
               
               {/* Timeline marker node */}
-              <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#080c14] border-2 border-[#00d2b4] group-hover:bg-[#00d2b4] group-hover:scale-125 transition-all duration-300 shadow-[0_0_10px_rgba(0,210,180,0.5)]" />
+              <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#080c14] border-2 border-[#00d2b4] group-hover:bg-[#00d2b4] transition-colors duration-200" />
 
               {/* Date callout (desktop positioned left) */}
               <div className="md:absolute md:-left-40 md:top-1 text-xs font-mono text-[#00d2b4] font-bold mb-2 md:mb-0 md:w-32 md:text-right">
@@ -41,16 +41,14 @@ const ExperienceSection = forwardRef<HTMLDivElement>((_, ref) => {
               </div>
 
               {/* Card Container */}
-              <div className="glass-card p-6 sm:p-7 rounded-2xl relative">
+              <div className="glass-card p-6 sm:p-7 rounded-lg relative">
                 <div className="flex flex-wrap items-start justify-between gap-4 mb-3">
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold uppercase tracking-wider ${
+                      <span className={`text-[10px] font-mono px-2 py-0.5 rounded-md font-bold uppercase tracking-wider ${
                         exp.type === 'Work' 
                           ? 'bg-[#00d2b4]/10 text-[#00d2b4] border border-[#00d2b4]/30' 
-                          : exp.type === 'Internship' 
-                          ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/30'
-                          : 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/30'
+                          : 'bg-slate-800/80 text-slate-300 border border-slate-700'
                       }`}>
                         {exp.type}
                       </span>
@@ -84,7 +82,7 @@ const ExperienceSection = forwardRef<HTMLDivElement>((_, ref) => {
                 <ul className="space-y-2.5 my-4">
                   {exp.points.map((point, index) => (
                     <li key={index} className="flex items-start gap-2.5 text-sm text-slate-300 leading-relaxed font-normal">
-                      <CheckCircleIcon className="w-4 h-4 text-[#00d2b4] flex-shrink-0 mt-0.5" />
+                      <span className="text-[#00d2b4] font-mono leading-relaxed flex-shrink-0" aria-hidden="true">›</span>
                       <span>{point}</span>
                     </li>
                   ))}
@@ -95,7 +93,7 @@ const ExperienceSection = forwardRef<HTMLDivElement>((_, ref) => {
                   {exp.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="text-xs font-mono font-medium px-2.5 py-1 rounded-md bg-slate-800/60 text-slate-300 border border-slate-700/60 hover:border-[#00d2b4]/40 transition-colors"
+                      className="text-xs font-mono font-medium px-2.5 py-1 rounded-md bg-slate-800/60 text-slate-300 border border-slate-700/60"
                     >
                       {skill}
                     </span>

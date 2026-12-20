@@ -27,7 +27,7 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-xs font-mono font-medium text-[#00d2b4]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#0d1320] border border-slate-800 text-xs font-mono font-medium text-[#00d2b4]">
             <MailIcon className="w-3.5 h-3.5" />
             <span>LET'S CONNECT</span>
           </div>
@@ -50,23 +50,27 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
           <div className="lg:col-span-5 space-y-6">
             
             {/* Email Card with 1-Click Copy */}
-            <div className="glass-card p-6 rounded-2xl space-y-3">
+            <div className="glass-card p-6 rounded-lg space-y-3">
               <span className="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold block">
                 Primary Email
               </span>
-              <div className="flex items-center justify-between gap-3 bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+              <div className="flex items-center justify-between gap-3 bg-[#080c14] p-3 rounded-md border border-slate-800">
                 <span className="font-mono text-sm text-white select-all truncate">
                   {personalInfo.email}
                 </span>
                 <button
                   onClick={handleCopyEmail}
-                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-[#00d2b4] text-slate-200 hover:text-[#080c14] text-xs font-bold transition-all flex items-center gap-1.5 flex-shrink-0"
+                  className={`px-3 py-1.5 rounded-md border text-xs font-bold transition-colors flex items-center gap-1.5 flex-shrink-0 ${
+                    copied
+                      ? 'bg-[#00d2b4]/15 border-[#00d2b4]/40 text-[#00d2b4]'
+                      : 'bg-slate-800 border-transparent hover:bg-[#00d2b4] text-slate-200 hover:text-[#080c14]'
+                  }`}
                   aria-label="Copy email address"
                 >
                   {copied ? (
                     <>
-                      <CheckIcon className="w-3.5 h-3.5 text-emerald-400" />
-                      <span className="text-emerald-400">Copied!</span>
+                      <CheckIcon className="w-3.5 h-3.5" />
+                      <span>Copied!</span>
                     </>
                   ) : (
                     <>
@@ -80,7 +84,7 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
 
             {/* Phone & Location Info */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="glass-card p-5 rounded-2xl">
+              <div className="glass-card p-5 rounded-lg">
                 <span className="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold block mb-1">
                   Location
                 </span>
@@ -90,7 +94,7 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
                 </div>
               </div>
 
-              <div className="glass-card p-5 rounded-2xl">
+              <div className="glass-card p-5 rounded-lg">
                 <span className="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold block mb-1">
                   Phone / WhatsApp
                 </span>
@@ -104,7 +108,7 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
             </div>
 
             {/* Social & Professional Links */}
-            <div className="glass-card p-6 rounded-2xl space-y-3">
+            <div className="glass-card p-6 rounded-lg space-y-3">
               <span className="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold block">
                 Connect Online
               </span>
@@ -113,7 +117,7 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
                   href={personalInfo.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-[#00d2b4]/40 text-xs font-semibold transition-all"
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-slate-300 hover:text-white hover:border-[#00d2b4]/50 text-xs font-semibold transition-colors"
                 >
                   <GithubIcon className="w-4 h-4 text-[#00d2b4]" />
                   <span>GitHub</span>
@@ -122,9 +126,9 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
                   href={personalInfo.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-[#0ea5e9]/40 text-xs font-semibold transition-all"
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-slate-300 hover:text-white hover:border-[#00d2b4]/50 text-xs font-semibold transition-colors"
                 >
-                  <LinkedinIcon className="w-4 h-4 text-[#0ea5e9]" />
+                  <LinkedinIcon className="w-4 h-4 text-[#00d2b4]" />
                   <span>LinkedIn</span>
                 </a>
               </div>
@@ -134,7 +138,7 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
 
           {/* Right Column: Interactive Quick Message Form */}
           <div className="lg:col-span-7">
-            <div className="glass-card p-6 sm:p-8 rounded-2xl">
+            <div className="glass-card p-6 sm:p-8 rounded-lg">
               <h3 className="text-xl font-bold text-white mb-1">
                 Send a Direct Message
               </h3>
@@ -154,7 +158,7 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="Jane Doe"
-                      className="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] transition-colors"
+                      className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] transition-colors"
                     />
                   </div>
 
@@ -168,7 +172,7 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="jane@example.com"
-                      className="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] transition-colors"
+                      className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] transition-colors"
                     />
                   </div>
                 </div>
@@ -183,7 +187,7 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     placeholder="Project Inquiry / Opportunity"
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] transition-colors"
+                    className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] transition-colors"
                   />
                 </div>
 
@@ -197,20 +201,21 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Hi Dinu, I came across your portfolio and wanted to reach out regarding..."
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] transition-colors resize-none"
+                    className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] transition-colors resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#00d2b4] via-[#0ea5e9] to-[#6366f1] text-[#080c14] font-extrabold text-xs tracking-wider uppercase shadow-lg shadow-[#00d2b4]/20 hover:shadow-[#00d2b4]/40 hover:opacity-95 transition-all"
+                  className="w-full py-3.5 rounded-lg bg-[#00d2b4] hover:bg-[#00bda2] text-[#080c14] font-extrabold text-xs tracking-wider uppercase transition-colors"
                 >
                   Send Message to Dinu
                 </button>
 
                 {submitted && (
-                  <p className="text-xs text-center text-emerald-400 font-mono mt-2 animate-fadeIn">
-                    ✓ Opening your email client to send message!
+                  <p className="text-xs text-center text-[#00d2b4] font-mono mt-2 animate-fadeIn flex items-center justify-center gap-1.5">
+                    <CheckIcon className="w-3.5 h-3.5 flex-shrink-0" />
+                    <span>Opening your email client to send message!</span>
                   </p>
                 )}
               </form>

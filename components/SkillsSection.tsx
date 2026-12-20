@@ -24,7 +24,7 @@ const SkillsSection = forwardRef<HTMLDivElement>((_, ref) => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-xs font-mono font-medium text-[#00d2b4]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#0d1320] border border-slate-800 text-xs font-mono font-medium text-[#00d2b4]">
             <CpuIcon className="w-3.5 h-3.5" />
             <span>TECHNICAL CAPABILITIES</span>
           </div>
@@ -48,7 +48,7 @@ const SkillsSection = forwardRef<HTMLDivElement>((_, ref) => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search skills (e.g. Python, Docker, Next.js, Flower)..."
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] focus:ring-1 focus:ring-[#00d2b4] transition-all"
+                className="w-full px-4 py-2.5 rounded-lg bg-[#0d1320] border border-slate-700/80 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] focus:ring-1 focus:ring-[#00d2b4] transition-colors"
               />
               {searchQuery && (
                 <button
@@ -67,7 +67,7 @@ const SkillsSection = forwardRef<HTMLDivElement>((_, ref) => {
           {filteredCategories.map((category) => (
             <div key={category.title} className="space-y-4">
               <div className="flex items-center gap-3">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#00d2b4]" />
+                <span className="w-2 h-2 rounded-full bg-[#00d2b4]" />
                 <h3 className="text-lg sm:text-xl font-bold text-white tracking-wide">
                   {category.title}
                 </h3>
