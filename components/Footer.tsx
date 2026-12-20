@@ -1,6 +1,6 @@
 import React from 'react';
 import { personalInfo } from '../data/index';
-import { GithubIcon, LinkedinIcon, MailIcon, ArrowUpRightIcon } from './icons/index';
+import { GithubIcon, LinkedinIcon, MailIcon, ArrowUpIcon } from './icons/index';
 
 interface FooterProps {
   scrollToTop?: () => void;
@@ -16,7 +16,7 @@ const Footer: React.FC<FooterProps> = ({ scrollToTop }) => {
         {/* Left: Brand & Title */}
         <div className="flex flex-col items-center md:items-start text-center md:text-left space-y-1">
           <div className="flex items-center gap-2 text-white font-bold text-base">
-            <span className="w-6 h-6 rounded-lg bg-[#00d2b4]/10 border border-[#00d2b4]/30 text-[#00d2b4] font-black text-xs font-sans flex items-center justify-center select-none">
+            <span className="w-6 h-6 rounded-md bg-[#00d2b4]/10 border border-[#00d2b4]/30 text-[#00d2b4] font-black text-xs font-sans flex items-center justify-center select-none">
               DS
             </span>
             <span>{personalInfo.name}</span>
@@ -37,7 +37,7 @@ const Footer: React.FC<FooterProps> = ({ scrollToTop }) => {
             href={personalInfo.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-[#00d2b4] transition-colors"
+            className="p-2 rounded-md bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-[#00d2b4] transition-colors"
             aria-label="GitHub Profile"
           >
             <GithubIcon className="w-4 h-4" />
@@ -46,14 +46,14 @@ const Footer: React.FC<FooterProps> = ({ scrollToTop }) => {
             href={personalInfo.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-[#0ea5e9] transition-colors"
+            className="p-2 rounded-md bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-[#00d2b4] transition-colors"
             aria-label="LinkedIn Profile"
           >
             <LinkedinIcon className="w-4 h-4" />
           </a>
           <a
             href={`mailto:${personalInfo.email}`}
-            className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-[#6366f1] transition-colors"
+            className="p-2 rounded-md bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-[#00d2b4] transition-colors"
             aria-label="Send Email"
           >
             <MailIcon className="w-4 h-4" />
@@ -62,11 +62,11 @@ const Footer: React.FC<FooterProps> = ({ scrollToTop }) => {
           {scrollToTop && (
             <button
               onClick={scrollToTop}
-              className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs text-slate-300 hover:text-[#00d2b4] transition-colors flex items-center gap-1"
+              className="px-3 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs text-slate-300 hover:text-[#00d2b4] transition-colors flex items-center gap-1"
               aria-label="Scroll to top of page"
             >
               <span>Top</span>
-              <ArrowUpRightIcon className="w-3 h-3" />
+              <ArrowUpIcon className="w-3 h-3" />
             </button>
           )}
         </div>
