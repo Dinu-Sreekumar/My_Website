@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 # Local raw certificate assets (public web copies in public/certificates)
 /Certificates/
+
+# Local agent skills
+.agents/
