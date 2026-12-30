@@ -10,7 +10,7 @@ interface BeforeAfterSliderProps {
   className?: string;
 }
 
-const clampPosition = (value: number): number => Math.min(96, Math.max(4, value));
+const clampPosition = (value: number): number => Math.min(100, Math.max(0, value));
 
 export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
   beforeImage,
@@ -91,10 +91,10 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
       setPosition((prev) => clampPosition(prev + 5));
     } else if (e.key === 'Home') {
       e.preventDefault();
-      setPosition(4);
+      setPosition(0);
     } else if (e.key === 'End') {
       e.preventDefault();
-      setPosition(96);
+      setPosition(100);
     }
   };
 
