@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import { personalInfo } from '../data/index';
 import { FileTextIcon } from './icons/index';
 import { usePrefersReducedMotion } from './animations/usePrefersReducedMotion';
@@ -55,11 +55,21 @@ const Header: React.FC<HeaderProps> = ({
   const [activeSection, setActiveSection] = useState<string>('about');
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
-  const [isNavMinimized, setIsNavMinimized] = useState(false);
+  const [isNavMinimized, setIsNavMinimized] = useState(true);
   const prefersReducedMotion = usePrefersReducedMotion();
 
   const headerRef = useRef<HTMLElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
+  const navListRef = useRef<HTMLDivElement | null>(null);
+  const navItemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [activePill, setActivePill] = useState<{
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    visible: boolean;
+    ready: boolean;
+  }>({ x: 0, y: 0, width: 0, height: 0, visible: false, ready: false });
   const renderedOffsetRef = useRef({ x: 0, y: 0 });
   const suppressClickRef = useRef(false);
   const dragRef = useRef<{
@@ -172,6 +182,74 @@ const Header: React.FC<HeaderProps> = ({
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  const measureActivePill = useCallback((resetReady = false) => {
+    const activeButton = navItemRefs.current[activeSection];
+    if (!activeButton) {
+      setActivePill((prev) => (prev.visible ? { ...prev, visible: false, ready: false } : prev));
+      return;
+    }
+
+    const x = activeButton.offsetLeft;
+    const y = activeButton.offsetTop;
+    const width = activeButton.offsetWidth;
+    const height = activeButton.offsetHeight;
+
+    setActivePill((prev) => {
+      const nextReady = resetReady ? false : prev.ready;
+      if (
+        prev.visible &&
+        prev.x === x &&
+        prev.y === y &&
+        prev.width === width &&
+        prev.height === height &&
+        prev.ready === nextReady
+      ) {
+        return prev;
+      }
+      return { x, y, width, height, visible: true, ready: nextReady };
+    });
+  }, [activeSection]);
+
+  useLayoutEffect(() => {
+    if (isNavMinimized) {
+      setActivePill((prev) => (prev.ready ? { ...prev, ready: false } : prev));
+      return;
+    }
+
+    measureActivePill();
+
+    let rafInner: number | null = null;
+    let rafOuter: number | null = null;
+    if (!activePill.ready) {
+      rafOuter = window.requestAnimationFrame(() => {
+        rafInner = window.requestAnimationFrame(() => {
+          setActivePill((prev) => (prev.ready ? prev : { ...prev, ready: true }));
+        });
+      });
+    }
+
+    const container = navListRef.current;
+    const activeButton = navItemRefs.current[activeSection];
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined' && container) {
+      observer = new ResizeObserver(() => measureActivePill());
+      observer.observe(container);
+      if (activeButton) {
+        observer.observe(activeButton);
+      }
+    }
+
+    return () => {
+      if (rafOuter !== null) {
+        window.cancelAnimationFrame(rafOuter);
+      }
+      if (rafInner !== null) {
+        window.cancelAnimationFrame(rafInner);
+      }
+      observer?.disconnect();
+    };
+  }, [activeSection, isNavMinimized, measureActivePill, activePill.ready]);
 
   const navItems = [
     { label: 'Home', id: 'about', action: scrollToHome },
@@ -603,30 +681,51 @@ const Header: React.FC<HeaderProps> = ({
             )}
           </div>
 
-          {navItems.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <button
-                key={item.label}
-                tabIndex={isNavMinimized ? -1 : 0}
-                onClick={item.action}
-                className={`min-w-[40px] min-h-[40px] px-3 py-2 rounded-md text-xs font-semibold transition-colors duration-200 flex items-center justify-between gap-3 text-left group ${
-                  isActive
-                    ? 'bg-[#00d2b4]/15 text-[#00d2b4] font-bold border border-[#00d2b4]/30'
-                    : 'text-slate-300 hover:text-white hover:bg-slate-800/70 border border-transparent'
-                }`}
-              >
-                <span className="tracking-tight">{item.label}</span>
-                <span
-                  className={`w-1.5 h-1.5 rounded-full transition-colors duration-200 flex-shrink-0 ${
+          <div ref={navListRef} className="relative flex flex-col gap-1">
+            <div
+              aria-hidden="true"
+              style={{
+                width: `${activePill.width}px`,
+                height: `${activePill.height}px`,
+                transform: `translate3d(${activePill.x}px, ${activePill.y}px, 0)`,
+              }}
+              className={`pointer-events-none absolute top-0 left-0 z-0 rounded-md bg-[#00d2b4]/15 border border-[#00d2b4]/30 ${
+                activePill.visible ? 'opacity-100' : 'opacity-0'
+              } ${
+                activePill.ready && !prefersReducedMotion
+                  ? 'transition-[transform,opacity] duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)]'
+                  : ''
+              }`}
+            />
+            {navItems.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <button
+                  key={item.label}
+                  ref={(el) => {
+                    navItemRefs.current[item.id] = el;
+                  }}
+                  tabIndex={isNavMinimized ? -1 : 0}
+                  aria-current={isActive ? 'true' : undefined}
+                  onClick={item.action}
+                  className={`relative z-10 min-w-[40px] min-h-[40px] px-3 py-2 rounded-md text-xs font-semibold transition-colors duration-200 flex items-center justify-between gap-3 text-left group ${
                     isActive
-                      ? 'bg-[#00d2b4]'
-                      : 'bg-slate-600 group-hover:bg-[#00d2b4]'
+                      ? 'text-[#00d2b4] font-bold'
+                      : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
                   }`}
-                />
-              </button>
-            );
-          })}
+                >
+                  <span className="tracking-tight">{item.label}</span>
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full transition-colors duration-200 flex-shrink-0 ${
+                      isActive
+                        ? 'bg-[#00d2b4]'
+                        : 'bg-slate-600 group-hover:bg-[#00d2b4]'
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Persistent toggle control: crossfades DS emblem <-> minimize icon with blur */}
