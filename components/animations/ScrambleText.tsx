@@ -80,9 +80,9 @@ export const ScrambleText: React.FC<ScrambleTextProps> = ({
   return (
     <span
       className={`tabular-nums ${className}`}
-      aria-label={text}
       onMouseEnter={triggerOnHover ? runScramble : undefined}
     >
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">{displayText}</span>
     </span>
   );

@@ -70,7 +70,7 @@ export const ScrollRevealParagraph: React.FC<ScrollRevealParagraphProps> = ({
           <React.Fragment key={`${word}-${index}`}>
             <span
               className={`transition-colors duration-300 ${
-                isLit ? 'text-slate-200' : 'text-slate-600'
+                isLit ? 'text-slate-200' : 'text-slate-400'
               }`}
             >
               {word}

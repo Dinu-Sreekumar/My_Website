@@ -21,13 +21,13 @@ const Footer: React.FC<FooterProps> = ({ scrollToTop }) => {
             </span>
             <span>{personalInfo.name}</span>
           </div>
-          <p className="text-xs text-slate-500 font-mono">
+          <p className="text-xs text-slate-400 font-mono">
             Systems Programmer & Generative AI Developer · Kochi, India
           </p>
         </div>
 
         {/* Center: Tech stack indicator */}
-        <div className="text-xs font-mono text-slate-500 text-center">
+        <div className="text-xs font-mono text-slate-400 text-center">
           Built with React 19 · TypeScript · Tailwind CSS · POSIX Architecture
         </div>
 
@@ -73,7 +73,7 @@ const Footer: React.FC<FooterProps> = ({ scrollToTop }) => {
 
       </div>
 
-      <div className="max-w-7xl mx-auto mt-8 pt-6 border-t border-slate-900 text-center text-[11px] text-slate-600 font-mono">
+      <div className="max-w-7xl mx-auto mt-8 pt-6 border-t border-slate-900 text-center text-[11px] text-slate-400 font-mono">
         © {currentYear} {personalInfo.name}. All rights reserved.
       </div>
     </footer>

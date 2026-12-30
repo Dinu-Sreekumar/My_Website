@@ -633,14 +633,14 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   return (
     <div
-      className="no-print fixed inset-0 z-50 flex items-start justify-center pt-[10vh] sm:pt-[14vh] px-4 bg-black/80 backdrop-blur-md animate-fadeIn"
+      className="no-print fixed inset-0 z-50 flex items-start justify-center pt-[10vh] sm:pt-[14vh] px-4 bg-black/80 backdrop-blur-md"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="CLI Command Palette"
     >
       <div
-        className="liquid-glass relative w-full max-w-2xl rounded-lg overflow-hidden shadow-xl animate-zoomIn"
+        className="relative w-full max-w-2xl rounded-lg overflow-hidden bg-[#0d1320] border border-slate-800 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-800/80 bg-[#080c14]/70">
@@ -666,7 +666,7 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
             {isTypewriterActive && (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 flex items-center text-sm font-mono text-slate-500 overflow-hidden whitespace-nowrap"
+                className="pointer-events-none absolute inset-0 flex items-center text-sm font-mono text-slate-400 overflow-hidden whitespace-nowrap"
               >
                 <span className="truncate">{typedPlaceholder}</span>
                 <span className="inline-block w-2 h-4 ml-0.5 bg-[#00d2b4]/80 animate-cursor-blink shrink-0" />
@@ -682,9 +682,9 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
               aria-label="Terminal command input"
               spellCheck={false}
               autoComplete="off"
-              className={`w-full bg-transparent text-sm font-mono text-slate-100 focus:outline-none ${
+              className={`w-full bg-transparent text-sm font-mono text-slate-100 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 ${
                 prefersReducedMotion
-                  ? 'placeholder-slate-500 caret-[#00d2b4]'
+                  ? 'placeholder-slate-400 caret-[#00d2b4]'
                   : `placeholder-transparent ${query === '' ? 'caret-transparent' : 'caret-[#00d2b4]'}`
               }`}
             />
@@ -763,7 +763,7 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
           )}
         </div>
 
-        <div className="px-4 py-2 border-t border-slate-800/80 bg-[#080c14]/75 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-500">
+        <div className="px-4 py-2 border-t border-slate-800/80 bg-[#080c14]/75 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
           <div className="flex items-center gap-3">
             <span>↑↓ navigate</span>
             <span>Tab complete</span>

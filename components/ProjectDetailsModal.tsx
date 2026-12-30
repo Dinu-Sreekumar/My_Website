@@ -80,13 +80,14 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
+      aria-labelledby="project-details-modal-title"
     >
       <div
-        className="relative max-w-3xl w-full max-h-[90vh] bg-[#0d1320] border border-slate-700/80 rounded-lg overflow-hidden shadow-xl flex flex-col animate-zoomIn"
+        className="relative max-w-3xl w-full max-h-[90vh] bg-[#0d1320] border border-slate-700/80 rounded-lg overflow-hidden shadow-xl flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
@@ -95,7 +96,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#00d2b4] bg-[#00d2b4]/10 px-2 py-0.5 rounded-md border border-[#00d2b4]/20">
               {project.badge || project.categoryLabel}
             </span>
-            <h3 className="text-xl font-bold text-white mt-1">
+            <h3 id="project-details-modal-title" className="text-xl font-bold text-white mt-1">
               <ScrambleText duration={500} text={project.name} triggerOnMount />
             </h3>
             <p className="text-xs text-slate-400 font-medium">
@@ -155,7 +156,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
                         onClick={() => selectComparisonSlot('before', idx)}
                         aria-label={`Set View ${String(idx + 1).padStart(2, '0')} as left comparison image`}
                         aria-pressed={safeBeforeIdx === idx}
-                        className={`relative w-11 h-7 rounded-md overflow-hidden border transition-all ${
+                        className={`relative w-11 h-7 rounded-md overflow-hidden border transition-colors ${
                           safeBeforeIdx === idx
                             ? 'border-[#00d2b4] ring-1 ring-[#00d2b4]/50'
                             : 'border-slate-800 opacity-60 hover:opacity-100 hover:border-slate-600'
@@ -179,7 +180,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
                         onClick={() => selectComparisonSlot('after', idx)}
                         aria-label={`Set View ${String(idx + 1).padStart(2, '0')} as right comparison image`}
                         aria-pressed={safeAfterIdx === idx}
-                        className={`relative w-11 h-7 rounded-md overflow-hidden border transition-all ${
+                        className={`relative w-11 h-7 rounded-md overflow-hidden border transition-colors ${
                           safeAfterIdx === idx
                             ? 'border-slate-200 ring-1 ring-slate-200/40'
                             : 'border-slate-800 opacity-60 hover:opacity-100 hover:border-slate-600'

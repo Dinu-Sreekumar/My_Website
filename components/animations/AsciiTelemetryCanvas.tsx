@@ -135,7 +135,7 @@ export const AsciiTelemetryCanvas: React.FC<AsciiTelemetryCanvasProps> = ({
         Math.max(0, laneRows[0] - 2),
         offsetX,
         offsetY,
-        isAttack ? '#fbbf24' : '#475569'
+        isAttack ? '#fbbf24' : '#94a3b8'
       );
     }
 
@@ -182,7 +182,7 @@ export const AsciiTelemetryCanvas: React.FC<AsciiTelemetryCanvasProps> = ({
             : 0;
 
         let ch = '·';
-        let color = '#334155';
+        let color = '#475569';
 
         if (isTargetNode) {
           if (currentSim === 'FLOOD') {
@@ -205,7 +205,7 @@ export const AsciiTelemetryCanvas: React.FC<AsciiTelemetryCanvasProps> = ({
               color = slot === 0 ? '#f43f5e' : '#fbbf24';
             } else {
               ch = '-';
-              color = cursorBoost > 0.2 ? '#fbbf24' : '#475569';
+              color = cursorBoost > 0.2 ? '#fbbf24' : '#64748b';
             }
           }
         } else {
@@ -222,7 +222,7 @@ export const AsciiTelemetryCanvas: React.FC<AsciiTelemetryCanvasProps> = ({
             color = '#00d2b4';
           } else {
             ch = rel % 2 === 0 ? '-' : '·';
-            color = '#334155';
+            color = '#475569';
           }
         }
 
@@ -503,7 +503,7 @@ export const AsciiTelemetryCanvas: React.FC<AsciiTelemetryCanvasProps> = ({
   }, [drawFrame, simState]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || e.pointerType !== 'mouse') {
       return;
     }
     const rect = e.currentTarget.getBoundingClientRect();

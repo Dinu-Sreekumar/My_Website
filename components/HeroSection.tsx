@@ -64,7 +64,7 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
     };
 
     const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
-      if (prefersReducedMotion) {
+      if (prefersReducedMotion || e.pointerType !== 'mouse') {
         return;
       }
 
@@ -137,7 +137,7 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                   <ScrambleText text={personalInfo.roleTitle} triggerOnMount duration={850} />
                 </p>
                 <div className="flex items-center justify-center lg:justify-start gap-2 text-sm sm:text-base font-mono font-semibold text-[#00d2b4]">
-                  <span className="text-slate-500 select-none" aria-hidden="true">&gt;_</span>
+                  <span className="text-slate-400 select-none" aria-hidden="true">&gt;_</span>
                   <RotatingRoleText
                     words={[
                       'Systems Programmer',
@@ -168,7 +168,7 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
               <div className="flex items-center justify-center lg:justify-start gap-2 text-xs font-medium text-slate-400">
                 <LocationIcon className="w-4 h-4 text-[#00d2b4]" />
                 <span>Based in {personalInfo.location}</span>
-                <span className="mx-2 text-slate-600">·</span>
+                <span className="mx-2 text-slate-400">·</span>
                 <span className="text-[#00d2b4]">Cochin University of Science and Technology</span>
               </div>
 

@@ -96,7 +96,7 @@ export const MaskedHeading: React.FC<MaskedHeadingProps> = ({
                 transitionDelay: revealed ? `${delayMs}ms` : '0ms',
                 transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
               }}
-              className={`inline-block transition-all duration-500 ${
+              className={`inline-block transition-[transform,opacity] duration-500 ${
                 revealed ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
               } ${token.highlight ? 'gradient-text-primary' : ''}`}
             >

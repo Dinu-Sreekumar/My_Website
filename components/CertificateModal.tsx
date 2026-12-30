@@ -48,7 +48,7 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onClose, ce
   return (
     <div
       ref={modalRef}
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -188,7 +188,7 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onClose, ce
 
           {certification.skills && certification.skills.length > 0 && (
             <div className="flex flex-wrap gap-1.5 items-center">
-              <span className="text-[10px] text-slate-500 font-mono">Skills:</span>
+              <span className="text-[10px] text-slate-400 font-mono">Skills:</span>
               {certification.skills.map((skill) => (
                 <span
                   key={skill}

@@ -139,25 +139,27 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 
       <div
         aria-hidden="true"
-        style={{ left: `${position}%` }}
-        className={`pointer-events-none absolute inset-y-0 z-20 -translate-x-1/2 flex items-center justify-center ${
-          isDragging ? '' : 'transition-[left] duration-100 ease-out'
+        style={{ transform: `translate3d(${position}%, 0, 0)` }}
+        className={`pointer-events-none absolute inset-0 z-20 ${
+          isDragging ? '' : 'transition-transform duration-100 ease-out'
         }`}
       >
-        <div className="w-[2px] h-full bg-[#00d2b4]" />
-        <div className="absolute w-9 h-9 rounded-full bg-[#080c14] border-2 border-[#00d2b4] text-[#00d2b4] shadow-md shadow-black/50 flex items-center justify-center">
-          <svg
-            className="w-4 h-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2.25}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="m9 18-6-6 6-6" />
-            <path d="m15 6 6 6-6 6" />
-          </svg>
+        <div className="absolute inset-y-0 left-0 -translate-x-1/2 flex items-center justify-center">
+          <div className="w-[2px] h-full bg-[#00d2b4]" />
+          <div className="absolute w-9 h-9 rounded-full bg-[#080c14] border-2 border-[#00d2b4] text-[#00d2b4] shadow-md shadow-black/50 flex items-center justify-center">
+            <svg
+              className="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2.25}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="m9 18-6-6 6-6" />
+              <path d="m15 6 6 6-6 6" />
+            </svg>
+          </div>
         </div>
       </div>
     </div>

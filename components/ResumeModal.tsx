@@ -50,13 +50,14 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
 
   return (
     <div
-      className="resume-modal-overlay fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn"
+      className="resume-modal-overlay fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
+      aria-labelledby="resume-modal-title"
     >
       <div
-        className="resume-modal-dialog relative max-w-4xl w-full max-h-[92vh] bg-[#0d1320] border border-slate-700/80 rounded-lg overflow-hidden shadow-xl flex flex-col animate-zoomIn"
+        className="resume-modal-dialog relative max-w-4xl w-full max-h-[92vh] bg-[#0d1320] border border-slate-700/80 rounded-lg overflow-hidden shadow-xl flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header toolbar (Hidden during print) */}
@@ -66,7 +67,7 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
               <FileTextIcon className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white leading-tight">
+              <h3 id="resume-modal-title" className="text-base font-bold text-white leading-tight">
                 Curriculum Vitae · {personalInfo.name}
               </h3>
               <p className="text-[11px] text-slate-400 font-mono">

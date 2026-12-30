@@ -149,59 +149,75 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-bold block mb-1.5">
+                    <label
+                      htmlFor="contact-name"
+                      className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-bold block mb-1.5"
+                    >
                       Your Name
                     </label>
                     <input
+                      id="contact-name"
                       type="text"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="Jane Doe"
-                      className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] transition-colors"
+                      className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-bold block mb-1.5">
+                    <label
+                      htmlFor="contact-email"
+                      className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-bold block mb-1.5"
+                    >
                       Your Email
                     </label>
                     <input
+                      id="contact-email"
                       type="email"
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="jane@example.com"
-                      className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] transition-colors"
+                      className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 transition-colors"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-bold block mb-1.5">
+                  <label
+                    htmlFor="contact-subject"
+                    className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-bold block mb-1.5"
+                  >
                     Subject
                   </label>
                   <input
+                    id="contact-subject"
                     type="text"
                     required
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     placeholder="Project Inquiry / Opportunity"
-                    className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] transition-colors"
+                    className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-bold block mb-1.5">
+                  <label
+                    htmlFor="contact-message"
+                    className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-bold block mb-1.5"
+                  >
                     Message
                   </label>
                   <textarea
+                    id="contact-message"
                     rows={4}
                     required
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Hi Dinu, I came across your portfolio and wanted to reach out regarding..."
-                    className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] transition-colors resize-none"
+                    className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 transition-colors resize-none"
                   />
                 </div>
 
@@ -213,7 +229,7 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
                 </button>
 
                 {submitted && (
-                  <p className="text-xs text-center text-[#00d2b4] font-mono mt-2 animate-fadeIn flex items-center justify-center gap-1.5">
+                  <p className="text-xs text-center text-[#00d2b4] font-mono mt-2 flex items-center justify-center gap-1.5">
                     <CheckIcon className="w-3.5 h-3.5 flex-shrink-0" />
                     <span>Opening your email client to send message!</span>
                   </p>

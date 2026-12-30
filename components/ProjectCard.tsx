@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import type { Project } from '../types/index';
 import { GithubIcon, ExternalLinkIcon } from './icons/index';
 import ImageModal from './ImageModal';
+import { usePrefersReducedMotion } from './animations/usePrefersReducedMotion';
 
 interface ProjectCardProps {
   project: Project;
@@ -12,6 +13,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenDetails }) => 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const timeoutRef = useRef<number | null>(null);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const resetTimeout = () => {
     if (timeoutRef.current) {
@@ -20,7 +22,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenDetails }) => 
   };
 
   useEffect(() => {
-    if (isModalOpen || !project.carouselConfig || project.images.length <= 1) {
+    if (
+      prefersReducedMotion ||
+      isModalOpen ||
+      !project.carouselConfig ||
+      project.images.length <= 1
+    ) {
       resetTimeout();
       return;
     }
@@ -42,7 +49,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenDetails }) => 
     return () => {
       resetTimeout();
     };
-  }, [currentIndex, isModalOpen, project.images.length, project.carouselConfig]);
+  }, [currentIndex, isModalOpen, prefersReducedMotion, project.images.length, project.carouselConfig]);
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -129,10 +136,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenDetails }) => 
                     e.stopPropagation();
                     setCurrentIndex(index);
                   }}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                  className={`w-3 h-1.5 rounded-full transition-[transform,background-color] duration-300 ${
                     index === currentIndex
-                      ? 'w-5 bg-[#00d2b4]'
-                      : 'w-1.5 bg-slate-500 hover:bg-slate-300'
+                      ? 'scale-x-100 bg-[#00d2b4]'
+                      : 'scale-x-50 bg-slate-500 hover:bg-slate-300'
                   }`}
                   aria-label={`Go to image ${index + 1}`}
                 />
@@ -163,7 +170,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenDetails }) => 
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-slate-800/80 hover:bg-[#00d2b4] text-slate-300 hover:text-[#080c14] transition-all duration-200 flex-shrink-0"
+              className="p-2 rounded-lg bg-slate-800/80 hover:bg-[#00d2b4] text-slate-300 hover:text-[#080c14] transition-colors duration-200 flex-shrink-0"
               aria-label={`GitHub repository for ${project.name}`}
             >
               <GithubIcon className="w-5 h-5" />

@@ -256,9 +256,9 @@ const Header: React.FC<HeaderProps> = ({
       {/* Top Header Bar */}
       <header
         ref={headerRef}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
           isScrolled
-            ? 'liquid-glass border-t-0 border-x-0 border-b py-3'
+            ? 'bg-[#0d1320] border-b border-slate-800 py-3'
             : 'bg-transparent py-5'
         }`}
       >
@@ -292,7 +292,7 @@ const Header: React.FC<HeaderProps> = ({
                   type="button"
                   onClick={openCommandPalette}
                   aria-label="Open command palette"
-                  className="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-700/80 hover:border-[#00d2b4]/60 bg-slate-900/50 text-xs font-mono text-slate-300 hover:text-[#00d2b4] transition-all duration-200"
+                  className="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-700/80 hover:border-[#00d2b4]/60 bg-slate-900/50 text-xs font-mono text-slate-300 hover:text-[#00d2b4] transition-colors duration-200"
                 >
                   <span className="text-[#00d2b4] font-bold">&gt;_</span>
                   <kbd className="px-1.5 py-0.5 rounded bg-slate-800/90 border border-slate-700/80 text-[10px] text-slate-400">
@@ -302,7 +302,7 @@ const Header: React.FC<HeaderProps> = ({
 
                 <button
                   onClick={openResumeModal}
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-slate-700/80 hover:border-[#00d2b4]/60 bg-slate-900/40 text-xs font-semibold text-slate-200 hover:text-[#00d2b4] transition-all duration-200"
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-slate-700/80 hover:border-[#00d2b4]/60 bg-slate-900/40 text-xs font-semibold text-slate-200 hover:text-[#00d2b4] transition-colors duration-200"
                 >
                   <FileTextIcon className="w-4 h-4 text-[#00d2b4]" />
                   <span>Resume</span>
@@ -345,7 +345,7 @@ const Header: React.FC<HeaderProps> = ({
 
           {/* Mobile Dropdown Menu */}
           {mobileMenuOpen && (
-            <div className="lg:hidden mt-3 p-4 bg-[#0d1320]/95 backdrop-blur-md border border-slate-800 rounded-lg shadow-lg animate-fadeIn">
+            <div className="lg:hidden mt-3 p-4 bg-[#0d1320]/95 backdrop-blur-md border border-slate-800 rounded-lg shadow-lg">
               <div className="flex flex-col space-y-2">
                 {navItems.map((item) => (
                   <button
@@ -503,7 +503,7 @@ const Header: React.FC<HeaderProps> = ({
                 <button
                   key={item.label}
                   onClick={item.action}
-                  className={`px-3 py-2 rounded-md text-xs font-semibold transition-all duration-200 flex items-center justify-between gap-3 text-left group ${
+                  className={`px-3 py-2 rounded-md text-xs font-semibold transition-colors duration-200 flex items-center justify-between gap-3 text-left group ${
                     isActive
                       ? 'bg-[#00d2b4]/15 text-[#00d2b4] font-bold border border-[#00d2b4]/30'
                       : 'text-slate-300 hover:text-white hover:bg-slate-800/70 border border-transparent'
@@ -511,7 +511,7 @@ const Header: React.FC<HeaderProps> = ({
                 >
                   <span className="tracking-tight">{item.label}</span>
                   <span
-                    className={`w-1.5 h-1.5 rounded-full transition-all duration-200 flex-shrink-0 ${
+                    className={`w-1.5 h-1.5 rounded-full transition-colors duration-200 flex-shrink-0 ${
                       isActive
                         ? 'bg-[#00d2b4]'
                         : 'bg-slate-600 group-hover:bg-[#00d2b4]'

@@ -216,7 +216,7 @@ export const ExplodedArchitectureStack: React.FC<{ className?: string }> = ({
             {activeLayer.note}
           </span>
         </div>
-        <span className="text-[10px] text-slate-500 uppercase tracking-wider shrink-0">
+        <span className="text-[10px] text-slate-400 uppercase tracking-wider shrink-0">
           Hover or click layer
         </span>
       </div>

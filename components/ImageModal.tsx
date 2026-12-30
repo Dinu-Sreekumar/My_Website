@@ -45,13 +45,14 @@ const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageUrl, vide
   return (
     <div
       ref={modalRef}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
+      aria-labelledby="image-modal-title"
     >
       <div
-        className="relative max-w-5xl w-full max-h-[90vh] bg-[#0d1320] border border-slate-700/80 rounded-lg overflow-hidden shadow-xl flex flex-col animate-zoomIn"
+        className="relative max-w-5xl w-full max-h-[90vh] bg-[#0d1320] border border-slate-700/80 rounded-lg overflow-hidden shadow-xl flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
@@ -62,7 +63,7 @@ const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageUrl, vide
                 Video Demo
               </span>
             )}
-            <h3 className="text-base font-bold text-white truncate">
+            <h3 id="image-modal-title" className="text-base font-bold text-white truncate">
               {title || (videoUrl ? "Project Video Demo" : "Project Screenshot Preview")}
             </h3>
           </div>

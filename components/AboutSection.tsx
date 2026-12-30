@@ -143,7 +143,7 @@ const AboutSection = forwardRef<HTMLDivElement>((_, ref) => {
                   )}
                 </div>
 
-                <div className="text-[11px] font-mono text-slate-500 mt-4 flex items-center justify-between">
+                <div className="text-[11px] font-mono text-slate-400 mt-4 flex items-center justify-between">
                   <span>{edu.location}</span>
                   <span className="text-slate-400 font-semibold">{edu.status}</span>
                 </div>
