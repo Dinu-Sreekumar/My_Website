@@ -48,7 +48,7 @@ const SkillsSection = forwardRef<HTMLDivElement>((_, ref) => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search skills (e.g. Python, Docker, Next.js, Flower)..."
-                className="w-full px-4 py-2.5 rounded-lg bg-[#0d1320] border border-slate-700/80 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 transition-colors"
+                className="w-full px-4 py-2.5 rounded-lg bg-[#0d1320] border border-slate-700/80 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#00d2b4] focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 transition-colors"
               />
               {searchQuery && (
                 <button

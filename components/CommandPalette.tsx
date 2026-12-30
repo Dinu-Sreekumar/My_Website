@@ -147,6 +147,7 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
   const typedPlaceholder = useTypewriterPrompt(isTypewriterActive);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
   const outputIdRef = useRef(0);
 
   const sectionActions: Record<string, () => void> = useMemo(
@@ -470,6 +471,9 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
       return;
     }
 
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
     setQuery('');
     setSelectedIndex(0);
     setHasNavigated(false);
@@ -484,6 +488,18 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
     return () => {
       window.cancelAnimationFrame(rafId);
       document.body.style.overflow = previousOverflow;
+      const prevEl = previousFocusRef.current;
+      previousFocusRef.current = null;
+      if (prevEl) {
+        window.requestAnimationFrame(() => {
+          if (
+            prevEl.isConnected &&
+            !document.querySelector('[role="dialog"][aria-modal="true"]')
+          ) {
+            prevEl.focus({ preventScroll: true });
+          }
+        });
+      }
     };
   }, [isOpen]);
 

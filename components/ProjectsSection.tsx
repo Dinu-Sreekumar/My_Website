@@ -257,7 +257,7 @@ const ProjectsSection = forwardRef<HTMLDivElement>((_, ref) => {
               }}
               onClick={() => handleSelectCategory(tab.id)}
               aria-pressed={activeCategory === tab.id}
-              className={`relative z-10 px-4 py-2 rounded-lg text-xs font-semibold tracking-wide transition-colors duration-200 border ${
+              className={`relative z-10 whitespace-nowrap px-4 py-2 rounded-lg text-xs font-semibold tracking-wide transition-colors duration-200 border ${
                 activeCategory === tab.id
                   ? 'border-transparent text-[#080c14] font-extrabold'
                   : 'bg-[#0d1320]/45 text-slate-300 hover:text-white hover:bg-slate-800/70 border-slate-800/90'

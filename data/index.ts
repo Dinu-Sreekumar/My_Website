@@ -279,7 +279,7 @@ export const projectsData: Project[] = [
     featured: true,
     githubUrl: "https://github.com/Dinu-Sreekumar/deskguard-mcp",
     images: [
-      "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1200&q=80"
+      "/deskguard-poster.png"
     ],
     videoUrl: "/DeskGuard.mp4",
     carouselConfig: {
@@ -305,8 +305,8 @@ export const projectsData: Project[] = [
     featured: true,
     githubUrl: "https://github.com/Dinu-Sreekumar/devdesk-ecosystem",
     images: [
-      "https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80"
+      "/devdesk-poster-2.png",
+      "/devdesk-poster-1.png"
     ],
     videoUrl: "/devdesk-demo.mp4",
     carouselConfig: {

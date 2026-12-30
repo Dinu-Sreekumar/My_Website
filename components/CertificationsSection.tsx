@@ -130,7 +130,7 @@ const CertificationsSection = forwardRef<HTMLDivElement>((_, ref) => {
               }}
               onClick={() => setSelectedCategory(cat)}
               aria-pressed={selectedCategory === cat}
-              className={`relative z-10 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-200 border ${
+              className={`relative z-10 whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-200 border ${
                 selectedCategory === cat
                   ? 'border-transparent text-[#080c14] font-bold'
                   : 'bg-[#0d1320]/45 text-slate-300 hover:text-white hover:bg-slate-800/70 border-slate-800/90'
@@ -159,7 +159,7 @@ const CertificationsSection = forwardRef<HTMLDivElement>((_, ref) => {
                 tabIndex={hasPreview ? 0 : undefined}
                 className={`glass-card p-6 rounded-lg flex flex-col justify-between text-left ${
                   hasPreview
-                    ? `interactive-card cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#00d2b4]/60 group${
+                    ? `interactive-card cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 group${
                         cert.highlight ? ' hover:border-[#00d2b4]/70' : ''
                       }`
                     : ''

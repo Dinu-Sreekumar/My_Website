@@ -14,6 +14,7 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onClose, ce
   const prefersReducedMotion = usePrefersReducedMotion();
   const modalRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
   const [isMediaLoading, setIsMediaLoading] = useState(false);
 
   const isPdf = Boolean(certification && (certification.fileType === 'pdf' || certification.fileUrl?.endsWith('.pdf')));
@@ -27,20 +28,37 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onClose, ce
   }, [isOpen, certification?.id, certification?.fileUrl, isPdf]);
 
   useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
       }
     };
 
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      document.addEventListener('keydown', handleKeyDown);
-    }
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', handleKeyDown);
 
     return () => {
       document.body.style.overflow = 'unset';
       document.removeEventListener('keydown', handleKeyDown);
+      const prevEl = previousFocusRef.current;
+      previousFocusRef.current = null;
+      if (prevEl) {
+        window.requestAnimationFrame(() => {
+          if (
+            prevEl.isConnected &&
+            !document.querySelector('[role="dialog"][aria-modal="true"]')
+          ) {
+            prevEl.focus({ preventScroll: true });
+          }
+        });
+      }
     };
   }, [isOpen, onClose]);
 

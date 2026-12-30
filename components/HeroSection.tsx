@@ -111,9 +111,8 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
       <section 
         ref={ref} 
         id="about" 
-        className="relative min-h-[92vh] flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 bg-mesh-dark overflow-hidden"
+        className="relative min-h-[92svh] flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 bg-mesh-dark overflow-hidden"
       >
-        <div aria-hidden="true" className="absolute inset-0 pointer-events-none subtle-grid" />
 
         <div className="max-w-7xl mx-auto w-full relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -169,7 +168,7 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                   onClick={scrollToProjects}
                   style={primaryMagnetic.style}
                   {...primaryMagnetic.handlers}
-                  className={`px-6 py-3.5 rounded-lg bg-[#00d2b4] hover:bg-[#00bda2] text-[#080c14] font-extrabold text-sm tracking-wide ${
+                  className={`whitespace-nowrap px-6 py-3.5 rounded-lg bg-[#00d2b4] hover:bg-[#00bda2] text-[#080c14] font-extrabold text-sm tracking-wide ${
                     prefersReducedMotion
                       ? 'transition-colors duration-200 active:scale-[0.99]'
                       : 'transition-transform will-change-transform'
@@ -182,7 +181,7 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                   onClick={openResumeModal}
                   style={secondaryMagnetic.style}
                   {...secondaryMagnetic.handlers}
-                  className={`px-6 py-3.5 rounded-lg bg-[#0d1320] hover:bg-slate-800 border border-slate-700/80 hover:border-[#00d2b4]/50 text-white font-bold text-sm tracking-wide flex items-center gap-2 ${
+                  className={`whitespace-nowrap px-6 py-3.5 rounded-lg bg-[#0d1320] hover:bg-slate-800 border border-slate-700/80 hover:border-[#00d2b4]/50 text-white font-bold text-sm tracking-wide flex items-center gap-2 ${
                     prefersReducedMotion
                       ? 'transition-colors duration-200'
                       : 'transition-transform will-change-transform'
@@ -194,7 +193,7 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
 
                 <button
                   onClick={scrollToContact}
-                  className="px-5 py-3.5 rounded-lg bg-slate-800/60 hover:bg-slate-700/60 border border-slate-700/40 text-slate-300 hover:text-white font-semibold text-sm transition-colors"
+                  className="whitespace-nowrap px-5 py-3.5 rounded-lg bg-slate-800/60 hover:bg-slate-700/60 border border-slate-700/40 text-slate-300 hover:text-white font-semibold text-sm transition-colors"
                 >
                   Contact Me
                 </button>

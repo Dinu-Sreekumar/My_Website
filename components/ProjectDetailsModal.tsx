@@ -15,6 +15,8 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
   const [copied, setCopied] = useState(false);
   const [compareIndices, setCompareIndices] = useState<[number, number]>([0, 1]);
   const copyTimeoutRef = useRef<number | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const isOpen = project !== null;
 
   useEffect(() => {
     setCopied(false);
@@ -27,22 +29,39 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
   }, [project]);
 
   useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
       }
     };
 
-    if (project) {
-      document.body.style.overflow = 'hidden';
-      document.addEventListener('keydown', handleKeyDown);
-    }
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', handleKeyDown);
 
     return () => {
       document.body.style.overflow = 'unset';
       document.removeEventListener('keydown', handleKeyDown);
+      const prevEl = previousFocusRef.current;
+      previousFocusRef.current = null;
+      if (prevEl) {
+        window.requestAnimationFrame(() => {
+          if (
+            prevEl.isConnected &&
+            !document.querySelector('[role="dialog"][aria-modal="true"]')
+          ) {
+            prevEl.focus({ preventScroll: true });
+          }
+        });
+      }
     };
-  }, [project, onClose]);
+  }, [isOpen, onClose]);
 
   if (!project || typeof document === 'undefined') return null;
 

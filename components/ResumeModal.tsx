@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { personalInfo, educationsData, experiencesData, projectsData, certificationsData, skillCategories } from '../data/index';
 import { CloseIcon, FileTextIcon, LocationIcon } from './icons/index';
 
@@ -8,7 +8,16 @@ interface ResumeModalProps {
 }
 
 const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
   useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
@@ -18,23 +27,31 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
     };
 
     const handleAfterPrint = () => {
-      if (isOpen) {
-        document.body.style.overflow = 'hidden';
-      }
+      document.body.style.overflow = 'hidden';
     };
 
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      document.addEventListener('keydown', handleKeyDown);
-      window.addEventListener('beforeprint', handleBeforePrint);
-      window.addEventListener('afterprint', handleAfterPrint);
-    }
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('beforeprint', handleBeforePrint);
+    window.addEventListener('afterprint', handleAfterPrint);
 
     return () => {
       document.body.style.overflow = 'unset';
       document.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('beforeprint', handleBeforePrint);
       window.removeEventListener('afterprint', handleAfterPrint);
+      const prevEl = previousFocusRef.current;
+      previousFocusRef.current = null;
+      if (prevEl) {
+        window.requestAnimationFrame(() => {
+          if (
+            prevEl.isConnected &&
+            !document.querySelector('[role="dialog"][aria-modal="true"]')
+          ) {
+            prevEl.focus({ preventScroll: true });
+          }
+        });
+      }
     };
   }, [isOpen, onClose]);
 

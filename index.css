@@ -27,7 +27,13 @@ body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: #080c14;
   color: #f1f5f9;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+code,
+kbd,
+.font-mono {
+  font-variant-numeric: slashed-zero;
 }
 
 ::selection {
@@ -59,13 +65,6 @@ body {
   background-color: #080c14;
 }
 
-.subtle-grid {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-}
-
 /* Glassmorphism Classes */
 .liquid-glass {
   background: rgba(10, 16, 28, 0.88);
@@ -92,11 +91,6 @@ body {
 }
 
 /* Animations */
-@keyframes spinSlow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
 @keyframes cursorBlink {
   0%, 100% {
     opacity: 1;
@@ -124,10 +118,6 @@ body {
     transform: scale(2.1);
     opacity: 0;
   }
-}
-
-.animate-spin-slow {
-  animation: spinSlow 18s linear infinite;
 }
 
 .animate-cursor-blink {
@@ -164,7 +154,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-spin-slow,
   .animate-cursor-blink,
   .animate-confirm-pulse-ring,
   .squiggle-link:hover {

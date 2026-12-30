@@ -23,7 +23,7 @@ export const CircularPathBadge: React.FC<CircularPathBadgeProps> = ({
     >
       <svg
         viewBox="0 0 100 100"
-        className="w-full h-full animate-spin-slow"
+        className="w-full h-full"
       >
         <defs>
           <path

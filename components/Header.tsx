@@ -451,7 +451,7 @@ const Header: React.FC<HeaderProps> = ({
 
                 <button
                   onClick={openResumeModal}
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-slate-700/80 hover:border-[#00d2b4]/60 bg-slate-900/40 text-xs font-semibold text-slate-200 hover:text-[#00d2b4] transition-colors duration-200"
+                  className="inline-flex items-center gap-2 whitespace-nowrap px-3.5 py-1.5 rounded-lg border border-slate-700/80 hover:border-[#00d2b4]/60 bg-slate-900/40 text-xs font-semibold text-slate-200 hover:text-[#00d2b4] transition-colors duration-200"
                 >
                   <FileTextIcon className="w-4 h-4 text-[#00d2b4]" />
                   <span>Resume</span>
@@ -459,7 +459,7 @@ const Header: React.FC<HeaderProps> = ({
 
                 <button
                   onClick={scrollToContact}
-                  className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-[#00d2b4] hover:bg-[#00bda2] text-xs font-bold text-[#080c14] transition-colors duration-200"
+                  className="inline-flex items-center gap-2 whitespace-nowrap px-4 py-1.5 rounded-lg bg-[#00d2b4] hover:bg-[#00bda2] text-xs font-bold text-[#080c14] transition-colors duration-200"
                 >
                   Get in Touch
                 </button>
@@ -748,7 +748,7 @@ const Header: React.FC<HeaderProps> = ({
               ? 'Click to expand navigation · Drag to move'
               : 'Minimize to DS icon'
           }
-          className={`absolute top-1.5 right-1.5 z-20 w-10 h-10 min-w-[40px] min-h-[40px] rounded-lg group focus:outline-none focus:ring-2 focus:ring-[#00d2b4]/60 ${
+          className={`absolute top-1.5 right-1.5 z-20 w-10 h-10 min-w-[40px] min-h-[40px] rounded-lg group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 ${
             isNavMinimized
               ? isDragging
                 ? 'cursor-grabbing'

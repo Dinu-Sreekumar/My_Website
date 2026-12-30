@@ -174,7 +174,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
       onPointerUp={finishDrag}
       onPointerCancel={finishDrag}
       onKeyDown={handleKeyDown}
-      className={`relative aspect-video overflow-hidden rounded-lg border border-slate-800 bg-slate-950 select-none touch-none cursor-ew-resize focus:outline-none focus:ring-2 focus:ring-[#00d2b4]/60 ${className}`}
+      className={`relative aspect-video overflow-hidden rounded-lg border border-slate-800 bg-slate-950 select-none touch-none cursor-ew-resize focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 ${className}`}
     >
       <img
         src={afterImage}

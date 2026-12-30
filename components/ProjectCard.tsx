@@ -73,7 +73,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenDetails }) => 
               />
               <button
                 onClick={openModal}
-                className="absolute inset-0 w-full h-full bg-gradient-to-t from-slate-950/80 via-transparent to-black/30 cursor-zoom-in flex items-center justify-center group-hover/video:bg-black/40 transition-colors"
+                className="absolute inset-0 w-full h-full bg-gradient-to-t from-slate-950/80 via-slate-950/35 to-black/30 cursor-zoom-in flex items-center justify-center group-hover/video:bg-black/40 transition-colors"
                 aria-label={`Watch full video demo for ${project.name}`}
               >
                 <div className="opacity-0 group-hover/video:opacity-100 transition-opacity duration-200 bg-[#080c14]/90 border border-[#00d2b4]/40 text-[#00d2b4] px-3 py-1.5 rounded-md text-xs font-mono font-bold flex items-center gap-2">
@@ -99,7 +99,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenDetails }) => 
                   }`}
                 />
               ))}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-black/20" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-black/20" />
             </button>
           )}
 

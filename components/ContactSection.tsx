@@ -220,7 +220,7 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
                       value={formData.name}
                       onChange={(e) => handleFieldChange('name', e.target.value)}
                       placeholder="Jane Doe"
-                      className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 transition-colors"
+                      className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#00d2b4] focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 transition-colors"
                     />
                   </div>
 
@@ -238,7 +238,7 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
                       value={formData.email}
                       onChange={(e) => handleFieldChange('email', e.target.value)}
                       placeholder="jane@example.com"
-                      className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 transition-colors"
+                      className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#00d2b4] focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 transition-colors"
                     />
                   </div>
                 </div>
@@ -257,7 +257,7 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
                     value={formData.subject}
                     onChange={(e) => handleFieldChange('subject', e.target.value)}
                     placeholder="Project Inquiry / Opportunity"
-                    className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 transition-colors"
+                    className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#00d2b4] focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 transition-colors"
                   />
                 </div>
 
@@ -275,7 +275,7 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
                     value={formData.message}
                     onChange={(e) => handleFieldChange('message', e.target.value)}
                     placeholder="Hi Dinu, I came across your portfolio and wanted to reach out regarding..."
-                    className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 transition-colors resize-none"
+                    className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#00d2b4] focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 transition-colors resize-none"
                   />
                 </div>
 
