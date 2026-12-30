@@ -281,6 +281,7 @@ export const projectsData: Project[] = [
     images: [
       "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1200&q=80"
     ],
+    videoUrl: "/DeskGuard.mp4",
     carouselConfig: {
       autoplayDelay: 4500
     }
