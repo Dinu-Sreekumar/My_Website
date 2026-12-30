@@ -4,7 +4,7 @@ Kochi, Kerala | \+91 7907428815 | [dinusrewkumar@gmail.com](mailto:dinusrewkumar
 
 ## CAREER OBJECTIVE
 
-Aspiring Software Engineer and Data Analyst with a comprehensive background in Full Stack Development, Systems Programming, Generative AI, and Data Science. Proficient in building high-volume, low-latency applications and implementing AI-driven solutions using Python, Next.js, FastAPI, and Google Gemini. Eager to leverage a diverse portfolio of 12+ projects and 15+ certifications to solve complex technical challenges at a forward-thinking technology firm.
+Aspiring Software Engineer and Data Analyst with a comprehensive background in Full Stack Development, Systems Programming, Generative AI, and Data Science. Proficient in building high-volume, low-latency applications and implementing AI-driven solutions using Python, Next.js, FastAPI, and Google Gemini. Eager to leverage a diverse portfolio of 13+ projects and 15+ certifications to solve complex technical challenges at a forward-thinking technology firm.
 
 ## EDUCATION
 
@@ -54,14 +54,22 @@ Aspiring Software Engineer and Data Analyst with a comprehensive background in F
 
 ### Tier 1: Enterprise, Systems & AI Solutions
 
-**1\. DevDesk Local Ecosystem: Linux Developer Productivity & Diagnostic Suite | [GitHub Link](https://github.com/Dinu-Sreekumar/devdesk-ecosystem)**
+**1\. DeskGuard-MCP: Local-First Model Context Protocol (MCP) Security & Telemetry Server | [GitHub Link](https://github.com/Dinu-Sreekumar/deskguard-mcp)**
+
+* **Dual MCP Transports & Ecosystem Sync:** Implemented dual `stdio` (with fail-closed `confirm_action`) and Streamable HTTP transports connecting AI coding tools to host resources locally, alongside fail-silent sync with the DevDesk daemon ecosystem.
+
+* **Defense-in-Depth Execution & Audit:** Enforced deterministic `READ_ONLY_AST` SQL validation, `bwrap` execution sandboxing (stripped env, blocked outbound TCP), MRTR human-approval gating, taint promotion, and tamper-evident hash-chained `audit.jsonl` verification (`audit-verify`).
+
+* **Regression Suite & Security Benchmarks:** Verified policy boundaries through an automated regression suite (`tests/test_stdio_boundaries.py`), achieving `0.0% ASR_post` across `holdout_v1` and `redteam_v1`.
+
+**2\. DevDesk Local Ecosystem: Linux Developer Productivity & Diagnostic Suite | [GitHub Link](https://github.com/Dinu-Sreekumar/devdesk-ecosystem)**
 
 * **Decoupled 3-Tier Architecture:** Engineered a zero-cloud, POSIX-compliant Linux CLI suite (`vault`, `netwatch`, `workpulse`) featuring direct-to-disk SQLite Write-Ahead Logging (WAL) for \<5 ms local execution alongside optional loopback FastAPI daemons.  
 * **Systems & Network Diagnostics:** Built non-blocking raw TCP socket scanners and unprivileged Linux `procfs` (`psutil`) attribution probes to pinpoint exact PIDs and port owners without requiring root privileges.
 
 * **Fail-Silent Peer Orchestration & Packaging:** Implemented a 300 ms fail-silent HTTP peer client to correlate Pomodoro deep-work sprints with captured code snippets and active network ports, packaging all utilities as standalone `x86_64` binaries via PyInstaller and automated Bash installers.
 
-**2\. Argus-FL: Live Edge Packet-Inspection Federated IDS | [GitHub Link](https://github.com/Dinu-Sreekumar/Argus-FL)**
+**3\. Argus-FL: Live Edge Packet-Inspection Federated IDS | [GitHub Link](https://github.com/Dinu-Sreekumar/Argus-FL)**
 
 * **Decentralized Privacy-Preserving Training:** Architected a multi-node Federated Learning system using the Flower (`flwr`) framework and TensorFlow 2.x to collaboratively train intrusion detection models across distributed IoT edge nodes without exposing raw network traffic.
 
@@ -69,7 +77,7 @@ Aspiring Software Engineer and Data Analyst with a comprehensive background in F
 
 * **Real-Time Command Center:** Built an interactive React 19 and TailwindCSS dashboard integrated with Flask-SocketIO and OTP-authenticated RBAC to stream live training metrics (Accuracy, ${F}_{1}$\-Score), node health, and instant intrusion alerts.
 
-**3\. DetectionGuard: Adversarial Federated Learning Poisoning Benchmark | [GitHub Link](https://github.com/Dinu-Sreekumar/FL-Poisoning-Defense-System)**
+**4\. DetectionGuard: Adversarial Federated Learning Poisoning Benchmark | [GitHub Link](https://github.com/Dinu-Sreekumar/FL-Poisoning-Defense-System)**
 
 * **Adversarial Resilience Research:** Evaluated robust aggregation algorithms (Trimmed Mean vs. FedAvg) against malicious gradient manipulation, presenting data-backed recommendations for Federated Learning system resilience.
 
@@ -77,7 +85,7 @@ Aspiring Software Engineer and Data Analyst with a comprehensive background in F
 
 * **Containerized Telemetry Visualization:** Developed a real-time "Cyberpunk" styled analytical dashboard using React 18 and Recharts to monitor global model convergence under attack, fully containerized via Docker.
 
-**4\. Smart Student Management System (RAG-Integrated) | [GitHub Link](https://github.com/Dinu-Sreekumar/streamlit-gemini-student-management-system)**
+**5\. Smart Student Management System (RAG-Integrated) | [GitHub Link](https://github.com/Dinu-Sreekumar/streamlit-gemini-student-management-system)**
 
 * **Natural Language Database Querying:** Engineered an AI-powered platform allowing users to query student records using conversational prompts ("Who has the highest GPA?") via the Gemini 2.5 Flash model.
 
@@ -85,13 +93,13 @@ Aspiring Software Engineer and Data Analyst with a comprehensive background in F
 
 * **Automated Data Persistence:** Designed structured data pipelines for bulk JSON migration and automated CSV export, ensuring seamless database portability and backup integrity.
 
-**5\. AI-Powered Bulk Resume Analyzer | [GitHub Link](https://github.com/Dinu-Sreekumar/Bulk-Resume-Analyzer-using-AI)**
+**6\. AI-Powered Bulk Resume Analyzer | [GitHub Link](https://github.com/Dinu-Sreekumar/Bulk-Resume-Analyzer-using-AI)**
 
 * **Automated Multi-Document Parsing:** Developed an AI recruitment utility capable of ingesting and parsing multiple PDF resumes concurrently to extract structured candidate entities (Skills, Education, Experience) using Gemini 2.5 Flash.
 
 * **Candidate Inference & Reporting:** Implemented an automated evaluation engine that generates executive candidate summaries, identifies core strengths, and exports structured analysis directly to CSV for recruiter filtering.
 
-**6\. AI-Powered Web Scraper | [GitHub Link](https://github.com/Dinu-Sreekumar/Web-Scrapper-using-GeminiAPI)**
+**7\. AI-Powered Web Scraper | [GitHub Link](https://github.com/Dinu-Sreekumar/Web-Scrapper-using-GeminiAPI)**
 
 * **Semantic Data Extraction:** Developed an intelligent web scraping pipeline leveraging Google Gemini to interpret natural language extraction prompts and pull structured schemas from arbitrary, unstructured web pages.
 
@@ -99,19 +107,19 @@ Aspiring Software Engineer and Data Analyst with a comprehensive background in F
 
 ### Tier 2: Data Science & Analytics
 
-**7\. Customer Churn Prediction Model | [GitHub Link](https://github.com/Dinu-Sreekumar/Customer-Churn-Prediction)**
+**8\. Customer Churn Prediction Model | [GitHub Link](https://github.com/Dinu-Sreekumar/Customer-Churn-Prediction)**
 
 * **End-to-End Preprocessing Pipeline:** Executed a comprehensive data science workflow to predict telecom customer attrition, performing exploratory data analysis (EDA), median imputation, and categorical feature encoding.
 
 * **Ensemble Modeling & Driver Analysis:** Trained a Random Forest Classifier and conducted Feature Importance Analysis to isolate primary churn drivers, rigorously validating classification performance via ROC-AUC curves.
 
-**8\. Optical Character Recognition (OCR) Web App | [GitHub Link](https://github.com/Dinu-Sreekumar/OCR-using-pytesseract)**
+**9\. Optical Character Recognition (OCR) Web App | [GitHub Link](https://github.com/Dinu-Sreekumar/OCR-using-pytesseract)**
 
 * **Document Digitization Engine:** Developed an interactive document processing web application using Streamlit and Tesseract OCR that converts uploaded raster images into editable raw text and searchable PDF documents.
 
 * **Cross-Platform Environment Detection:** Implemented automated OS-level path resolution logic to dynamically detect and configure the Tesseract binary execution path across Windows and Linux environments.
 
-**9\. Object-Oriented Financial Analytics Suite (MyCaptain Capstone) | [GitHub Link](https://github.com/Dinu-Sreekumar/Python-with-Mycaptain)**
+**10\. Object-Oriented Financial Analytics Suite (MyCaptain Capstone) | [GitHub Link](https://github.com/Dinu-Sreekumar/Python-with-Mycaptain)**
 
 * **Modular OOP Architecture:** Engineered an extensible financial management system using Python Object-Oriented Programming principles (classes, encapsulation, and modular methods) to handle complex transaction logging, category budgeting, and automated Excel workbook integration.
 
@@ -119,17 +127,17 @@ Aspiring Software Engineer and Data Analyst with a comprehensive background in F
 
 ### Tier 3: Creative & Foundational Utility Tools
 
-**10\. Virtual Piano with Hand Tracking | [GitHub Link](https://github.com/Dinu-Sreekumar/Virtual-Piano)**
+**11\. Virtual Piano with Hand Tracking | [GitHub Link](https://github.com/Dinu-Sreekumar/Virtual-Piano)**
 
 * Built a real-time computer vision application utilizing OpenCV and MediaPipe to track hand landmarks and map spatial finger gestures to musical notes.
 
 * Engineered a low-latency audio trigger system that allows users to play a virtual instrument smoothly via standard webcam interaction.
 
-**11\. Gemini Text Summarizer | [GitHub Link](https://github.com/Dinu-Sreekumar/Text-summarizer)**
+**12\. Gemini Text Summarizer | [GitHub Link](https://github.com/Dinu-Sreekumar/Text-summarizer)**
 
 * Created a customizable document summarization web app using Streamlit and Gemini 2.5 Flash, allowing users to dynamically control summary length and LLM creativity temperature.
 
-**12\. Lightweight CLI Expense Logger (Foundational Python Project) | [GitHub Link](https://github.com/Dinu-Sreekumar/Python-Finance-Tracker)**
+**13\. Lightweight CLI Expense Logger (Foundational Python Project) | [GitHub Link](https://github.com/Dinu-Sreekumar/Python-Finance-Tracker)**
 
 * Built a foundational, lightweight personal finance utility using Pandas for tabular data manipulation and Matplotlib for plotting income-versus-expense trends, utilizing flat CSV files for rapid local storage.
 
@@ -185,9 +193,9 @@ Aspiring Software Engineer and Data Analyst with a comprehensive background in F
 
 * **Languages:** Python, C, TypeScript, JavaScript, SQL (SQLite), Bash/Shell, Dart, HTML/CSS.
 
-* **Frameworks & Libraries:** Next.js (App Router), FastAPI, React (18/19), Flask, Socket.IO, TailwindCSS, Flutter, Streamlit, Flower (FL), TensorFlow, PyTorch, Scikit-learn, Pandas, NFStream, Scapy, OpenCV, MediaPipe, psutil.
+* **Frameworks & Libraries:** Next.js (App Router), FastAPI, React (18/19), Flask, Socket.IO, TailwindCSS, Flutter, Streamlit, Flower (FL), TensorFlow, PyTorch, Scikit-learn, Pandas, NFStream, Scapy, OpenCV, MediaPipe, psutil, Model Context Protocol (MCP), sqlglot.
 
-* **Tools & Platforms:** Linux (POSIX, procfs, Kali), Docker, Git/GitHub, GNU Make, PyInstaller, VS Code, Google Colab, Jupyter Notebook, Google Genkit.
+* **Tools & Platforms:** Linux (POSIX, procfs, Kali), bubblewrap (bwrap), Docker, Git/GitHub, GNU Make, PyInstaller, VS Code, Google Colab, Jupyter Notebook, Google Genkit.
 
 * **Cloud Services:** AWS (Basic), Azure (Fundamentals), Google Cloud (Gemini API).
 

@@ -139,7 +139,7 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
               CAREER OBJECTIVE
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 print:text-slate-800 leading-relaxed bg-[#080c14]/70 print:bg-slate-50 p-4 rounded-md border border-slate-800/80 print:border-slate-200 font-normal">
-              Aspiring Software Engineer and Data Analyst with a comprehensive background in Full Stack Development, Systems Programming, Generative AI, and Data Science. Proficient in building high-volume, low-latency applications and implementing AI-driven solutions using Python, Next.js, FastAPI, and Google Gemini. Eager to leverage a diverse portfolio of 12+ projects and 15+ certifications to solve complex technical challenges.
+              Aspiring Software Engineer and Data Analyst with a comprehensive background in Full Stack Development, Systems Programming, Generative AI, and Data Science. Proficient in building high-volume, low-latency applications and implementing AI-driven solutions using Python, Next.js, FastAPI, and Google Gemini. Eager to leverage a diverse portfolio of 13+ projects and 15+ certifications to solve complex technical challenges.
             </p>
           </div>
 
