@@ -13,7 +13,7 @@ export const personalInfo = {
   linkedin: "https://linkedin.com/in/dinu-sreekumar",
   availabilityStatus: "Open for Software Engineering & AI / Data Roles",
   stats: [
-    { label: "Built Projects", value: "12+" },
+    { label: "Built Projects", value: "13+" },
     { label: "Certifications", value: "15+" },
     { label: "BCA Aggregate", value: "8.4 CGPA" },
     { label: "Tech Stack", value: "20+ Tools" },
@@ -264,7 +264,7 @@ export const projectsData: Project[] = [
     id: "deskguard-mcp",
     name: "DeskGuard-MCP",
     tagline: "Local-First Model Context Protocol (MCP) Security & Telemetry Server",
-    description: "A local-first MCP security layer and CLI sitting between AI coding tools and the host system—enforcing deterministic READ_ONLY_AST SQL validation, bwrap execution sandboxing (stripped env, blocked outbound TCP), fail-closed human approval gating (MRTR), taint promotion, tamper-evident hash-chained audit.jsonl verification, and fail-silent sync with the DevDesk daemon ecosystem.",
+    description: "A local-first MCP security layer and CLI sitting between AI coding tools and the host system, enforcing deterministic READ_ONLY_AST SQL validation, bwrap execution sandboxing (stripped env, blocked outbound TCP), fail-closed human approval gating (MRTR), taint promotion, tamper-evident hash-chained audit.jsonl verification, and fail-silent sync with the DevDesk daemon ecosystem.",
     highlights: [
       "Dual stdio and Streamable HTTP transports connecting AI coding tools to host resources locally",
       "Deterministic READ_ONLY_AST SQL validation rejecting mutating or unsafe queries prior to execution",
