@@ -115,12 +115,27 @@ body {
   }
 }
 
+@keyframes confirmPulseRing {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
 .animate-spin-slow {
   animation: spinSlow 18s linear infinite;
 }
 
 .animate-cursor-blink {
   animation: cursorBlink 1s steps(2, start) infinite;
+}
+
+.animate-confirm-pulse-ring {
+  animation: confirmPulseRing 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .marker-highlight {
@@ -151,8 +166,13 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-spin-slow,
   .animate-cursor-blink,
+  .animate-confirm-pulse-ring,
   .squiggle-link:hover {
     animation: none;
+  }
+
+  .animate-confirm-pulse-ring {
+    opacity: 0;
   }
 }
 

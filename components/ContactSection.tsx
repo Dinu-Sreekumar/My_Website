@@ -1,12 +1,38 @@
-import React, { forwardRef, useState } from 'react';
+import React, { forwardRef, useEffect, useRef, useState } from 'react';
 import { personalInfo } from '../data/index';
 import { GithubIcon, LinkedinIcon, MailIcon, CopyIcon, CheckIcon, LocationIcon } from './icons/index';
 import { MaskedHeading } from './animations/index';
+import { usePrefersReducedMotion } from './animations/usePrefersReducedMotion';
+
+type SubmitState = 'idle' | 'submitting' | 'confirmed';
+
+const SUBMIT_PROGRESS_MS = 450;
+const CONFIRM_RESET_MS = 4000;
 
 const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
-  const [submitted, setSubmitted] = useState(false);
+  const [submitState, setSubmitState] = useState<SubmitState>('idle');
+  const submitTimerRef = useRef<number | null>(null);
+  const resetTimerRef = useRef<number | null>(null);
+
+  const clearSubmitTimers = () => {
+    if (submitTimerRef.current !== null) {
+      window.clearTimeout(submitTimerRef.current);
+      submitTimerRef.current = null;
+    }
+    if (resetTimerRef.current !== null) {
+      window.clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      clearSubmitTimers();
+    };
+  }, []);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(personalInfo.email);
@@ -14,11 +40,43 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
     setTimeout(() => setCopied(false), 2500);
   };
 
+  const handleFieldChange = (field: keyof typeof formData, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    if (submitState === 'confirmed') {
+      clearSubmitTimers();
+      setSubmitState('idle');
+    }
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitState === 'submitting') {
+      return;
+    }
+
     const mailtoUrl = `mailto:${personalInfo.email}?subject=${encodeURIComponent(formData.subject || 'Website Inquiry')}&body=${encodeURIComponent(`Hi Dinu,\n\n${formData.message}\n\nFrom: ${formData.name} (${formData.email})`)}`;
     window.location.href = mailtoUrl;
-    setSubmitted(true);
+
+    clearSubmitTimers();
+
+    if (prefersReducedMotion) {
+      setSubmitState('confirmed');
+      resetTimerRef.current = window.setTimeout(() => {
+        resetTimerRef.current = null;
+        setSubmitState('idle');
+      }, CONFIRM_RESET_MS);
+      return;
+    }
+
+    setSubmitState('submitting');
+    submitTimerRef.current = window.setTimeout(() => {
+      submitTimerRef.current = null;
+      setSubmitState('confirmed');
+      resetTimerRef.current = window.setTimeout(() => {
+        resetTimerRef.current = null;
+        setSubmitState('idle');
+      }, CONFIRM_RESET_MS);
+    }, SUBMIT_PROGRESS_MS);
   };
 
   return (
@@ -160,7 +218,7 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
                       type="text"
                       required
                       value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      onChange={(e) => handleFieldChange('name', e.target.value)}
                       placeholder="Jane Doe"
                       className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 transition-colors"
                     />
@@ -178,7 +236,7 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
                       type="email"
                       required
                       value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      onChange={(e) => handleFieldChange('email', e.target.value)}
                       placeholder="jane@example.com"
                       className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 transition-colors"
                     />
@@ -197,7 +255,7 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
                     type="text"
                     required
                     value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                    onChange={(e) => handleFieldChange('subject', e.target.value)}
                     placeholder="Project Inquiry / Opportunity"
                     className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 transition-colors"
                   />
@@ -215,7 +273,7 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
                     rows={4}
                     required
                     value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    onChange={(e) => handleFieldChange('message', e.target.value)}
                     placeholder="Hi Dinu, I came across your portfolio and wanted to reach out regarding..."
                     className="w-full px-4 py-2.5 rounded-md bg-[#080c14] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00d2b4] focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 transition-colors resize-none"
                   />
@@ -223,13 +281,95 @@ const ContactSection = forwardRef<HTMLDivElement>((_, ref) => {
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-lg bg-[#00d2b4] hover:bg-[#00bda2] text-[#080c14] font-extrabold text-xs tracking-wider uppercase transition-colors"
+                  disabled={submitState === 'submitting'}
+                  aria-live="polite"
+                  className={`relative overflow-hidden w-full py-3.5 rounded-lg border font-extrabold text-xs tracking-wider uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00d2b4]/60 ${
+                    prefersReducedMotion
+                      ? ''
+                      : 'transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.99]'
+                  } ${
+                    submitState === 'confirmed'
+                      ? 'bg-[#00d2b4]/15 border-[#00d2b4]/60 text-[#00d2b4] hover:bg-[#00d2b4]/20 cursor-pointer'
+                      : submitState === 'submitting'
+                      ? 'bg-[#00d2b4]/75 border-transparent text-[#080c14] cursor-wait'
+                      : 'bg-[#00d2b4] border-transparent hover:bg-[#00bda2] text-[#080c14] cursor-pointer'
+                  }`}
                 >
-                  Send Message to Dinu
+                  {!prefersReducedMotion && (
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-0 bg-[#00e8c6]/60 origin-left ${
+                        submitState === 'submitting'
+                          ? 'opacity-100 scale-x-100 transition-transform ease-[cubic-bezier(0.22,1,0.36,1)]'
+                          : submitState === 'confirmed'
+                          ? 'opacity-0 scale-x-100 transition-opacity duration-150'
+                          : 'opacity-0 scale-x-0 transition-opacity duration-150'
+                      }`}
+                      style={
+                        submitState === 'submitting'
+                          ? { transitionDuration: `${SUBMIT_PROGRESS_MS}ms` }
+                          : undefined
+                      }
+                    />
+                  )}
+
+                  <span className="relative z-10 grid place-items-center">
+                    <span
+                      className={`col-start-1 row-start-1 inline-flex items-center justify-center gap-2 ${
+                        prefersReducedMotion ? '' : 'transition-[opacity,transform] duration-200 ease-out'
+                      } ${
+                        submitState === 'idle'
+                          ? 'opacity-100 scale-100'
+                          : 'opacity-0 scale-95 pointer-events-none'
+                      }`}
+                      aria-hidden={submitState !== 'idle'}
+                    >
+                      Send Message to Dinu
+                    </span>
+
+                    <span
+                      className={`col-start-1 row-start-1 inline-flex items-center justify-center gap-2 ${
+                        prefersReducedMotion ? '' : 'transition-[opacity,transform] duration-200 ease-out'
+                      } ${
+                        submitState === 'submitting'
+                          ? 'opacity-100 scale-100'
+                          : 'opacity-0 scale-95 pointer-events-none'
+                      }`}
+                      aria-hidden={submitState !== 'submitting'}
+                    >
+                      Opening Mail Client...
+                    </span>
+
+                    <span
+                      className={`col-start-1 row-start-1 inline-flex items-center justify-center gap-2 ${
+                        prefersReducedMotion ? '' : 'transition-[opacity,transform] duration-200 ease-out'
+                      } ${
+                        submitState === 'confirmed'
+                          ? 'opacity-100 scale-100'
+                          : 'opacity-0 scale-95 pointer-events-none'
+                      }`}
+                      aria-hidden={submitState !== 'confirmed'}
+                    >
+                      <span className="relative inline-flex items-center justify-center w-4 h-4 flex-shrink-0">
+                        {submitState === 'confirmed' && !prefersReducedMotion && (
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 rounded-full border border-[#00d2b4] animate-confirm-pulse-ring"
+                          />
+                        )}
+                        <CheckIcon className="w-4 h-4 relative" />
+                      </span>
+                      <span>Mail Client Opened</span>
+                    </span>
+                  </span>
                 </button>
 
-                {submitted && (
-                  <p className="text-xs text-center text-[#00d2b4] font-mono mt-2 flex items-center justify-center gap-1.5">
+                {submitState === 'confirmed' && (
+                  <p
+                    className={`text-xs text-center text-[#00d2b4] font-mono mt-2 flex items-center justify-center gap-1.5 ${
+                      prefersReducedMotion ? '' : 'transition-opacity duration-200'
+                    }`}
+                  >
                     <CheckIcon className="w-3.5 h-3.5 flex-shrink-0" />
                     <span>Opening your email client to send message!</span>
                   </p>

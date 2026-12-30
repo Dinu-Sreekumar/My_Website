@@ -1,10 +1,11 @@
-import React, { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
+import React, { forwardRef, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { projectsData } from '../data/index';
 import type { Project, ProjectCategory } from '../types/index';
 import ProjectCard from './ProjectCard';
 import ProjectDetailsModal from './ProjectDetailsModal';
 import { TerminalIcon } from './icons/index';
 import { MaskedHeading, AsciiTelemetryCanvas } from './animations/index';
+import { usePrefersReducedMotion } from './animations/usePrefersReducedMotion';
 
 const VALID_CATEGORIES: ProjectCategory[] = [
   'all',
@@ -64,6 +65,7 @@ const syncUrlParams = (
 };
 
 const ProjectsSection = forwardRef<HTMLDivElement>((_, ref) => {
+  const prefersReducedMotion = usePrefersReducedMotion();
   const initialStateRef = useRef<ReturnType<typeof readUrlState> | null>(null);
   if (initialStateRef.current === null) {
     initialStateRef.current = readUrlState();
@@ -75,8 +77,18 @@ const ProjectsSection = forwardRef<HTMLDivElement>((_, ref) => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(
     initialStateRef.current.project
   );
+  const [pillStyle, setPillStyle] = useState({
+    x: 0,
+    y: 0,
+    width: 0,
+    height: 0,
+    visible: false,
+    ready: false,
+  });
 
   const sectionRef = useRef<HTMLElement | null>(null);
+  const tabsContainerRef = useRef<HTMLDivElement | null>(null);
+  const tabButtonRefs = useRef<Partial<Record<ProjectCategory, HTMLButtonElement | null>>>({});
   const activeCategoryRef = useRef(activeCategory);
   const selectedProjectRef = useRef(selectedProject);
 
@@ -121,6 +133,58 @@ const ProjectsSection = forwardRef<HTMLDivElement>((_, ref) => {
     setSelectedProject(null);
     syncUrlParams(activeCategoryRef.current, null);
   }, []);
+
+  const measureActivePill = useCallback(() => {
+    const activeButton = tabButtonRefs.current[activeCategory];
+    if (!activeButton) {
+      return;
+    }
+    setPillStyle((prev) => {
+      const x = activeButton.offsetLeft;
+      const y = activeButton.offsetTop;
+      const width = activeButton.offsetWidth;
+      const height = activeButton.offsetHeight;
+      if (
+        prev.x === x &&
+        prev.y === y &&
+        prev.width === width &&
+        prev.height === height &&
+        prev.visible
+      ) {
+        return prev;
+      }
+      return { x, y, width, height, visible: true, ready: prev.ready };
+    });
+  }, [activeCategory]);
+
+  useLayoutEffect(() => {
+    measureActivePill();
+
+    let rafId: number | null = null;
+    if (!pillStyle.ready) {
+      rafId = window.requestAnimationFrame(() => {
+        setPillStyle((prev) => (prev.ready ? prev : { ...prev, ready: true }));
+      });
+    }
+
+    const container = tabsContainerRef.current;
+    const activeButton = tabButtonRefs.current[activeCategory];
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined' && container) {
+      observer = new ResizeObserver(() => measureActivePill());
+      observer.observe(container);
+      if (activeButton) {
+        observer.observe(activeButton);
+      }
+    }
+
+    return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+      observer?.disconnect();
+    };
+  }, [activeCategory, measureActivePill, pillStyle.ready]);
 
   const filterTabs: { id: ProjectCategory; label: string }[] = [
     { id: 'all', label: 'All Projects' },
@@ -167,15 +231,36 @@ const ProjectsSection = forwardRef<HTMLDivElement>((_, ref) => {
         />
 
         {/* Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+        <div
+          ref={tabsContainerRef}
+          className="relative flex flex-wrap items-center justify-center gap-2 mb-12"
+        >
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute top-0 left-0 z-0 rounded-lg bg-[#00d2b4] ${
+              pillStyle.ready && !prefersReducedMotion
+                ? 'transition-[transform,opacity] duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)]'
+                : ''
+            }`}
+            style={{
+              width: `${pillStyle.width}px`,
+              height: `${pillStyle.height}px`,
+              opacity: pillStyle.visible ? 1 : 0,
+              transform: `translate3d(${pillStyle.x}px, ${pillStyle.y}px, 0)`,
+            }}
+          />
           {filterTabs.map((tab) => (
             <button
               key={tab.id}
+              ref={(el) => {
+                tabButtonRefs.current[tab.id] = el;
+              }}
               onClick={() => handleSelectCategory(tab.id)}
-              className={`px-4 py-2 rounded-lg text-xs font-semibold tracking-wide transition-colors duration-200 ${
+              aria-pressed={activeCategory === tab.id}
+              className={`relative z-10 px-4 py-2 rounded-lg text-xs font-semibold tracking-wide transition-colors duration-200 border ${
                 activeCategory === tab.id
-                  ? 'bg-[#00d2b4] text-[#080c14] font-extrabold'
-                  : 'bg-[#0d1320] text-slate-300 hover:text-white hover:bg-slate-800/80 border border-slate-800'
+                  ? 'border-transparent text-[#080c14] font-extrabold'
+                  : 'bg-[#0d1320]/45 text-slate-300 hover:text-white hover:bg-slate-800/70 border-slate-800/90'
               }`}
             >
               {tab.label}

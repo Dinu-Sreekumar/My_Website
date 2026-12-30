@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/AboutSection';
@@ -16,7 +16,10 @@ const App: React.FC = () => {
   const prefersReducedMotion = usePrefersReducedMotion();
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+  const [isAnyModalOpen, setIsAnyModalOpen] = useState(false);
+  const [mainOriginY, setMainOriginY] = useState<string>('50%');
 
+  const mainRef = useRef<HTMLElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const aboutRef = useRef<HTMLDivElement>(null);
   const experienceRef = useRef<HTMLDivElement>(null);
@@ -24,6 +27,46 @@ const App: React.FC = () => {
   const skillsRef = useRef<HTMLDivElement>(null);
   const certificationsRef = useRef<HTMLDivElement>(null);
   const contactRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') {
+      return;
+    }
+
+    const checkModalOpen = () => {
+      const hasOpenModal = Boolean(
+        document.querySelector('[role="dialog"][aria-modal="true"]')
+      );
+      setIsAnyModalOpen((prev) => {
+        if (hasOpenModal && !prev && mainRef.current) {
+          const rawY =
+            window.scrollY + window.innerHeight / 2 - mainRef.current.offsetTop;
+          const clampedY = Math.max(
+            0,
+            Math.min(mainRef.current.offsetHeight, Math.round(rawY))
+          );
+          setMainOriginY(`${clampedY}px`);
+        }
+        return hasOpenModal;
+      });
+    };
+
+    checkModalOpen();
+
+    if (typeof MutationObserver === 'undefined') {
+      return;
+    }
+
+    const observer = new MutationObserver(checkModalOpen);
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['role', 'aria-modal'],
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   const scrollToSection = (ref: React.RefObject<HTMLDivElement | null>) => {
     ref.current?.scrollIntoView({
@@ -54,7 +97,19 @@ const App: React.FC = () => {
       />
 
       {/* Main Content Sections */}
-      <main className="flex-grow">
+      <main
+        ref={mainRef}
+        style={
+          prefersReducedMotion ? undefined : { transformOrigin: `50% ${mainOriginY}` }
+        }
+        className={`flex-grow ${
+          prefersReducedMotion
+            ? ''
+            : `transition-transform duration-200 ease-out ${
+                isAnyModalOpen ? 'scale-[0.99]' : 'scale-100'
+              }`
+        }`}
+      >
         <HeroSection
           ref={heroRef}
           scrollToProjects={() => scrollToSection(projectsRef)}

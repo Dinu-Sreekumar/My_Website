@@ -1,15 +1,80 @@
-import React, { forwardRef, useState } from 'react';
+import React, { forwardRef, useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { certificationsData } from '../data/index';
 import type { Certification } from '../types/index';
 import { AwardIcon, ArrowUpRightIcon } from './icons/index';
 import CertificateModal from './CertificateModal';
 import { MaskedHeading } from './animations/index';
+import { usePrefersReducedMotion } from './animations/usePrefersReducedMotion';
 
 const CertificationsSection = forwardRef<HTMLDivElement>((_, ref) => {
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [selectedCert, setSelectedCert] = useState<Certification | null>(null);
+  const [pillStyle, setPillStyle] = useState({
+    x: 0,
+    y: 0,
+    width: 0,
+    height: 0,
+    visible: false,
+    ready: false,
+  });
+
+  const tabsContainerRef = useRef<HTMLDivElement | null>(null);
+  const tabButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const categories = ['All', 'Generative AI & Data Science', 'Cloud & DevOps', 'Development', 'Productivity & Security'];
+
+  const measureActivePill = useCallback(() => {
+    const activeButton = tabButtonRefs.current[selectedCategory];
+    if (!activeButton) {
+      return;
+    }
+    setPillStyle((prev) => {
+      const x = activeButton.offsetLeft;
+      const y = activeButton.offsetTop;
+      const width = activeButton.offsetWidth;
+      const height = activeButton.offsetHeight;
+      if (
+        prev.x === x &&
+        prev.y === y &&
+        prev.width === width &&
+        prev.height === height &&
+        prev.visible
+      ) {
+        return prev;
+      }
+      return { x, y, width, height, visible: true, ready: prev.ready };
+    });
+  }, [selectedCategory]);
+
+  useLayoutEffect(() => {
+    measureActivePill();
+
+    let rafId: number | null = null;
+    if (!pillStyle.ready) {
+      rafId = window.requestAnimationFrame(() => {
+        setPillStyle((prev) => (prev.ready ? prev : { ...prev, ready: true }));
+      });
+    }
+
+    const container = tabsContainerRef.current;
+    const activeButton = tabButtonRefs.current[selectedCategory];
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined' && container) {
+      observer = new ResizeObserver(() => measureActivePill());
+      observer.observe(container);
+      if (activeButton) {
+        observer.observe(activeButton);
+      }
+    }
+
+    return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+      observer?.disconnect();
+    };
+  }, [selectedCategory, measureActivePill, pillStyle.ready]);
 
   const filteredCerts = selectedCategory === 'All'
     ? certificationsData
@@ -39,15 +104,36 @@ const CertificationsSection = forwardRef<HTMLDivElement>((_, ref) => {
         </div>
 
         {/* Category Filter Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+        <div
+          ref={tabsContainerRef}
+          className="relative flex flex-wrap items-center justify-center gap-2 mb-10"
+        >
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute top-0 left-0 z-0 rounded-lg bg-[#00d2b4] ${
+              pillStyle.ready && !prefersReducedMotion
+                ? 'transition-[transform,opacity] duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)]'
+                : ''
+            }`}
+            style={{
+              width: `${pillStyle.width}px`,
+              height: `${pillStyle.height}px`,
+              opacity: pillStyle.visible ? 1 : 0,
+              transform: `translate3d(${pillStyle.x}px, ${pillStyle.y}px, 0)`,
+            }}
+          />
           {categories.map((cat) => (
             <button
               key={cat}
+              ref={(el) => {
+                tabButtonRefs.current[cat] = el;
+              }}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-200 ${
+              aria-pressed={selectedCategory === cat}
+              className={`relative z-10 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-200 border ${
                 selectedCategory === cat
-                  ? 'bg-[#00d2b4] text-[#080c14] font-bold'
-                  : 'bg-[#0d1320] text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800'
+                  ? 'border-transparent text-[#080c14] font-bold'
+                  : 'bg-[#0d1320]/45 text-slate-300 hover:text-white hover:bg-slate-800/70 border-slate-800/90'
               }`}
             >
               {cat}

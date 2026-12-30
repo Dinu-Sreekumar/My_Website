@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { Certification } from '../types/index';
 import { CloseIcon, ExternalLinkIcon, AwardIcon } from './icons/index';
+import { usePrefersReducedMotion } from './animations/usePrefersReducedMotion';
 
 interface CertificateModalProps {
   isOpen: boolean;
@@ -9,6 +11,7 @@ interface CertificateModalProps {
 }
 
 const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onClose, certification }) => {
+  const prefersReducedMotion = usePrefersReducedMotion();
   const modalRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [isMediaLoading, setIsMediaLoading] = useState(false);
@@ -41,11 +44,13 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onClose, ce
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen || !certification) return null;
+  if (!isOpen || !certification || typeof document === 'undefined') return null;
 
   const fileUrl = certification.fileUrl;
+  const fadeTransitionClass = prefersReducedMotion ? '' : 'transition-opacity duration-200';
+  const skeletonPulseClass = prefersReducedMotion ? '' : 'animate-pulse';
 
-  return (
+  return createPortal(
     <div
       ref={modalRef}
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md"
@@ -122,17 +127,30 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onClose, ce
             isPdf ? (
               <div className="w-full flex flex-col items-center">
                 <div className="relative w-full">
-                  {isMediaLoading && (
-                    <div className="pointer-events-none absolute inset-0 rounded-md bg-[#0d1320] border border-slate-800 flex items-center justify-center text-xs font-mono text-slate-400 animate-pulse">
-                      Loading credential preview...
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 rounded-md overflow-hidden border border-slate-800 bg-[#0d1320] p-5 sm:p-8 flex flex-col justify-between gap-6 ${fadeTransitionClass} ${
+                      isMediaLoading ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  >
+                    <div className={`space-y-3 ${skeletonPulseClass}`}>
+                      <div className="h-5 w-1/3 rounded bg-slate-800/70" />
+                      <div className="h-3 w-2/3 rounded bg-slate-800/70" />
                     </div>
-                  )}
+                    <div className={`flex-1 w-full rounded bg-slate-800/70 ${skeletonPulseClass}`} />
+                    <div className={`flex items-center justify-between gap-4 ${skeletonPulseClass}`}>
+                      <div className="h-3 w-1/4 rounded bg-slate-800/70" />
+                      <div className="h-3 w-1/5 rounded bg-slate-800/70" />
+                    </div>
+                  </div>
                   <iframe
                     src={`${fileUrl}#toolbar=1&view=FitH`}
                     title={certification.title}
                     onLoad={() => setIsMediaLoading(false)}
                     onError={() => setIsMediaLoading(false)}
-                    className="w-full h-[65vh] sm:h-[72vh] rounded-md border border-slate-800 bg-slate-900"
+                    className={`w-full h-[65vh] sm:h-[72vh] rounded-md border border-slate-800 bg-slate-900 ${fadeTransitionClass} ${
+                      isMediaLoading ? 'opacity-0' : 'opacity-100'
+                    }`}
                   />
                 </div>
                 <p className="mt-2 text-xs text-slate-400 text-center">
@@ -149,19 +167,27 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onClose, ce
                 </p>
               </div>
             ) : (
-              <div className="relative flex items-center justify-center w-full min-h-[260px]">
-                {isMediaLoading && (
-                  <div className="pointer-events-none absolute inset-0 rounded-md bg-[#0d1320] border border-slate-800 flex items-center justify-center text-xs font-mono text-slate-400 animate-pulse">
-                    Loading credential preview...
+              <div className="relative flex items-center justify-center w-full min-h-[260px] sm:min-h-[380px]">
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 m-auto w-full max-w-3xl aspect-[4/3] max-h-[68vh] rounded-md overflow-hidden border border-slate-800 bg-[#0d1320] p-4 sm:p-6 flex flex-col justify-between gap-4 ${fadeTransitionClass} ${
+                    isMediaLoading ? 'opacity-100' : 'opacity-0'
+                  }`}
+                >
+                  <div className={`flex items-center justify-between gap-4 ${skeletonPulseClass}`}>
+                    <div className="h-4 w-1/4 rounded bg-slate-800/70" />
+                    <div className="h-6 w-10 rounded bg-slate-800/70" />
                   </div>
-                )}
+                  <div className={`flex-1 w-full rounded bg-slate-800/70 ${skeletonPulseClass}`} />
+                  <div className={`h-3 w-1/2 mx-auto rounded bg-slate-800/70 ${skeletonPulseClass}`} />
+                </div>
                 <img
                   ref={imgRef}
                   src={fileUrl}
                   alt={certification.title}
                   onLoad={() => setIsMediaLoading(false)}
                   onError={() => setIsMediaLoading(false)}
-                  className={`max-h-[68vh] w-auto max-w-full object-contain rounded-md border border-slate-800 transition-opacity duration-200 ${
+                  className={`relative z-10 max-h-[68vh] w-auto max-w-full object-contain rounded-md border border-slate-800 ${fadeTransitionClass} ${
                     isMediaLoading ? 'opacity-0' : 'opacity-100'
                   }`}
                 />
@@ -201,7 +227,8 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onClose, ce
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 

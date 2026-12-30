@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { usePrefersReducedMotion } from './usePrefersReducedMotion';
 
 interface BeforeAfterSliderProps {
   beforeImage: string;
@@ -11,6 +12,12 @@ interface BeforeAfterSliderProps {
 }
 
 const clampPosition = (value: number): number => Math.min(100, Math.max(0, value));
+const clampTilt = (value: number): number => Math.min(10, Math.max(-10, value));
+
+const isCoarsePointer = (): boolean =>
+  typeof window !== 'undefined' &&
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia('(pointer: coarse)').matches;
 
 export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
   beforeImage,
@@ -21,15 +28,39 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
   initialPosition = 50,
   className = '',
 }) => {
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [position, setPosition] = useState<number>(() => clampPosition(initialPosition));
   const [isDragging, setIsDragging] = useState(false);
+  const [tiltDeg, setTiltDeg] = useState(0);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const activePointerIdRef = useRef<number | null>(null);
+  const lastPointerRef = useRef<{ x: number; time: number } | null>(null);
+  const tiltResetTimeoutRef = useRef<number | null>(null);
+
+  const clearTiltResetTimeout = () => {
+    if (tiltResetTimeoutRef.current !== null) {
+      window.clearTimeout(tiltResetTimeoutRef.current);
+      tiltResetTimeoutRef.current = null;
+    }
+  };
 
   useEffect(() => {
     setPosition(clampPosition(initialPosition));
   }, [initialPosition]);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      clearTiltResetTimeout();
+      setTiltDeg(0);
+    }
+  }, [prefersReducedMotion]);
+
+  useEffect(() => {
+    return () => {
+      clearTiltResetTimeout();
+    };
+  }, []);
 
   const updatePositionFromClientX = (clientX: number) => {
     const container = containerRef.current;
@@ -52,6 +83,9 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
     }
 
     activePointerIdRef.current = e.pointerId;
+    lastPointerRef.current = { x: e.clientX, time: performance.now() };
+    clearTiltResetTimeout();
+    setTiltDeg(0);
     setIsDragging(true);
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
@@ -64,7 +98,29 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
     if (activePointerIdRef.current !== e.pointerId) {
       return;
     }
+
     updatePositionFromClientX(e.clientX);
+
+    if (prefersReducedMotion || e.pointerType !== 'mouse' || isCoarsePointer()) {
+      setTiltDeg(0);
+      return;
+    }
+
+    const now = performance.now();
+    const last = lastPointerRef.current;
+    if (last) {
+      const dt = now - last.time;
+      if (dt > 0) {
+        const velocity = (e.clientX - last.x) / dt;
+        setTiltDeg(clampTilt(-velocity * 7));
+      }
+      clearTiltResetTimeout();
+      tiltResetTimeoutRef.current = window.setTimeout(() => {
+        setTiltDeg(0);
+        tiltResetTimeoutRef.current = null;
+      }, 120);
+    }
+    lastPointerRef.current = { x: e.clientX, time: now };
   };
 
   const finishDrag = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -73,6 +129,9 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
     }
 
     activePointerIdRef.current = null;
+    lastPointerRef.current = null;
+    clearTiltResetTimeout();
+    setTiltDeg(0);
     setIsDragging(false);
     try {
       if (e.currentTarget.hasPointerCapture(e.pointerId)) {
@@ -97,6 +156,9 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
       setPosition(100);
     }
   };
+
+  const badgeEdgeShift =
+    position < 8 ? (8 - position) * 2.5 : position > 92 ? -(position - 92) * 2.5 : 0;
 
   return (
     <div
@@ -141,24 +203,42 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
         aria-hidden="true"
         style={{ transform: `translate3d(${position}%, 0, 0)` }}
         className={`pointer-events-none absolute inset-0 z-20 ${
-          isDragging ? '' : 'transition-transform duration-100 ease-out'
+          isDragging || prefersReducedMotion ? '' : 'transition-transform duration-100 ease-out'
         }`}
       >
         <div className="absolute inset-y-0 left-0 -translate-x-1/2 flex items-center justify-center">
           <div className="w-[2px] h-full bg-[#00d2b4]" />
-          <div className="absolute w-9 h-9 rounded-full bg-[#080c14] border-2 border-[#00d2b4] text-[#00d2b4] shadow-md shadow-black/50 flex items-center justify-center">
-            <svg
-              className="w-4 h-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2.25}
-              strokeLinecap="round"
-              strokeLinejoin="round"
+          <div className="relative flex items-center justify-center">
+            <div
+              className="pointer-events-none absolute bottom-full left-1/2 mb-2.5"
+              style={{ transform: `translate3d(calc(-50% + ${badgeEdgeShift}px), 0, 0)` }}
             >
-              <path d="m9 18-6-6 6-6" />
-              <path d="m15 6 6 6-6 6" />
-            </svg>
+              <div
+                style={{
+                  transform: `rotate(${prefersReducedMotion ? 0 : tiltDeg}deg)`,
+                  transformOrigin: '50% 100%',
+                }}
+                className={`px-2 py-0.5 rounded-md bg-[#080c14]/95 border border-[#00d2b4]/50 text-[10px] font-mono font-bold text-[#00d2b4] shadow-md shadow-black/50 whitespace-nowrap ${
+                  prefersReducedMotion ? '' : 'transition-transform duration-150 ease-out'
+                }`}
+              >
+                {Math.round(position)}%
+              </div>
+            </div>
+            <div className="w-9 h-9 rounded-full bg-[#080c14] border-2 border-[#00d2b4] text-[#00d2b4] shadow-md shadow-black/50 flex items-center justify-center">
+              <svg
+                className="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.25}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m9 18-6-6 6-6" />
+                <path d="m15 6 6 6-6 6" />
+              </svg>
+            </div>
           </div>
         </div>
       </div>

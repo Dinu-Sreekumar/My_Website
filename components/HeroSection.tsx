@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useEffect, useState } from 'react';
 import { personalInfo } from '../data/index';
 import { 
   GithubIcon, 
@@ -10,6 +10,7 @@ import {
 import {
   CircularPathBadge,
   CountUpMetric,
+  usePrefersReducedMotion,
 } from './animations/index';
 
 interface HeroSectionProps {
@@ -18,8 +19,94 @@ interface HeroSectionProps {
   openResumeModal: () => void;
 }
 
+const MAGNETIC_MAX_OFFSET = 6;
+
+function useMagneticButton(prefersReducedMotion: boolean, maxOffset = MAGNETIC_MAX_OFFSET) {
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [isTracking, setIsTracking] = useState(false);
+  const [isPressed, setIsPressed] = useState(false);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setOffset({ x: 0, y: 0 });
+      setIsTracking(false);
+      setIsPressed(false);
+    }
+  }, [prefersReducedMotion]);
+
+  const onPointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (prefersReducedMotion || e.pointerType !== 'mouse') {
+      return;
+    }
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) {
+      return;
+    }
+
+    const relX = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+    const relY = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+
+    const clampedX = Math.max(-1, Math.min(1, relX)) * maxOffset;
+    const clampedY = Math.max(-1, Math.min(1, relY)) * maxOffset;
+    const magnitude = Math.hypot(clampedX, clampedY);
+    const factor = magnitude > maxOffset ? maxOffset / magnitude : 1;
+
+    setIsTracking(true);
+    setOffset({
+      x: clampedX * factor,
+      y: clampedY * factor,
+    });
+  };
+
+  const reset = () => {
+    setIsTracking(false);
+    setIsPressed(false);
+    setOffset({ x: 0, y: 0 });
+  };
+
+  const onPointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (!prefersReducedMotion && e.pointerType === 'mouse') {
+      setIsPressed(true);
+    }
+  };
+
+  const onPointerUp = () => {
+    setIsPressed(false);
+  };
+
+  const style: React.CSSProperties | undefined = prefersReducedMotion
+    ? undefined
+    : {
+        transform: `translate3d(${offset.x.toFixed(2)}px, ${offset.y.toFixed(2)}px, 0)${
+          isPressed ? ' scale(0.99)' : ''
+        }`,
+        transitionProperty: 'transform, color, background-color, border-color',
+        transitionDuration: isTracking ? '120ms, 200ms, 200ms, 200ms' : '320ms, 200ms, 200ms, 200ms',
+        transitionTimingFunction: isTracking
+          ? 'cubic-bezier(0.2, 0.8, 0.2, 1), ease, ease, ease'
+          : 'cubic-bezier(0.22, 1, 0.36, 1), ease, ease, ease',
+      };
+
+  return {
+    style,
+    handlers: {
+      onPointerMove,
+      onPointerLeave: reset,
+      onPointerCancel: reset,
+      onPointerDown,
+      onPointerUp,
+      onBlur: reset,
+    },
+  };
+}
+
 const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
   ({ scrollToProjects, scrollToContact, openResumeModal }, ref) => {
+    const prefersReducedMotion = usePrefersReducedMotion();
+    const primaryMagnetic = useMagneticButton(prefersReducedMotion);
+    const secondaryMagnetic = useMagneticButton(prefersReducedMotion);
+
     return (
       <section 
         ref={ref} 
@@ -80,14 +167,26 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
               <div className="flex flex-wrap gap-4 justify-center lg:justify-start pt-2">
                 <button
                   onClick={scrollToProjects}
-                  className="px-6 py-3.5 rounded-lg bg-[#00d2b4] hover:bg-[#00bda2] text-[#080c14] font-extrabold text-sm tracking-wide active:scale-[0.99] transition-colors duration-200"
+                  style={primaryMagnetic.style}
+                  {...primaryMagnetic.handlers}
+                  className={`px-6 py-3.5 rounded-lg bg-[#00d2b4] hover:bg-[#00bda2] text-[#080c14] font-extrabold text-sm tracking-wide ${
+                    prefersReducedMotion
+                      ? 'transition-colors duration-200 active:scale-[0.99]'
+                      : 'transition-transform will-change-transform'
+                  }`}
                 >
                   Explore Flagship Projects
                 </button>
 
                 <button
                   onClick={openResumeModal}
-                  className="px-6 py-3.5 rounded-lg bg-[#0d1320] hover:bg-slate-800 border border-slate-700/80 hover:border-[#00d2b4]/50 text-white font-bold text-sm tracking-wide transition-colors duration-200 flex items-center gap-2"
+                  style={secondaryMagnetic.style}
+                  {...secondaryMagnetic.handlers}
+                  className={`px-6 py-3.5 rounded-lg bg-[#0d1320] hover:bg-slate-800 border border-slate-700/80 hover:border-[#00d2b4]/50 text-white font-bold text-sm tracking-wide flex items-center gap-2 ${
+                    prefersReducedMotion
+                      ? 'transition-colors duration-200'
+                      : 'transition-transform will-change-transform'
+                  }`}
                 >
                   <FileTextIcon className="w-4 h-4 text-[#00d2b4]" />
                   <span>Interactive Resume</span>

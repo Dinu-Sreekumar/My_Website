@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { Project } from '../types/index';
 import { CloseIcon, GithubIcon, ExternalLinkIcon, CopyIcon, CheckIcon } from './icons/index';
 import { BeforeAfterSlider } from './animations/index';
+import { usePrefersReducedMotion } from './animations/usePrefersReducedMotion';
 
 interface ProjectDetailsModalProps {
   project: Project | null;
@@ -9,6 +11,7 @@ interface ProjectDetailsModalProps {
 }
 
 const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onClose }) => {
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [copied, setCopied] = useState(false);
   const [compareIndices, setCompareIndices] = useState<[number, number]>([0, 1]);
   const copyTimeoutRef = useRef<number | null>(null);
@@ -41,7 +44,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
     };
   }, [project, onClose]);
 
-  if (!project) return null;
+  if (!project || typeof document === 'undefined') return null;
 
   const handleCopyDirectLink = async () => {
     try {
@@ -78,7 +81,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
       ? 1
       : 0;
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md"
       onClick={onClose}
@@ -261,17 +264,49 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
             <button
               type="button"
               onClick={handleCopyDirectLink}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-xs font-semibold transition-colors ${
+              className={`relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-xs font-semibold transition-colors ${
                 copied
                   ? 'border-[#00d2b4]/60 bg-[#00d2b4]/15 text-[#00d2b4]'
                   : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-[#00d2b4]/50 hover:text-[#00d2b4]'
               }`}
             >
-              {copied ? (
-                <CheckIcon className="w-3.5 h-3.5 text-[#00d2b4]" />
-              ) : (
-                <CopyIcon className="w-3.5 h-3.5" />
-              )}
+              <span
+                className="relative inline-flex w-3.5 h-3.5 items-center justify-center flex-shrink-0"
+                aria-hidden="true"
+              >
+                <CopyIcon
+                  className={`w-3.5 h-3.5 ${
+                    prefersReducedMotion
+                      ? ''
+                      : 'transition-[opacity,transform,filter] duration-200 ease-out'
+                  } ${
+                    copied
+                      ? 'opacity-0 scale-75 blur-[4px]'
+                      : 'opacity-100 scale-100 blur-0'
+                  }`}
+                />
+                <CheckIcon
+                  className={`w-3.5 h-3.5 text-[#00d2b4] absolute inset-0 ${
+                    prefersReducedMotion
+                      ? ''
+                      : 'transition-[opacity,transform,filter] duration-200 ease-out'
+                  } ${
+                    copied
+                      ? 'opacity-100 scale-100 blur-0'
+                      : 'opacity-0 scale-75 blur-[4px]'
+                  }`}
+                />
+                {copied && !prefersReducedMotion && (
+                  <span
+                    className="pointer-events-none absolute -inset-1 rounded-full border border-[#00d2b4]/80 animate-ping"
+                    style={{
+                      animationIterationCount: 1,
+                      animationDuration: '500ms',
+                      animationFillMode: 'forwards',
+                    }}
+                  />
+                )}
+              </span>
               <span>{copied ? 'Copied!' : 'Copy Direct Link'}</span>
             </button>
             {project.liveUrl && (
@@ -298,7 +333,8 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 

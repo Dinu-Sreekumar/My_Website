@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { CloseIcon } from './icons/index';
+import { usePrefersReducedMotion } from './animations/usePrefersReducedMotion';
 
 interface ImageModalProps {
   isOpen: boolean;
@@ -10,6 +12,7 @@ interface ImageModalProps {
 }
 
 const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageUrl, videoUrl, title }) => {
+  const prefersReducedMotion = usePrefersReducedMotion();
   const modalRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [isMediaLoading, setIsMediaLoading] = useState(false);
@@ -40,9 +43,12 @@ const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageUrl, vide
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === 'undefined') return null;
 
-  return (
+  const fadeTransitionClass = prefersReducedMotion ? '' : 'transition-opacity duration-200';
+  const skeletonPulseClass = prefersReducedMotion ? '' : 'animate-pulse';
+
+  return createPortal(
     <div
       ref={modalRef}
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md"
@@ -80,11 +86,14 @@ const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageUrl, vide
         <div className="p-4 sm:p-6 flex items-center justify-center bg-[#05070d] overflow-auto max-h-[75vh]">
           {videoUrl ? (
             <div className="relative flex items-center justify-center w-full min-h-[220px]">
-              {isMediaLoading && (
-                <div className="pointer-events-none absolute inset-0 rounded-md bg-[#0d1320] border border-slate-800 flex items-center justify-center text-xs font-mono text-slate-400 animate-pulse">
-                  Loading video preview...
-                </div>
-              )}
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-0 m-auto w-full max-h-[70vh] aspect-video rounded-lg overflow-hidden border border-slate-800 bg-[#0d1320] p-4 flex flex-col justify-between ${fadeTransitionClass} ${
+                  isMediaLoading ? 'opacity-100' : 'opacity-0'
+                }`}
+              >
+                <div className={`w-full h-full rounded-md bg-slate-800/70 ${skeletonPulseClass}`} />
+              </div>
               <video
                 src={videoUrl}
                 preload="metadata"
@@ -93,25 +102,30 @@ const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageUrl, vide
                 playsInline
                 onLoadedData={() => setIsMediaLoading(false)}
                 onError={() => setIsMediaLoading(false)}
-                className="max-h-[70vh] w-full max-w-full rounded-lg border border-slate-800 bg-[#05070d]"
+                className={`relative z-10 max-h-[70vh] w-full max-w-full rounded-lg border border-slate-800 bg-[#05070d] ${fadeTransitionClass} ${
+                  isMediaLoading ? 'opacity-0' : 'opacity-100'
+                }`}
               >
                 Your browser does not support the video tag.
               </video>
             </div>
           ) : imageUrl ? (
             <div className="relative flex items-center justify-center w-full min-h-[220px]">
-              {isMediaLoading && (
-                <div className="pointer-events-none absolute inset-0 rounded-md bg-[#0d1320] border border-slate-800 flex items-center justify-center text-xs font-mono text-slate-400 animate-pulse">
-                  Loading image preview...
-                </div>
-              )}
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-0 m-auto w-full max-w-4xl max-h-[70vh] aspect-video rounded-lg overflow-hidden border border-slate-800 bg-[#0d1320] p-4 ${fadeTransitionClass} ${
+                  isMediaLoading ? 'opacity-100' : 'opacity-0'
+                }`}
+              >
+                <div className={`w-full h-full rounded-md bg-slate-800/70 ${skeletonPulseClass}`} />
+              </div>
               <img
                 ref={imgRef}
                 src={imageUrl}
                 alt={title || "Project screenshot"}
                 onLoad={() => setIsMediaLoading(false)}
                 onError={() => setIsMediaLoading(false)}
-                className={`max-h-[70vh] w-auto max-w-full object-contain rounded-lg border border-slate-800 transition-opacity duration-200 ${
+                className={`relative z-10 max-h-[70vh] w-auto max-w-full object-contain rounded-lg border border-slate-800 ${fadeTransitionClass} ${
                   isMediaLoading ? 'opacity-0' : 'opacity-100'
                 }`}
               />
@@ -119,7 +133,8 @@ const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageUrl, vide
           ) : null}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 
