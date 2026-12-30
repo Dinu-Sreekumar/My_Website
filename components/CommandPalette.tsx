@@ -43,6 +43,7 @@ const VALID_CATEGORIES: ProjectCategory[] = [
 
 const TYPEWRITER_PROMPTS = [
   'help',
+  'open deskguard-mcp',
   'open devdesk',
   'open argus-fl',
   'projects systems-ai',

@@ -261,6 +261,31 @@ export const certificationsData: Certification[] = [
 
 export const projectsData: Project[] = [
   {
+    id: "deskguard-mcp",
+    name: "DeskGuard-MCP",
+    tagline: "Local-First Model Context Protocol (MCP) Security & Telemetry Server",
+    description: "A local-first MCP security layer and CLI sitting between AI coding tools and the host system—enforcing deterministic READ_ONLY_AST SQL validation, bwrap execution sandboxing (stripped env, blocked outbound TCP), fail-closed human approval gating (MRTR), taint promotion, tamper-evident hash-chained audit.jsonl verification, and fail-silent sync with the DevDesk daemon ecosystem.",
+    highlights: [
+      "Dual stdio and Streamable HTTP transports connecting AI coding tools to host resources locally",
+      "Deterministic READ_ONLY_AST SQL validation rejecting mutating or unsafe queries prior to execution",
+      "bwrap execution sandboxing (stripped env, blocked outbound TCP) with fail-closed MRTR human-approval gating",
+      "0.0% ASR_post across holdout_v1 and redteam_v1 with tamper-evident hash-chained audit.jsonl logging"
+    ],
+    skills: ["Python", "Model Context Protocol (MCP)", "bubblewrap (bwrap)", "sqlglot", "FastAPI", "SQLite", "SHA-256 Audit Logs", "pytest"],
+    category: "security-fl",
+    categoryLabel: "Federated AI & Security",
+    tier: "Tier 1: Flagship",
+    badge: "MCP Security",
+    featured: true,
+    githubUrl: "https://github.com/Dinu-Sreekumar/deskguard-mcp",
+    images: [
+      "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1200&q=80"
+    ],
+    carouselConfig: {
+      autoplayDelay: 4500
+    }
+  },
+  {
     id: "devdesk-ecosystem",
     name: "DevDesk Local Ecosystem",
     tagline: "Linux Developer Productivity & Low-Latency Diagnostic Suite",
@@ -580,6 +605,11 @@ export const skillCategories: SkillCategory[] = [
         "name": "RAG & Genkit",
         "category": "Generative AI",
         "icon": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/></svg>"
+      },
+      {
+        "name": "Model Context Protocol (MCP)",
+        "category": "AI Security",
+        "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"9\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect x=\"15\" y=\"3\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect x=\"15\" y=\"15\" width=\"6\" height=\"6\" rx=\"1.5\"/><path d=\"M9 12h3m0 0V6h3m-3 6v6h3\"/></svg>"
       }
     ]
   },
@@ -720,6 +750,11 @@ export const skillCategories: SkillCategory[] = [
         "name": "PyInstaller",
         "category": "DevOps",
         "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2 3 7v10l9 5 9-5V7l-9-5z\"/><path d=\"m3 7 9 5 9-5\"/><path d=\"M12 22V12\"/></svg>"
+      },
+      {
+        "name": "bubblewrap (bwrap)",
+        "category": "Sandboxing",
+        "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"1\"/></svg>"
       }
     ]
   },
