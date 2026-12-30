@@ -3,7 +3,6 @@ import { educationsData } from '../data/index';
 import { GraduationCapIcon } from './icons/index';
 import {
   MaskedHeading,
-  ScrollRevealParagraph,
   ExplodedArchitectureStack,
 } from './animations/index';
 
@@ -53,12 +52,11 @@ const AboutSection = forwardRef<HTMLDivElement>((_, ref) => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#0d1320] border border-slate-800 text-xs font-mono font-medium text-[#00d2b4]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00d2b4]" aria-hidden="true" />
-            <span>ENGINEERING PHILOSOPHY & EDUCATION</span>
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#00d2b4]">
+            <span>ENGINEERING PHILOSOPHY &amp; EDUCATION</span>
           </div>
           <MaskedHeading
-            variant="word-stagger"
+            variant="mask-rise"
             className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight"
             segments={[
               { text: 'Bridging' },
@@ -67,10 +65,9 @@ const AboutSection = forwardRef<HTMLDivElement>((_, ref) => {
               { text: 'Generative AI', highlight: true },
             ]}
           />
-          <ScrollRevealParagraph
-            text="I combine low-level Linux systems engineering and network telemetry with modern generative and federated machine learning to build robust, privacy-first software."
-            className="text-base sm:text-lg leading-relaxed"
-          />
+          <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+            I combine low-level Linux systems engineering and network telemetry with modern generative and federated machine learning to build robust, privacy-first software.
+          </p>
         </div>
 
         {/* 3 Core Technical Pillars */}

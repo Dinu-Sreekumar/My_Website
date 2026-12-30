@@ -53,15 +53,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenDetails }) => 
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
-  const isSecurityProject = project.category === 'security-fl';
 
   return (
     <>
-      <div
-        className={`glass-card interactive-card rounded-lg flex flex-col overflow-hidden group ${
-          isSecurityProject ? 'security-glitch-hover' : ''
-        }`}
-      >
+      <div className="glass-card interactive-card rounded-lg flex flex-col overflow-hidden group">
         
         {/* Project Thumbnail / Carousel / Video Demo */}
         <div className="relative aspect-video w-full overflow-hidden bg-slate-950/80 border-b border-slate-800/80">
@@ -154,11 +149,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenDetails }) => 
           {/* Header Title & GitHub */}
           <div className="flex items-start justify-between gap-4 mb-2">
             <div>
-              <h3
-                className={`text-xl font-bold text-white group-hover:text-[#00d2b4] transition-colors ${
-                  isSecurityProject ? 'security-glitch-target' : ''
-                }`}
-              >
+              <h3 className="text-xl font-bold text-white group-hover:text-[#00d2b4] transition-colors">
                 {project.name}
               </h3>
               <p className="text-xs font-semibold text-slate-400 mt-0.5">

@@ -1,5 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { usePrefersReducedMotion } from './usePrefersReducedMotion';
+import React, { useState } from 'react';
 
 interface ArchitectureLayer {
   id: string;
@@ -48,65 +47,14 @@ const ARCHITECTURE_LAYERS: ArchitectureLayer[] = [
 export const ExplodedArchitectureStack: React.FC<{ className?: string }> = ({
   className = '',
 }) => {
-  const prefersReducedMotion = usePrefersReducedMotion();
-  const [progress, setProgress] = useState<number>(prefersReducedMotion ? 1 : 0);
   const [activeLayerId, setActiveLayerId] = useState<string>(ARCHITECTURE_LAYERS[0].id);
 
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const rafRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      setProgress(1);
-      return;
-    }
-
-    const updateProgress = () => {
-      rafRef.current = null;
-      const node = containerRef.current;
-      if (!node) {
-        return;
-      }
-
-      const rect = node.getBoundingClientRect();
-      const viewportHeight = window.innerHeight || 1;
-      const startY = viewportHeight * 0.88;
-      const endY = viewportHeight * 0.28;
-      const next = (startY - rect.top) / (startY - endY);
-      setProgress(Math.min(Math.max(next, 0), 1));
-    };
-
-    const scheduleUpdate = () => {
-      if (rafRef.current !== null) {
-        return;
-      }
-      rafRef.current = window.requestAnimationFrame(updateProgress);
-    };
-
-    updateProgress();
-    window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate, { passive: true });
-
-    return () => {
-      window.removeEventListener('scroll', scheduleUpdate);
-      window.removeEventListener('resize', scheduleUpdate);
-      if (rafRef.current !== null) {
-        window.cancelAnimationFrame(rafRef.current);
-        rafRef.current = null;
-      }
-    };
-  }, [prefersReducedMotion]);
-
-  const effectiveProgress = prefersReducedMotion ? 1 : progress;
   const activeLayer =
     ARCHITECTURE_LAYERS.find((layer) => layer.id === activeLayerId) ??
     ARCHITECTURE_LAYERS[0];
 
   return (
-    <div
-      ref={containerRef}
-      className={`glass-card rounded-lg overflow-hidden ${className}`}
-    >
+    <div className={`glass-card rounded-lg overflow-hidden ${className}`}>
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-800/80 bg-[#060910]/90">
         <div className="space-y-0.5">
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#00d2b4] block">
@@ -116,33 +64,21 @@ export const ExplodedArchitectureStack: React.FC<{ className?: string }> = ({
             4-Tier Full-Stack &amp; Edge AI Pipeline
           </h3>
         </div>
-        <div className="flex items-center gap-2 text-[11px] font-mono text-slate-400">
-          <span className="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-800">
-            Expansion: {Math.round(effectiveProgress * 100)}%
-          </span>
-        </div>
       </div>
 
       <div className="p-4 sm:p-6">
-        <div className="relative pl-6 sm:pl-9 pb-8">
+        <div className="relative pl-6 sm:pl-9">
           <div
             aria-hidden="true"
-            className="absolute left-2 sm:left-3.5 top-4 bottom-10 w-px bg-slate-800"
+            className="absolute left-2 sm:left-3.5 top-4 bottom-4 w-px bg-slate-800"
           />
 
-          <div className="flex flex-col gap-2.5">
+          <div className="flex flex-col gap-3">
             {ARCHITECTURE_LAYERS.map((layer, index) => {
               const isSelected = layer.id === activeLayerId;
-              const offsetY = prefersReducedMotion ? index * 10 : index * effectiveProgress * 10;
-              const badgeOpacity = prefersReducedMotion ? 1 : 0.35 + effectiveProgress * 0.65;
-              const badgeShiftX = prefersReducedMotion ? 0 : (1 - effectiveProgress) * 10;
 
               return (
-                <div
-                  key={layer.id}
-                  style={{ transform: `translate3d(0, ${offsetY.toFixed(1)}px, 0)` }}
-                  className="relative"
-                >
+                <div key={layer.id} className="relative">
                   <span
                     aria-hidden="true"
                     className={`absolute -left-[21px] sm:-left-[27px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full border-2 border-[#080c14] transition-colors duration-200 ${
@@ -152,12 +88,9 @@ export const ExplodedArchitectureStack: React.FC<{ className?: string }> = ({
                   {index < ARCHITECTURE_LAYERS.length - 1 && (
                     <span
                       aria-hidden="true"
-                      style={{
-                        opacity: isSelected ? 1 : 0.25 + effectiveProgress * 0.45,
-                      }}
-                      className={`absolute -left-[16px] sm:-left-[22px] top-1/2 w-[2px] h-[calc(100%+18px)] ${
-                        isSelected ? 'bg-[#00d2b4]/60' : 'bg-slate-700'
-                      } transition-opacity duration-200`}
+                      className={`absolute -left-[16px] sm:-left-[22px] top-1/2 w-[2px] h-[calc(100%+12px)] ${
+                        isSelected ? 'bg-[#00d2b4]/60' : 'bg-slate-700/70'
+                      } transition-colors duration-200`}
                     />
                   )}
 
@@ -188,10 +121,6 @@ export const ExplodedArchitectureStack: React.FC<{ className?: string }> = ({
                     </div>
 
                     <span
-                      style={{
-                        opacity: badgeOpacity,
-                        transform: `translate3d(${badgeShiftX.toFixed(1)}px, 0, 0)`,
-                      }}
                       className={`self-start sm:self-center shrink-0 px-2.5 py-1 rounded-md border text-[11px] font-mono font-bold whitespace-nowrap ${
                         isSelected
                           ? 'text-[#00d2b4] bg-[#00d2b4]/10 border-[#00d2b4]/35'

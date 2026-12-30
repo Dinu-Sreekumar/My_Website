@@ -1,4 +1,4 @@
-import React, { forwardRef, useEffect, useRef } from 'react';
+import React, { forwardRef } from 'react';
 import { personalInfo } from '../data/index';
 import { 
   GithubIcon, 
@@ -8,11 +8,8 @@ import {
   FileTextIcon 
 } from './icons/index';
 import {
-  ScrambleText,
-  RotatingRoleText,
   CircularPathBadge,
   CountUpMetric,
-  usePrefersReducedMotion,
 } from './animations/index';
 
 interface HeroSectionProps {
@@ -23,96 +20,13 @@ interface HeroSectionProps {
 
 const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
   ({ scrollToProjects, scrollToContact, openResumeModal }, ref) => {
-    const prefersReducedMotion = usePrefersReducedMotion();
-    const sectionRef = useRef<HTMLElement | null>(null);
-    const rafRef = useRef<number | null>(null);
-    const pointerPosRef = useRef({ x: 0, y: 0, nx: 0, ny: 0 });
-
-    const resetPointerEffects = (target: HTMLElement) => {
-      target.style.setProperty('--spotlight-opacity', '0');
-      target.style.setProperty('--tilt-x', '0deg');
-      target.style.setProperty('--tilt-y', '0deg');
-      target.style.setProperty('--parallax-x', '0px');
-      target.style.setProperty('--parallax-y', '0px');
-    };
-
-    useEffect(() => {
-      return () => {
-        if (rafRef.current !== null) {
-          cancelAnimationFrame(rafRef.current);
-        }
-      };
-    }, []);
-
-    useEffect(() => {
-      if (prefersReducedMotion && sectionRef.current) {
-        if (rafRef.current !== null) {
-          cancelAnimationFrame(rafRef.current);
-          rafRef.current = null;
-        }
-        resetPointerEffects(sectionRef.current);
-      }
-    }, [prefersReducedMotion]);
-
-    const assignRef = (node: HTMLElement | null) => {
-      sectionRef.current = node;
-      if (typeof ref === 'function') {
-        ref(node as HTMLDivElement | null);
-      } else if (ref) {
-        ref.current = node as HTMLDivElement | null;
-      }
-    };
-
-    const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
-      if (prefersReducedMotion || e.pointerType !== 'mouse') {
-        return;
-      }
-
-      const section = e.currentTarget;
-      const rect = section.getBoundingClientRect();
-      const rawX = e.clientX - rect.left;
-      const rawY = e.clientY - rect.top;
-      const nx = rect.width > 0 ? Math.min(Math.max((rawX / rect.width) * 2 - 1, -1), 1) : 0;
-      const ny = rect.height > 0 ? Math.min(Math.max((rawY / rect.height) * 2 - 1, -1), 1) : 0;
-
-      pointerPosRef.current = { x: rawX, y: rawY, nx, ny };
-
-      if (rafRef.current !== null) {
-        return;
-      }
-
-      rafRef.current = requestAnimationFrame(() => {
-        rafRef.current = null;
-        const target = sectionRef.current ?? section;
-        const { x, y, nx: normX, ny: normY } = pointerPosRef.current;
-        target.style.setProperty('--mouse-x', `${x}px`);
-        target.style.setProperty('--mouse-y', `${y}px`);
-        target.style.setProperty('--spotlight-opacity', '1');
-        target.style.setProperty('--tilt-x', `${(-normY * 7).toFixed(2)}deg`);
-        target.style.setProperty('--tilt-y', `${(normX * 8).toFixed(2)}deg`);
-        target.style.setProperty('--parallax-x', `${(normX * 10).toFixed(2)}px`);
-        target.style.setProperty('--parallax-y', `${(normY * 10).toFixed(2)}px`);
-      });
-    };
-
-    const handlePointerLeave = (e: React.PointerEvent<HTMLElement>) => {
-      if (rafRef.current !== null) {
-        cancelAnimationFrame(rafRef.current);
-        rafRef.current = null;
-      }
-      resetPointerEffects(e.currentTarget);
-    };
-
     return (
       <section 
-        ref={assignRef} 
+        ref={ref} 
         id="about" 
-        onPointerMove={handlePointerMove}
-        onPointerLeave={handlePointerLeave}
         className="relative min-h-[92vh] flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 bg-mesh-dark overflow-hidden"
       >
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none subtle-grid" />
-        <div aria-hidden="true" className="absolute inset-0 pointer-events-none hero-spotlight-grid" />
 
         <div className="max-w-7xl mx-auto w-full relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -134,27 +48,17 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                   Hi, I'm <span className="gradient-text-primary">{personalInfo.name}</span>
                 </h1>
                 <p className="text-xl sm:text-2xl font-bold text-slate-200">
-                  <ScrambleText text={personalInfo.roleTitle} triggerOnMount duration={850} />
+                  {personalInfo.roleTitle}
                 </p>
-                <div className="flex items-center justify-center lg:justify-start gap-2 text-sm sm:text-base font-mono font-semibold text-[#00d2b4]">
-                  <span className="text-slate-400 select-none" aria-hidden="true">&gt;_</span>
-                  <RotatingRoleText
-                    words={[
-                      'Systems Programmer',
-                      'Federated Edge AI Engineer',
-                      'Generative AI & Full-Stack Developer',
-                    ]}
-                  />
-                </div>
                 <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1">
                   <span className="px-3 py-1 rounded-md text-xs font-mono font-medium bg-[#0d1320] text-slate-300 border border-slate-800">
-                    <ScrambleText text="MCA @ CUSAT" triggerOnHover duration={450} />
+                    MCA @ CUSAT
                   </span>
                   <span className="px-3 py-1 rounded-md text-xs font-mono font-medium bg-[#0d1320] text-slate-300 border border-slate-800">
-                    <ScrambleText text="Edge Federated AI" triggerOnHover duration={450} />
+                    Edge Federated AI
                   </span>
                   <span className="px-3 py-1 rounded-md text-xs font-mono font-medium bg-[#0d1320] text-slate-300 border border-slate-800">
-                    <ScrambleText text="Low-Latency Systems" triggerOnHover duration={450} />
+                    Low-Latency Systems
                   </span>
                 </div>
               </div>
@@ -230,46 +134,19 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
             {/* Right Column: Avatar & Metric Stats Grid */}
             <div className="lg:col-span-5 flex flex-col items-center justify-center">
               
-              {/* Profile Image with Glow Ring */}
-              <div className="relative mb-8 group [perspective:1000px]">
-                <div
-                  style={
-                    prefersReducedMotion
-                      ? undefined
-                      : {
-                          transform:
-                            'rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))',
-                        }
-                  }
-                  className="relative [transform-style:preserve-3d] transition-transform duration-300 ease-out"
-                >
-                  <div
-                    style={
-                      prefersReducedMotion
-                        ? undefined
-                        : { transform: 'translateZ(16px)' }
-                    }
-                    className="relative w-56 h-56 sm:w-64 sm:h-64 rounded-lg overflow-hidden border border-slate-700/80 bg-[#0d1320] p-1.5 transition-transform duration-300 ease-out"
-                  >
-                    <img
-                      src={personalInfo.avatar}
-                      alt={personalInfo.name}
-                      className="w-full h-full object-cover rounded-md"
-                    />
-                  </div>
-                  <CircularPathBadge
-                    text="AVAILABLE FOR WORK · MCA @ CUSAT · "
-                    style={
-                      prefersReducedMotion
-                        ? undefined
-                        : {
-                            transform:
-                              'translate3d(calc(var(--parallax-x, 0px) * 0.9), calc(var(--parallax-y, 0px) * 0.9), 36px)',
-                          }
-                    }
-                    className="hidden sm:flex absolute -bottom-7 -right-7 z-20 transition-transform duration-300 ease-out"
+              {/* Profile Image */}
+              <div className="relative mb-8">
+                <div className="relative w-56 h-56 sm:w-64 sm:h-64 rounded-lg overflow-hidden border border-slate-700/80 bg-[#0d1320] p-1.5">
+                  <img
+                    src={personalInfo.avatar}
+                    alt={personalInfo.name}
+                    className="w-full h-full object-cover rounded-md"
                   />
                 </div>
+                <CircularPathBadge
+                  text="AVAILABLE FOR WORK · MCA @ CUSAT · "
+                  className="hidden sm:flex absolute -bottom-7 -right-7 z-20"
+                />
               </div>
 
               {/* Stats Highlights Ribbon */}

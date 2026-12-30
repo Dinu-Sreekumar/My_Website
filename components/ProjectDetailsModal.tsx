@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { Project } from '../types/index';
 import { CloseIcon, GithubIcon, ExternalLinkIcon, CopyIcon, CheckIcon } from './icons/index';
-import { ScrambleText, BeforeAfterSlider } from './animations/index';
+import { BeforeAfterSlider } from './animations/index';
 
 interface ProjectDetailsModalProps {
   project: Project | null;
@@ -97,7 +97,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
               {project.badge || project.categoryLabel}
             </span>
             <h3 id="project-details-modal-title" className="text-xl font-bold text-white mt-1">
-              <ScrambleText duration={500} text={project.name} triggerOnMount />
+              {project.name}
             </h3>
             <p className="text-xs text-slate-400 font-medium">
               {project.tagline}
@@ -118,7 +118,7 @@ const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onCl
           
           {/* Main Media Preview (Video Demo or Screenshot) */}
           {project.videoUrl ? (
-            <div className="relative rounded-lg overflow-hidden border border-slate-800 bg-black aspect-video max-h-80">
+            <div className="relative rounded-lg overflow-hidden border border-slate-800 bg-[#05070d] aspect-video max-h-80">
               <video
                 src={project.videoUrl}
                 preload="metadata"

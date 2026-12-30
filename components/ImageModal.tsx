@@ -93,7 +93,7 @@ const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageUrl, vide
                 playsInline
                 onLoadedData={() => setIsMediaLoading(false)}
                 onError={() => setIsMediaLoading(false)}
-                className="max-h-[70vh] w-full max-w-full rounded-lg border border-slate-800 bg-black"
+                className="max-h-[70vh] w-full max-w-full rounded-lg border border-slate-800 bg-[#05070d]"
               >
                 Your browser does not support the video tag.
               </video>
